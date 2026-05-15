@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=El+Messiri:wght@400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Literata", serif;
+  --font-sans: "Hanken Grotesk", sans-serif;
+  
+  --color-brand-bg: #fbf9f8;
+  --color-brand-paper: #f4f2e5;
+  --color-brand-primary: #000000;
+  --color-brand-secondary: #5f5f55;
+  --color-brand-surface: #ffffff;
+  
+  --breakpoint-container-max: 1280px;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-paper text-brand-primary font-sans antialiased;
+    background-image: 
+      radial-gradient(circle at 2px 2px, rgba(0,0,0,0.03) 1px, transparent 0);
+    background-size: 32px 32px;
+  }
+
+  html[lang="ar"] body {
+    font-family: "El Messiri", sans-serif;
+  }
+
+  html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] h4, html[lang="ar"] .font-serif, html[lang="ar"] .font-sans {
+    font-family: "El Messiri", sans-serif !important;
+  }
+
+  html, body {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif tracking-tight;
+  }
+}
+
+@layer utilities {
+  .noise-overlay::before {
+    content: "";
+    @apply fixed inset-0 pointer-events-none z-50 opacity-[0.04];
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  .bg-grid-subtle {
+    background-image: 
+      linear-gradient(to right, rgba(0,0,0,0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0,0,0,0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .bg-diagonal-stripe {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(0,0,0,0.02),
+      rgba(0,0,0,0.02) 1px,
+      transparent 1px,
+      transparent 10px
+    );
+  }
+
+  .btn-invert {
+    @apply relative overflow-hidden transition-all duration-500 active:scale-95 border border-brand-primary bg-brand-primary text-white hover:bg-transparent hover:text-brand-primary;
+  }
+
+  .btn-outline {
+    @apply relative overflow-hidden transition-all duration-500 active:scale-95 border border-brand-primary bg-transparent text-brand-primary hover:bg-brand-primary hover:text-white;
+  }
+
+  .input-editorial {
+    @apply border-none border-b border-brand-primary/30 bg-transparent rounded-none px-0 py-3 transition-all duration-500 focus:outline-none focus:ring-0 focus:border-brand-primary;
+  }
+
+  .geometric-accent {
+    @apply absolute pointer-events-none opacity-10;
+  }
+
+  .brand-font-lock {
+    font-family: "Hanken Grotesk", sans-serif !important;
+  }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
