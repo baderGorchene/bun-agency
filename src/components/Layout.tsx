@@ -54,7 +54,6 @@ export default function Layout() {
           <nav className="hidden md:flex items-center gap-12 font-sans text-xs font-bold uppercase tracking-[0.2em] ml-auto">
             <NavLink to="/services" label={t('nav.services')} active={location.pathname === '/services'} />
             <NavLink to="/pricing" label={t('nav.pricing')} active={location.pathname === '/pricing'} />
-            <NavLink to="/contact" label={t('nav.contact')} active={location.pathname === '/contact'} />
           </nav>
 
           {/* Actions */}
