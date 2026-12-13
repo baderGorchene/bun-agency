@@ -1,228 +1,274 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useTranslation } from 'react-i18next';
+import { useSearchParams } from 'react-router-dom';
+
+const SERVICE_KEYS = [
+  'websites',
+  'graphic-design',
+  'video',
+  'printing',
+  'seo',
+  'aeo',
+  'full-package'
+] as const;
+
+type ServiceKey = typeof SERVICE_KEYS[number];
+
+function isValidServiceKey(val: string | null): val is ServiceKey {
+  return !!val && (SERVICE_KEYS as readonly string[]).includes(val);
+}
+
+interface InputFieldProps {
+  label: string;
+  placeholder: string;
+  type?: string;
+  value: string;
+  onChange: (value: string) => void;
+  index?: number;
+}
+
+interface ContactInfoProps {
+  icon: string;
+  label: string;
+  value: string;
+  href?: string;
+  index: number;
+}
 
 export default function Contact() {
   const { t } = useTranslation();
+  const [searchParams] = useSearchParams();
+  const serviceParam = searchParams.get('service');
+
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [service, setService] = useState<ServiceKey>(
+    isValidServiceKey(serviceParam) ? serviceParam : 'websites'
+  );
+  const [details, setDetails] = useState('');
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (isValidServiceKey(serviceParam)) {
+      setService(serviceParam);
+    }
+  }, [serviceParam]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 5000);
   };
 
+  const handleReset = () => {
+    setSubmitted(false);
+    setName('');
+    setEmail('');
+    setDetails('');
+  };
+
+  const selectedServiceLabel = t(`contact.options.${service}`);
+  const mailtoHref = `mailto:hello@lapainit.com?subject=${encodeURIComponent(
+    `[Lapainit Brief] ${selectedServiceLabel}`
+  )}&body=${encodeURIComponent(
+    `Name: ${name}\nEmail: ${email}\nService: ${selectedServiceLabel}\n\nProject Details:\n${details}`
+  )}`;
+
   return (
-    <div className="relative min-h-screen overflow-hidden bg-brand-paper">
-      {/* Base subtle grid */}
-      <div className="absolute top-0 right-0 w-full h-full bg-grid-subtle opacity-10 pointer-events-none z-0" />
-
-      <GeometricDecorations />
-
-      <div className="max-w-7xl mx-auto px-6 py-32 md:py-48 md:px-12 relative z-10">
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 items-start relative">
+    <div className="relative min-h-screen overflow-hidden bg-brand-bg">
+      <div className="max-w-7xl mx-auto px-6 py-20 md:py-28 md:px-12 relative z-10">
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-10 items-start relative">
 
           {/* Left Column - Typography & Info */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
+            initial={{ opacity: 0, x: -24 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5 relative"
           >
-            {/* Accent Shapes behind text */}
-            <motion.div
-              className="absolute -top-16 -left-12 w-48 h-48 border-[0.5px] border-brand-primary/20 rounded-full mix-blend-multiply"
-              animate={{ rotate: 360, scale: [1, 1.1, 1] }}
-              transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-            />
-            <motion.div
-              className="absolute -top-8 -left-20 w-32 h-32 border-[0.5px] border-brand-primary/20 border-dashed rounded-full mix-blend-multiply"
-              animate={{ rotate: -360 }}
-              transition={{ duration: 35, repeat: Infinity, ease: "linear" }}
-            />
-
             <div className="relative z-10">
-              <span className="text-[10px] font-bold uppercase tracking-[0.5em] text-brand-primary/40 flex items-center gap-4 mb-8">
-                <motion.span
-                  initial={{ width: 0 }}
-                  animate={{ width: 32 }}
-                  transition={{ delay: 0.5, duration: 0.8 }}
-                  className="h-[1px] bg-brand-primary/40 block"
-                />
-                {t('contact.label')}
-              </span>
+              <div className="flex items-center gap-3 mb-7">
+                <span className="w-5 h-1.5 bg-brand-accent border border-brand-ink block" />
+                <span className="font-accent text-xs font-bold uppercase tracking-[0.22em] text-brand-ink">
+                  {t('contact.label')}
+                </span>
+              </div>
 
-              <h1 className="text-6xl md:text-[7rem] font-serif text-brand-primary mb-8 leading-[0.9] tracking-tighter relative">
-                {t('contact.title1')} <br />
-                <span className="italic relative inline-block">
-                  {t('contact.title2')}
-                  <motion.div
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: 1 }}
-                    transition={{ delay: 0.8, duration: 1, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute -bottom-2 left-0 w-full h-[2px] bg-brand-primary/20 origin-left"
+              <h1 className="text-5xl md:text-[6.2rem] font-display uppercase text-brand-ink mb-8 leading-[0.9] tracking-tight relative">
+                <span className="block">{t('contact.title1')}</span>
+                <span className="inline-flex items-baseline flex-wrap mt-2">
+                  <span className="bg-brand-accent text-brand-ink px-4 py-0.5 border-2 border-brand-ink inline-block">
+                    {t('contact.title2')}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="w-4 h-4 md:w-5 md:h-5 bg-brand-ink inline-block ms-2.5 shrink-0"
                   />
                 </span>
               </h1>
 
-              <p className="text-xl md:text-2xl text-brand-secondary max-w-md leading-relaxed mb-16 font-medium relative">
+              <p className="font-sans text-lg md:text-xl text-brand-secondary max-w-md leading-relaxed mb-12 border-s-4 border-brand-ink ps-6 py-1">
                 {t('contact.desc')}
-                <motion.div
-                  initial={{ scaleY: 0 }}
-                  animate={{ scaleY: 1 }}
-                  transition={{ delay: 1, duration: 1 }}
-                  className="absolute -left-6 top-2 bottom-2 w-[2px] bg-brand-primary/10 origin-top"
-                />
               </p>
 
-              <div className="space-y-10 relative">
-                <ContactInfo icon="mail" label="Electronic Mail" value="hello@bunagency.com" index={0} />
-                <ContactInfo icon="location_on" label="Virtual Presence" value="Distributed Worldwide" index={1} />
-                <ContactInfo icon="schedule" label="Response Vector" value="Within 24 Hours" index={2} />
+              <div className="space-y-5 relative">
+                <ContactInfo
+                  icon="mail"
+                  label={t('contact.info.emailLabel')}
+                  value={t('contact.info.emailValue')}
+                  href="mailto:hello@lapainit.com"
+                  index={0}
+                />
+                <ContactInfo
+                  icon="location_on"
+                  label={t('contact.info.studioLabel')}
+                  value={t('contact.info.studioValue')}
+                  index={1}
+                />
+                <ContactInfo
+                  icon="schedule"
+                  label={t('contact.info.responseLabel')}
+                  value={t('contact.info.responseValue')}
+                  index={2}
+                />
               </div>
             </div>
           </motion.div>
 
-          {/* Right Column - Form with Complex Geometric Framing */}
+          {/* Right Column - Form */}
           <motion.div
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 1, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7 relative lg:pl-16 pt-12 lg:pt-0"
+            transition={{ delay: 0.12, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7 relative lg:ps-8"
           >
-            {/* Complex Geometric Frame */}
-            <div className="absolute inset-0 pointer-events-none hidden md:block z-0">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.5, duration: 1 }}
-                className="w-full h-full relative"
-              >
-                <div className="absolute top-0 left-12 w-12 h-12 border-t-[1.5px] border-l-[1.5px] border-brand-primary/30" />
-                <div className="absolute top-0 right-0 w-12 h-12 border-t-[1.5px] border-r-[1.5px] border-brand-primary/30" />
-                <div className="absolute bottom-0 left-12 w-12 h-12 border-b-[1.5px] border-l-[1.5px] border-brand-primary/30" />
-                <div className="absolute bottom-0 right-0 w-12 h-12 border-b-[1.5px] border-r-[1.5px] border-brand-primary/30" />
-
-                {/* Animated scanning line */}
-                <motion.div
-                  className="absolute left-12 right-0 h-[1px] bg-brand-primary/20"
-                  animate={{ top: ['0%', '100%', '0%'] }}
-                  transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+            <div className="bg-brand-surface border-2 border-brand-ink p-8 md:p-12 shadow-[8px_8px_0px_#0E0E11] relative z-10">
+              {/* Clean Monochrome Rabbit Emblem Badge */}
+              <div className="hidden md:flex absolute -top-7 -end-7 w-20 h-20 bg-brand-accent border-2 border-brand-ink rounded-full items-center justify-center p-2 shadow-[4px_4px_0px_#0E0E11] z-20">
+                <img
+                  src="/logo-lapainit.png"
+                  alt="Lapainit Rabbit Emblem"
+                  className="w-full h-full object-contain"
                 />
-              </motion.div>
-            </div>
-
-            <div className="bg-white/90 backdrop-blur-xl border border-brand-primary/10 p-8 md:p-16 shadow-2xl shadow-brand-primary/5 relative z-10 overflow-hidden">
-              <div className="bg-diagonal-stripe absolute inset-0 opacity-10 pointer-events-none" />
-
-              {/* Rotating Badge on the form */}
-              <motion.div
-                className="absolute -top-6 -right-6 w-24 h-24 bg-brand-primary text-white rounded-full flex flex-col items-center justify-center text-[8px] uppercase font-bold tracking-widest p-2 text-center leading-tight shadow-xl shadow-brand-primary/20 hidden md:flex z-20 mix-blend-difference"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-              >
-                <img src="/logo-bun.png" alt="Bun" width={40} height={40} className="invert" />
-              </motion.div>
+              </div>
 
               <AnimatePresence mode="wait">
                 {!submitted ? (
                   <motion.form
                     key="form"
-                    exit={{ opacity: 0, scale: 0.95, filter: "blur(10px)" }}
-                    transition={{ duration: 0.4 }}
+                    exit={{ opacity: 0, scale: 0.98 }}
+                    transition={{ duration: 0.25 }}
                     onSubmit={handleSubmit}
-                    className="space-y-12 relative z-10"
+                    className="space-y-8 relative z-10"
                   >
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                      <InputField label="Identity" placeholder="Full Name" index={0} />
-                      <InputField label="Channel" placeholder="Email Address" type="email" index={1} />
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                      <InputField
+                        label={t('contact.form.nameLabel')}
+                        placeholder={t('contact.form.namePlaceholder')}
+                        value={name}
+                        onChange={setName}
+                        index={0}
+                      />
+                      <InputField
+                        label={t('contact.form.emailLabel')}
+                        placeholder={t('contact.form.emailPlaceholder')}
+                        type="email"
+                        value={email}
+                        onChange={setEmail}
+                        index={1}
+                      />
                     </div>
 
-                    <motion.div
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.6, duration: 0.6 }}
-                      className="relative group"
-                    >
-                      <label className="text-[10px] font-bold uppercase tracking-[0.3em] text-brand-primary/40 block mb-3 group-focus-within:text-brand-primary transition-colors">Project Vector</label>
-                      <select className="w-full input-editorial bg-transparent appearance-none cursor-pointer">
-                        <option>Core Service / Social</option>
-                        <option>Identity / Branding</option>
-                        <option>Digital / Website</option>
-                        <option>Advanced Systems</option>
-                      </select>
-                      <motion.span
-                        className="material-symbols-outlined absolute right-0 bottom-3 text-lg pointer-events-none text-brand-primary/40 group-hover:text-brand-primary transition-colors"
-                        whileHover={{ y: 2 }}
+                    <div className="relative group">
+                      <label className="font-accent text-[11px] font-bold uppercase tracking-[0.18em] text-brand-secondary block mb-2 group-focus-within:text-brand-ink transition-colors">
+                        {t('contact.form.serviceLabel')}
+                      </label>
+                      <select
+                        value={service}
+                        onChange={(e) => setService(e.target.value as ServiceKey)}
+                        className="w-full input-editorial bg-transparent appearance-none cursor-pointer text-brand-ink pe-8"
                       >
+                        {SERVICE_KEYS.map((key) => (
+                          <option key={key} value={key}>
+                            {t(`contact.options.${key}`)}
+                          </option>
+                        ))}
+                      </select>
+                      <span className="material-symbols-outlined absolute end-0 bottom-3 text-lg pointer-events-none text-brand-secondary group-hover:text-brand-ink transition-colors">
                         expand_more
-                      </motion.span>
-                      <div className="absolute bottom-0 left-0 w-full h-[1px] bg-brand-primary/10 group-hover:bg-brand-primary/30 transition-colors" />
-                    </motion.div>
-
-                    <motion.div
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.7, duration: 0.6 }}
-                    >
-                      <label className="text-[10px] font-bold uppercase tracking-[0.3em] text-brand-primary/40 block mb-4">Transmission Payload</label>
-                      <div className="relative group">
-                        <textarea
-                          rows={5}
-                          className="w-full input-editorial resize-none bg-brand-paper/30 p-4 border border-brand-primary/10 group-focus-within:border-brand-primary/40 transition-colors focus:bg-white"
-                          placeholder="Project details, goals, and timeline..."
-                          required
-                        ></textarea>
-                        <div className="absolute top-0 left-0 w-2 h-2 border-t border-l border-brand-primary/40" />
-                        <div className="absolute bottom-1 right-0 w-2 h-2 border-b border-r border-brand-primary/40" />
-                      </div>
-                    </motion.div>
-
-                    <motion.button
-                      type="submit"
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.8, duration: 0.6 }}
-                      className="w-full btn-invert py-6 text-[10px] font-bold uppercase tracking-[0.4em] scale-100 active:scale-95 transition-all relative overflow-hidden group"
-                    >
-                      <span className="relative z-10 flex items-center justify-center gap-4">
-                        Send Briefing
-                        <span className="material-symbols-outlined text-sm transition-transform duration-300 group-hover:translate-x-2">trending_flat</span>
                       </span>
-                      <div className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" />
-                    </motion.button>
+                    </div>
+
+                    <div>
+                      <label className="font-accent text-[11px] font-bold uppercase tracking-[0.18em] text-brand-secondary block mb-3">
+                        {t('contact.form.detailsLabel')}
+                      </label>
+                      <textarea
+                        rows={5}
+                        value={details}
+                        onChange={(e) => setDetails(e.target.value)}
+                        className="w-full font-sans resize-none bg-brand-bg p-4 border-2 border-brand-ink/20 focus:outline-none focus:border-brand-ink transition-colors focus:bg-white text-brand-ink placeholder:text-brand-secondary/60"
+                        placeholder={t('contact.form.detailsPlaceholder')}
+                        required
+                      ></textarea>
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="btn-lime w-full py-5 text-xs font-accent font-semibold uppercase tracking-[0.2em] group"
+                    >
+                      <span className="flex items-center justify-center gap-3">
+                        {t('contact.form.submit')}
+                        <span className="material-symbols-outlined text-base transition-transform duration-300 group-hover:translate-x-1.5">
+                          trending_flat
+                        </span>
+                      </span>
+                    </button>
                   </motion.form>
                 ) : (
                   <motion.div
                     key="success"
-                    initial={{ opacity: 0, scale: 0.95, filter: "blur(10px)" }}
-                    animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-                    className="text-center py-24 relative z-10 flex flex-col items-center"
+                    initial={{ opacity: 0, scale: 0.96 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    className="text-center py-16 relative z-10 flex flex-col items-center"
                   >
                     <motion.div
-                      className="w-24 h-24 bg-brand-primary text-white rounded-full flex items-center justify-center mb-10 relative"
-                      initial={{ scale: 0, rotate: -180 }}
-                      animate={{ scale: 1, rotate: 0 }}
-                      transition={{ type: "spring", damping: 15 }}
+                      className="relative mb-6 flex items-end justify-center"
+                      initial={{ scale: 0.9, y: 12, opacity: 0 }}
+                      animate={{ scale: 1, y: 0, opacity: 1 }}
+                      transition={{ type: "spring", damping: 18 }}
                     >
-                      <motion.div
-                        className="absolute inset-0 rounded-full border-2 border-brand-primary/20"
-                        animate={{ scale: [1, 1.5, 1], opacity: [1, 0, 1] }}
-                        transition={{ duration: 2, repeat: Infinity }}
+                      <div
+                        aria-hidden="true"
+                        className="absolute bottom-2 w-32 h-32 rounded-full bg-brand-accent border-2 border-brand-ink"
                       />
-                      <span className="material-symbols-outlined text-4xl">done_all</span>
+                      <img
+                        src="/mascot-paperplane.png"
+                        alt="Lapainit Mascot"
+                        className="relative z-10 w-40 md:w-48 h-auto object-contain mx-auto block select-none pointer-events-none"
+                      />
                     </motion.div>
-                    <h2 className="text-4xl md:text-5xl font-serif mb-6 text-brand-primary">Transmission Received.</h2>
-                    <p className="text-brand-secondary mb-12 max-w-sm leading-relaxed">Our strategic team is reviewing your vector parameters. A representative will initiate contact shortly.</p>
-                    <button
-                      onClick={() => setSubmitted(false)}
-                      className="text-[10px] font-bold uppercase tracking-widest text-brand-primary hover:text-brand-secondary transition-colors relative group"
-                    >
-                      Initialize New Transmission
-                      <motion.span
-                        className="absolute -bottom-2 left-0 w-0 h-[1px] bg-brand-primary transition-all duration-300 group-hover:w-full"
-                      />
-                    </button>
+                    <h2 className="text-4xl font-display uppercase mb-4 text-brand-ink">
+                      {t('contact.success.title')}
+                    </h2>
+                    <p className="font-sans text-brand-secondary mb-10 max-w-md leading-relaxed">
+                      {t('contact.success.desc', { name, service: selectedServiceLabel })}
+                    </p>
+                    <div className="flex flex-wrap items-center justify-center gap-4">
+                      <a
+                        href={mailtoHref}
+                        className="btn-lime px-8 py-3.5 font-accent text-xs font-semibold uppercase tracking-[0.16em]"
+                      >
+                        {t('contact.success.openEmail')}
+                      </a>
+                      <button
+                        type="button"
+                        onClick={handleReset}
+                        className="btn-outline px-8 py-3.5 font-accent text-xs font-semibold uppercase tracking-[0.16em]"
+                      >
+                        {t('contact.success.sendAnother')}
+                      </button>
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -234,93 +280,61 @@ export default function Contact() {
   );
 }
 
-function GeometricDecorations() {
-  return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden z-0 flex items-center justify-center">
-      <motion.div
-        className="absolute w-[80vw] h-[80vw] max-w-[600px] max-h-[600px] border-[0.5px] border-brand-primary/5 rounded-full"
-        animate={{ scale: [1, 1.02, 1], opacity: [0.1, 0.3, 0.1] }}
-        transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-      />
-      
-      {/* Floating Crosses */}
-      {[
-        { top: '15%', left: '15%', delay: 0, duration: 12 },
-        { top: '85%', left: '80%', delay: 1, duration: 14 },
-      ].map((pos, i) => (
-        <motion.div
-          key={i}
-          className="absolute text-brand-primary/20 font-mono text-2xl select-none"
-          style={{ top: pos.top, left: pos.left }}
-          animate={{
-            rotate: [0, 90, 180, 270, 360],
-            y: [0, -10, 0],
-            opacity: [0.2, 0.4, 0.2]
-          }}
-          transition={{ duration: pos.duration, delay: pos.delay, repeat: Infinity, ease: "linear" }}
-        >
-          +
-        </motion.div>
-      ))}
-    </div>
-  );
-}
-
-function InputField({ label, placeholder, type = "text", index = 0 }: any) {
+function InputField({ label, placeholder, type = "text", value, onChange, index = 0 }: InputFieldProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.4 + index * 0.1, duration: 0.6 }}
+      transition={{ delay: 0.15 + index * 0.06, duration: 0.4 }}
       className="relative group"
     >
-      <label className="text-[10px] font-bold uppercase tracking-[0.3em] text-brand-primary/40 block mb-2 group-focus-within:text-brand-primary transition-colors">
+      <label className="font-accent text-[11px] font-bold uppercase tracking-[0.18em] text-brand-secondary block mb-1.5 group-focus-within:text-brand-ink transition-colors">
         {label}
       </label>
       <input
         type={type}
-        className="w-full input-editorial bg-transparent"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="w-full input-editorial text-brand-ink placeholder:text-brand-secondary/50"
         placeholder={placeholder}
         required
       />
-      <motion.div
-        className="absolute bottom-0 left-0 h-[2px] bg-brand-primary w-0 group-focus-within:w-full transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-      />
-      <div className="absolute bottom-0 left-0 w-full h-[1px] bg-brand-primary/10" />
     </motion.div>
   );
 }
 
-function ContactInfo({ icon, label, value, index }: any) {
+function ContactInfo({ icon, label, value, href, index }: ContactInfoProps) {
+  const content = (
+    <>
+      <div className="w-12 h-12 border-2 border-brand-ink bg-white flex items-center justify-center group-hover:bg-brand-accent transition-colors duration-200 shrink-0">
+        <span className="material-symbols-outlined text-xl text-brand-ink">{icon}</span>
+      </div>
+      <div>
+        <span className="font-accent text-[10px] font-bold uppercase tracking-[0.18em] text-brand-secondary block mb-1">
+          {label}
+        </span>
+        <span className="font-sans text-base font-medium text-brand-ink group-hover:underline">
+          {value}
+        </span>
+      </div>
+    </>
+  );
+
   return (
     <motion.div
-      initial={{ opacity: 0, x: -20 }}
+      initial={{ opacity: 0, x: -12 }}
       animate={{ opacity: 1, x: 0 }}
-      transition={{ delay: 0.6 + index * 0.1, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      className="flex items-start gap-6 group relative p-4 -ml-4"
+      transition={{ delay: 0.2 + index * 0.06, duration: 0.45 }}
     >
-      <div className="absolute inset-0 bg-brand-primary/[0.02] rounded-xl scale-95 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-500 pointer-events-none" />
-
-      <div className="w-14 h-14 border border-brand-primary/10 flex items-center justify-center rounded-xl group-hover:bg-brand-primary group-hover:text-white transition-all duration-500 shadow-sm bg-white relative z-10 overflow-hidden group-hover:shadow-xl group-hover:shadow-brand-primary/20">
-        <motion.span
-          className="material-symbols-outlined text-xl"
-          whileHover={{ scale: 1.2, rotate: [0, -10, 10, 0] }}
-          transition={{ duration: 0.5 }}
-        >
-          {icon}
-        </motion.span>
-      </div>
-
-      <div className="relative z-10 pt-1">
-        <span className="text-[9px] font-bold uppercase tracking-widest text-brand-primary/40 block mb-2 flex items-center gap-3">
-          {label}
-          <span className="w-0 h-[1px] bg-brand-primary/30 group-hover:w-8 transition-all duration-500 ease-out" />
-        </span>
-        <span className="text-lg font-serif font-medium relative inline-block group-hover:text-brand-primary transition-colors duration-300">
-          {value}
-          <span className="absolute -bottom-1 left-0 w-0 h-[1.5px] bg-brand-primary group-hover:w-full transition-all duration-500 delay-100 ease-[cubic-bezier(0.22,1,0.36,1)]" />
-        </span>
-      </div>
+      {href ? (
+        <a href={href} className="flex items-center gap-5 group w-fit">
+          {content}
+        </a>
+      ) : (
+        <div className="flex items-center gap-5 group">
+          {content}
+        </div>
+      )}
     </motion.div>
   );
 }

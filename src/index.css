@@ -1,40 +1,65 @@
-@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=El+Messiri:wght@400..700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
 @import "tailwindcss";
 
+:root {
+  --color-ink: #0E0E11;
+  --color-offwhite: #F4F1EA;
+  --color-slate: #5C5E66;
+  --color-lime: #F04422;
+  --color-lime-hover: #FF5733;
+  --color-accent: #F04422;
+  --color-accent-hover: #FF5733;
+  --color-surface: #FCFBF8;
+  --color-surface-muted: #E8E4DA;
+  --color-border: rgba(14, 14, 17, 0.14);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 @theme {
-  --font-serif: "Literata", serif;
-  --font-sans: "Hanken Grotesk", sans-serif;
-  
-  --color-brand-bg: #fbf9f8;
-  --color-brand-paper: #f4f2e5;
-  --color-brand-primary: #000000;
-  --color-brand-secondary: #5f5f55;
-  --color-brand-surface: #ffffff;
-  
+  --font-display: "Abril Fatface", "Syne", serif;
+  --font-serif: "Abril Fatface", "Syne", serif;
+  --font-sans: "Space Grotesk", sans-serif;
+  --font-accent: "Plus Jakarta Sans", sans-serif;
+
+  --color-brand-primary: #0E0E11;
+  --color-brand-ink: #0E0E11;
+  --color-brand-bg: #F4F1EA;
+  --color-brand-paper: #F4F1EA;
+  --color-brand-secondary: #5C5E66;
+  --color-brand-slate: #5C5E66;
+  --color-brand-accent: #F04422;
+  --color-brand-lime: #F04422;
+  --color-brand-surface: #FCFBF8;
+  --color-brand-muted: #E8E4DA;
+
   --breakpoint-container-max: 1280px;
 }
 
 @layer base {
   body {
-    @apply bg-brand-paper text-brand-primary font-sans antialiased;
-    background-image: 
-      radial-gradient(circle at 2px 2px, rgba(0,0,0,0.03) 1px, transparent 0);
-    background-size: 32px 32px;
+    @apply bg-brand-bg text-brand-ink font-sans font-normal antialiased;
   }
 
   html[lang="ar"] body {
     font-family: "El Messiri", sans-serif;
   }
 
-  html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] h4, html[lang="ar"] .font-serif, html[lang="ar"] .font-sans {
+  html[lang="ar"] h1,
+  html[lang="ar"] h2,
+  html[lang="ar"] h3,
+  html[lang="ar"] h4,
+  html[lang="ar"] .font-display,
+  html[lang="ar"] .font-serif,
+  html[lang="ar"] .font-sans,
+  html[lang="ar"] .font-accent {
     font-family: "El Messiri", sans-serif !important;
   }
 
   html, body {
-    -ms-overflow-style: none; /* IE and Edge */
-    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 
   ::-webkit-scrollbar {
@@ -42,52 +67,70 @@
   }
 
   h1, h2, h3, h4 {
-    @apply font-serif tracking-tight;
+    @apply font-display font-bold tracking-tight;
+    font-synthesis-weight: none;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #0E0E11;
+    outline-offset: 2px;
   }
 }
 
 @layer utilities {
-  .noise-overlay::before {
-    content: "";
-    @apply fixed inset-0 pointer-events-none z-50 opacity-[0.04];
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  }
-
   .bg-grid-subtle {
-    background-image: 
-      linear-gradient(to right, rgba(0,0,0,0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(0,0,0,0.05) 1px, transparent 1px);
-    background-size: 40px 40px;
+    background-image:
+      linear-gradient(to right, rgba(14, 14, 17, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(14, 14, 17, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
 
-  .bg-diagonal-stripe {
-    background-image: repeating-linear-gradient(
-      -45deg,
-      rgba(0,0,0,0.02),
-      rgba(0,0,0,0.02) 1px,
-      transparent 1px,
-      transparent 10px
-    );
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .btn-lime {
+    @apply relative inline-flex items-center justify-center font-accent border border-brand-ink bg-brand-accent text-brand-ink transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#FF5733] hover:shadow-[4px_4px_0px_#0E0E11] active:translate-y-0 active:shadow-none;
+  }
+
+  .btn-lime-dark {
+    @apply relative inline-flex items-center justify-center font-accent border border-brand-accent bg-brand-accent text-brand-ink transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:border-white active:translate-y-0 focus-visible:outline-brand-accent;
   }
 
   .btn-invert {
-    @apply relative overflow-hidden transition-all duration-500 active:scale-95 border border-brand-primary bg-brand-primary text-white hover:bg-transparent hover:text-brand-primary;
+    @apply relative inline-flex items-center justify-center font-accent border border-brand-ink bg-brand-ink text-white transition-all duration-300 hover:bg-brand-accent hover:text-brand-ink hover:border-brand-ink hover:-translate-y-0.5 active:translate-y-0;
   }
 
   .btn-outline {
-    @apply relative overflow-hidden transition-all duration-500 active:scale-95 border border-brand-primary bg-transparent text-brand-primary hover:bg-brand-primary hover:text-white;
+    @apply relative inline-flex items-center justify-center font-accent border border-brand-ink bg-transparent text-brand-ink transition-all duration-300 hover:bg-brand-ink hover:text-white hover:-translate-y-0.5 active:translate-y-0;
   }
 
   .input-editorial {
-    @apply border-none border-b border-brand-primary/30 bg-transparent rounded-none px-0 py-3 transition-all duration-500 focus:outline-none focus:ring-0 focus:border-brand-primary;
-  }
-
-  .geometric-accent {
-    @apply absolute pointer-events-none opacity-10;
+    @apply border-none border-b border-brand-ink/25 bg-transparent rounded-none px-0 py-3 font-sans transition-all duration-300 focus:outline-none focus:ring-0 focus:border-brand-ink;
   }
 
   .brand-font-lock {
-    font-family: "Hanken Grotesk", sans-serif !important;
+    font-family: "Space Grotesk", sans-serif !important;
+  }
+
+  .writing-vertical {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  .poster-backdrop-shape {
+    clip-path: polygon(0 0, 56% 0, 56% 24%, 100% 34%, 100% 100%, 0 100%);
+  }
+
+  .poster-frame {
+    border: 2px solid var(--color-ink);
   }
 }
 

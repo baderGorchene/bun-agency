@@ -5,11 +5,12 @@ import BunChatWidget from './BunChatWidget';
 import { useTranslation } from 'react-i18next';
 import { Dropdown } from './Dropdown';
 
-const LOGO_URL = "/logo-bun.png";
+const LOGO_URL = "/logo-lapainit.png";
 
 export default function Layout() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [legalModal, setLegalModal] = useState<'privacy' | 'terms' | null>(null);
   const location = useLocation();
   const { scrollYProgress } = useScroll();
   const { t, i18n } = useTranslation();
@@ -26,38 +27,43 @@ export default function Layout() {
   }, [location]);
 
   useEffect(() => {
-    document.documentElement.dir = 'ltr';
+    document.documentElement.dir = i18n.language === 'ar' ? 'rtl' : 'ltr';
     document.documentElement.lang = i18n.language;
   }, [i18n.language]);
 
   return (
-    <div className="min-h-screen flex flex-col relative noise-overlay selection:bg-brand-primary selection:text-white">
-      {/* Decorative Grid Lines */}
-      <div className="fixed inset-0 bg-grid-subtle pointer-events-none z-0 opacity-40" />
+    <div className="min-h-screen flex flex-col relative bg-brand-bg text-brand-ink selection:bg-brand-accent selection:text-brand-ink">
+      {/* Subtle architectural background grid */}
+      <div className="fixed inset-0 bg-grid-subtle pointer-events-none z-0 opacity-65" />
 
       <header
-        className={`w-full sticky top-0 z-50 transition-all duration-500 border-b ${isScrolled ? 'bg-[#f4f2e5]/90 backdrop-blur-md border-brand-primary py-2' : 'bg-transparent border-transparent py-4'
-          }`}
+        className={`w-full sticky top-0 z-50 transition-all duration-300 border-b ${
+          isScrolled
+            ? 'bg-brand-bg/95 backdrop-blur-md border-brand-ink/15 py-3'
+            : 'bg-brand-bg/85 backdrop-blur-sm border-brand-ink/10 py-4'
+        }`}
       >
         <div className="flex justify-between items-center max-w-7xl mx-auto px-6 md:px-12 relative">
-          <Link to="/" className="hover:opacity-80 transition-all duration-500 relative group flex items-center gap-4">
-            <img src={LOGO_URL} alt="Bun Agency" className="h-9 md:h-11 w-auto relative z-10 transition-transform duration-500 group-hover:scale-105" />
-            <span className="brand-font-lock text-[11px] font-bold uppercase tracking-[0.2em] text-brand-primary relative z-10">
-              Bun Agency
-            </span>
-            <motion.div
-              className="absolute -inset-3 bg-brand-primary/5 rounded-xl scale-0 group-hover:scale-100 transition-transform duration-500 blur-sm"
+          <Link to="/" className="group flex items-center gap-3 transition-transform duration-300 hover:-translate-y-0.5">
+            <img
+              src={LOGO_URL}
+              alt="Lapainit"
+              className="w-10 h-10 md:w-11 md:h-11 block object-contain shrink-0"
             />
+            <span className="brand-font-lock text-sm md:text-base font-bold uppercase tracking-[0.22em] text-brand-ink">
+              Lapainit
+            </span>
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-12 font-sans text-xs font-bold uppercase tracking-[0.2em] ml-auto">
+          <nav className="hidden md:flex items-center gap-10 font-accent text-xs font-semibold uppercase tracking-[0.16em] ms-auto">
+            <NavLink to="/" label={t('nav.home')} active={location.pathname === '/'} />
             <NavLink to="/services" label={t('nav.services')} active={location.pathname === '/services'} />
             <NavLink to="/pricing" label={t('nav.pricing')} active={location.pathname === '/pricing'} />
           </nav>
 
           {/* Actions */}
-          <div className="hidden md:flex items-center gap-6 ml-12">
+          <div className="hidden md:flex items-center gap-6 ms-10">
             <Dropdown
               options={[
                 { value: 'en', label: 'English' },
@@ -70,7 +76,7 @@ export default function Layout() {
             />
             <Link
               to="/contact"
-              className="btn-invert px-8 py-3 text-[10px] font-bold uppercase tracking-[0.25em]"
+              className="btn-lime px-6 py-2.5 text-xs font-accent font-semibold uppercase tracking-[0.14em]"
             >
               {t('nav.contact')}
             </Link>
@@ -78,16 +84,19 @@ export default function Layout() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden text-brand-primary w-10 h-10 flex items-center justify-center border border-brand-primary/20 rounded-full"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded={isMenuOpen}
+            className="md:hidden text-brand-ink w-10 h-10 flex items-center justify-center border border-brand-ink/25 bg-white"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             <motion.div
               animate={isMenuOpen ? "open" : "closed"}
               className="w-5 h-4 flex flex-col justify-between"
             >
-              <motion.span variants={{ closed: { rotate: 0, y: 0 }, open: { rotate: 45, y: 7 } }} className="w-full h-0.5 bg-brand-primary origin-center" />
-              <motion.span variants={{ closed: { opacity: 1 }, open: { opacity: 0 } }} className="w-full h-0.5 bg-brand-primary" />
-              <motion.span variants={{ closed: { rotate: 0, y: 0 }, open: { rotate: -45, y: -7 } }} className="w-full h-0.5 bg-brand-primary origin-center" />
+              <motion.span variants={{ closed: { rotate: 0, y: 0 }, open: { rotate: 45, y: 7 } }} className="w-full h-0.5 bg-brand-ink origin-center" />
+              <motion.span variants={{ closed: { opacity: 1 }, open: { opacity: 0 } }} className="w-full h-0.5 bg-brand-ink" />
+              <motion.span variants={{ closed: { rotate: 0, y: 0 }, open: { rotate: -45, y: -7 } }} className="w-full h-0.5 bg-brand-ink origin-center" />
             </motion.div>
           </button>
         </div>
@@ -99,25 +108,47 @@ export default function Layout() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="absolute top-full left-0 w-full bg-[#f4f2e5] border-b border-brand-primary overflow-hidden md:hidden z-40 bg-diagonal-stripe"
+              className="absolute top-full start-0 w-full bg-brand-bg border-b border-brand-ink/20 overflow-hidden md:hidden z-40 shadow-lg"
             >
-              <div className="p-8 flex flex-col gap-8">
-                {['Services', 'Pricing', 'Contact'].map((item, i) => (
+              <div className="p-8 flex flex-col gap-5">
+                {[
+                  { to: '/', label: t('nav.home') },
+                  { to: '/services', label: t('nav.services') },
+                  { to: '/pricing', label: t('nav.pricing') },
+                  { to: '/contact', label: t('nav.contact') }
+                ].map((item, i) => (
                   <motion.div
-                    key={item}
-                    initial={{ x: -20, opacity: 0 }}
+                    key={item.to}
+                    initial={{ x: -16, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
-                    transition={{ delay: i * 0.1 }}
+                    transition={{ delay: i * 0.06 }}
                   >
                     <Link
-                      to={`/${item.toLowerCase()}`}
-                      className="text-4xl font-serif text-brand-primary hover:pl-4 transition-all duration-300"
+                      to={item.to}
+                      className="text-3xl font-display text-brand-ink hover:ps-3 transition-all duration-300 inline-block"
                     >
-                      {item}
+                      {item.label}
                     </Link>
                   </motion.div>
                 ))}
-                <Link to="/contact" className="btn-invert text-center py-5 text-sm font-bold uppercase tracking-widest mt-4">
+
+                <div className="pt-4 border-t border-brand-ink/10 flex items-center justify-between">
+                  <Dropdown
+                    options={[
+                      { value: 'en', label: 'English' },
+                      { value: 'fr', label: 'Français' },
+                      { value: 'ar', label: 'العربية' }
+                    ]}
+                    value={i18n.language}
+                    onChange={(val) => i18n.changeLanguage(val)}
+                    align="left"
+                  />
+                </div>
+
+                <Link
+                  to="/contact"
+                  className="btn-lime text-center py-4 text-xs font-accent font-semibold uppercase tracking-[0.16em] mt-2"
+                >
                   {t('nav.startProject')}
                 </Link>
               </div>
@@ -127,7 +158,7 @@ export default function Layout() {
 
         {/* Scroll Progress Bar underneath Navbar */}
         <motion.div
-          className="absolute bottom-[-1px] left-0 h-[2px] bg-brand-primary origin-left z-50 w-full"
+          className="absolute bottom-[-1px] start-0 h-[3px] bg-brand-accent origin-left z-50 w-full"
           style={{ scaleX: scrollYProgress }}
         />
       </header>
@@ -139,102 +170,278 @@ export default function Layout() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           >
             <Outlet />
           </motion.div>
         </AnimatePresence>
       </main>
 
-      <footer className="w-full border-t border-brand-primary/20 mt-24 relative bg-brand-paper">
-        <div className="bg-diagonal-stripe absolute inset-0 opacity-30" />
-        <div className="max-w-7xl mx-auto px-6 py-6 md:px-12 relative">
-          <div className="flex flex-col items-center gap-6">
-            <div className="flex flex-col items-center gap-4 w-full">
-              <div className="flex flex-col items-center group w-full text-center">
-                <img
-                  src={LOGO_URL}
-                  alt="Bun Agency"
-                  className="h-32 md:h-48 w-auto grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700 cursor-pointer object-contain"
-                />
-                <span className="brand-font-lock text-[30px] md:text-[50px] font-bold uppercase tracking-[0.5em] text-brand-primary/60 group-hover:text-brand-primary transition-colors duration-700">
-                  Bun Agency
-                </span>
+      {/* Poster-Inspired Dark CTA / Contact Footer */}
+      <footer className="w-full bg-brand-ink text-white border-t-2 border-brand-ink relative overflow-hidden">
+        <div className="bg-grid-dark absolute inset-0 pointer-events-none" />
+        <div className="max-w-7xl mx-auto px-6 py-16 md:py-20 md:px-12 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start pb-14 border-b border-white/15">
+            {/* Left Vertical Rail */}
+            <div className="lg:col-span-1 flex lg:flex-col items-center lg:items-start justify-between lg:justify-start gap-4">
+              <div className="lg:hidden flex items-center gap-2.5 font-accent text-xs font-semibold uppercase tracking-[0.2em] text-white">
+                <span className="w-2.5 h-2.5 bg-brand-accent inline-block shrink-0" />
+                <span>{t('footer.verticalLine1')} {t('footer.verticalLine2')}</span>
               </div>
-              <div className="max-w-2xl space-y-8 text-center">
-                <p className="text-brand-secondary leading-relaxed text-lg md:text-xl font-medium italic">
-                  {t('footer.desc')}
-                </p>
-                <div className="flex justify-center gap-8">
-                  <SocialIcon icon="alternate_email" />
-                  <SocialIcon icon="public" />
-                  <SocialIcon icon="language" />
-                </div>
+              <div className="hidden lg:flex items-center gap-3 writing-vertical font-accent text-xs font-semibold uppercase tracking-[0.22em] text-white/90 select-none">
+                <span className="w-2.5 h-2.5 bg-brand-accent inline-block shrink-0" />
+                <span>{t('footer.verticalLine1')} {t('footer.verticalLine2')}</span>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-16 md:gap-32 w-full pt-20 border-t border-brand-primary/10">
-              <div className="flex flex-col gap-6">
-                <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-brand-primary/40">{t('footer.connect')}</span>
-                <div className="flex flex-col gap-3 font-medium">
-                  <FooterLink label="Instagram" href="#" />
-                  <FooterLink label="LinkedIn" href="#" />
-                  <FooterLink label="Behance" href="#" />
+            {/* Center-Left CTA Headline + Brush Stroke */}
+            <div className="lg:col-span-5 space-y-6">
+              <h2 className="text-4xl md:text-5xl xl:text-[3.4rem] font-display uppercase leading-[0.95] text-brand-accent tracking-tight">
+                {t('footer.ctaHeadline')}
+              </h2>
+
+              {/* Crisp organic white brush underline */}
+              <svg
+                viewBox="0 0 340 16"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className="w-64 md:w-80 h-3 text-white"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2 10.5C74 4.5 198 2.5 338 8.5"
+                  stroke="currentColor"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                />
+              </svg>
+
+              <p className="font-sans text-sm md:text-base text-white/75 max-w-md leading-relaxed">
+                {t('footer.ctaSub')}
+              </p>
+
+              <div className="pt-2">
+                <Link
+                  to="/contact"
+                  className="btn-lime-dark px-8 py-3.5 text-xs font-accent font-semibold uppercase tracking-[0.18em]"
+                >
+                  {t('nav.startProject')}
+                </Link>
+              </div>
+            </div>
+
+            {/* Center-Right Contact & Links Stack */}
+            <div className="lg:col-span-4 space-y-4">
+              <span className="font-accent text-xs font-semibold uppercase tracking-[0.22em] text-white block mb-4">
+                {t('footer.contactTitle')}
+              </span>
+              <div className="flex flex-col gap-3">
+                <FooterBadgeRow icon="mail" label="HELLO@LAPAINIT.COM" href="mailto:hello@lapainit.com" />
+                <FooterRouteBadgeRow icon="layers" label={t('nav.services').toUpperCase()} to="/services" />
+                <FooterRouteBadgeRow icon="sell" label={t('nav.pricing').toUpperCase()} to="/pricing" />
+                <FooterBadgeRow icon="photo_camera" label="INSTAGRAM" href="https://instagram.com/lapainit" external />
+                <FooterBadgeRow icon="work" label="LINKEDIN" href="https://linkedin.com/company/lapainit" external />
+                <FooterBadgeRow icon="palette" label="BEHANCE" href="https://behance.net/lapainit" external />
+              </div>
+            </div>
+
+            {/* Far-Right Circular Rotating Seal + Barcode */}
+            <div className="lg:col-span-2 flex flex-col items-start lg:items-end justify-between gap-6">
+              <div className="relative w-28 h-28 flex items-center justify-center">
+                <motion.svg
+                  viewBox="0 0 120 120"
+                  className="w-full h-full text-white"
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <path
+                      id="lapainit-seal-path"
+                      d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"
+                    />
+                  </defs>
+                  <circle cx="60" cy="60" r="56" fill="none" stroke="rgba(255,255,255,0.22)" strokeWidth="1" />
+                  <text
+                    fill="currentColor"
+                    fontSize="8.2"
+                    fontWeight="600"
+                    letterSpacing="2.4"
+                    className="font-accent uppercase"
+                  >
+                    <textPath href="#lapainit-seal-path" startOffset="0%">
+                      STRATEGY · DESIGN · PRINT · SEO · AEO ·
+                    </textPath>
+                  </text>
+                </motion.svg>
+                <div className="absolute w-14 h-14 bg-brand-accent rounded-full p-1.5 flex items-center justify-center border border-brand-ink">
+                  <img
+                    src={LOGO_URL}
+                    alt="Lapainit Rabbit Emblem"
+                    className="w-full h-full object-contain"
+                  />
                 </div>
               </div>
-              <div className="flex flex-col gap-6">
-                <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-brand-primary/40">{t('footer.company')}</span>
-                <div className="flex flex-col gap-3 font-medium">
-                  <FooterLink label={t('footer.journal')} href="#" />
-                  <FooterLink label={t('footer.privacy')} href="#" />
-                  <FooterLink label={t('footer.terms')} href="#" />
-                </div>
-              </div>
+
+              {/* Crisp White Barcode Graphic */}
+              <svg
+                viewBox="0 0 120 34"
+                className="w-28 h-8 text-white/90"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <rect x="0" y="0" width="3" height="34" />
+                <rect x="6" y="0" width="2" height="34" />
+                <rect x="11" y="0" width="5" height="34" />
+                <rect x="19" y="0" width="2" height="34" />
+                <rect x="24" y="0" width="4" height="34" />
+                <rect x="31" y="0" width="1.5" height="34" />
+                <rect x="36" y="0" width="6" height="34" />
+                <rect x="45" y="0" width="2" height="34" />
+                <rect x="50" y="0" width="3.5" height="34" />
+                <rect x="57" y="0" width="2" height="34" />
+                <rect x="62" y="0" width="5" height="34" />
+                <rect x="70" y="0" width="1.5" height="34" />
+                <rect x="74" y="0" width="4" height="34" />
+                <rect x="81" y="0" width="2" height="34" />
+                <rect x="86" y="0" width="6" height="34" />
+                <rect x="95" y="0" width="2" height="34" />
+                <rect x="100" y="0" width="4" height="34" />
+                <rect x="107" y="0" width="2" height="34" />
+                <rect x="112" y="0" width="4" height="34" />
+                <rect x="118" y="0" width="2" height="34" />
+              </svg>
             </div>
           </div>
 
-          <div className="mt-20 pt-8 border-t border-brand-primary/10 flex flex-col sm:flex-row justify-between gap-4 text-[10px] font-bold uppercase tracking-widest text-brand-secondary/60">
+          <div className="pt-7 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-[11px] font-accent uppercase tracking-[0.14em] text-white/55">
             <p>{t('footer.copyright')}</p>
-            <p>{t('footer.builtWith')}</p>
+            <div className="flex items-center gap-6">
+              <button
+                type="button"
+                onClick={() => setLegalModal('privacy')}
+                className="hover:text-brand-accent transition-colors uppercase"
+              >
+                {t('footer.privacy')}
+              </button>
+              <button
+                type="button"
+                onClick={() => setLegalModal('terms')}
+                className="hover:text-brand-accent transition-colors uppercase"
+              >
+                {t('footer.terms')}
+              </button>
+            </div>
           </div>
         </div>
       </footer>
+
+      {/* Inline Legal Modal */}
+      <AnimatePresence>
+        {legalModal && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setLegalModal(null)}
+              className="fixed inset-0 bg-brand-ink/45 backdrop-blur-sm z-[120] cursor-pointer"
+            />
+            <div className="fixed inset-0 flex items-center justify-center pointer-events-none z-[121] p-6">
+              <motion.div
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="legal-modal-title"
+                initial={{ opacity: 0, scale: 0.94, y: 12 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.94, y: 12 }}
+                className="bg-brand-bg w-full max-w-lg border-2 border-brand-ink shadow-[8px_8px_0px_#0E0E11] p-8 md:p-10 pointer-events-auto relative"
+              >
+                <span className="inline-block px-3 py-1 bg-brand-accent text-brand-ink border border-brand-ink font-accent text-[10px] font-bold uppercase tracking-[0.2em] mb-4">
+                  LAPAINIT
+                </span>
+                <h2 id="legal-modal-title" className="text-3xl font-display uppercase text-brand-ink mb-4">
+                  {legalModal === 'privacy' ? t('legal.privacyTitle') : t('legal.termsTitle')}
+                </h2>
+                <p className="font-sans text-sm text-brand-secondary leading-relaxed mb-8">
+                  {legalModal === 'privacy' ? t('legal.privacyBody') : t('legal.termsBody')}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setLegalModal(null)}
+                  className="btn-lime px-6 py-3 text-xs font-accent font-semibold uppercase tracking-[0.16em]"
+                >
+                  {t('legal.close')}
+                </button>
+              </motion.div>
+            </div>
+          </>
+        )}
+      </AnimatePresence>
 
       <BunChatWidget />
     </div>
   );
 }
 
-function NavLink({ to, label, active }: { to: string, label: string, active: boolean }) {
+function NavLink({ to, label, active }: { to: string; label: string; active: boolean }) {
   return (
     <Link
       to={to}
-      className={`relative py-2 transition-all duration-300 group ${active ? 'text-brand-primary' : 'text-brand-secondary hover:text-brand-primary'}`}
+      className={`relative py-2 transition-colors duration-300 group ${
+        active ? 'text-brand-ink' : 'text-brand-secondary hover:text-brand-ink'
+      }`}
     >
       <span className="relative z-10">{label}</span>
-      <motion.div
-        className={`absolute -bottom-1 left-0 h-[2px] bg-brand-primary transition-all duration-300 ${active ? 'w-full' : 'w-0 group-hover:w-full'}`}
+      <span
+        className={`absolute -bottom-1 start-0 h-[3px] bg-brand-accent transition-all duration-300 ${
+          active ? 'w-full' : 'w-0 group-hover:w-full'
+        }`}
       />
     </Link>
   );
 }
 
-function FooterLink({ label, href }: { label: string, href: string }) {
+function FooterBadgeRow({
+  icon,
+  label,
+  href,
+  external = false
+}: {
+  icon: string;
+  label: string;
+  href: string;
+  external?: boolean;
+}) {
   return (
     <a
       href={href}
-      className="text-brand-secondary hover:text-brand-primary transition-all duration-300 relative inline-block group"
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+      className="flex items-center gap-3 group w-fit focus-visible:outline-brand-accent"
     >
-      {label}
-      <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-brand-primary transition-all duration-300 group-hover:w-full" />
+      <span className="w-7 h-7 rounded-full border border-white/30 flex items-center justify-center text-white/80 group-hover:bg-brand-accent group-hover:text-brand-ink group-hover:border-brand-accent transition-colors">
+        <span className="material-symbols-outlined text-[14px]">{icon}</span>
+      </span>
+      <span className="font-accent text-xs font-medium tracking-[0.12em] text-white/80 group-hover:text-brand-accent transition-colors">
+        {label}
+      </span>
     </a>
   );
 }
 
-function SocialIcon({ icon }: { icon: string }) {
+function FooterRouteBadgeRow({ icon, label, to }: { icon: string; label: string; to: string }) {
   return (
-    <div className="w-10 h-10 rounded-xl border border-brand-primary/10 flex items-center justify-center hover:bg-brand-primary hover:text-white hover:border-brand-primary transition-all duration-500 cursor-pointer group hover:shadow-lg hover:shadow-brand-primary/10">
-      <span className="material-symbols-outlined text-base transition-transform duration-500 group-hover:rotate-12">{icon}</span>
-    </div>
+    <Link
+      to={to}
+      className="flex items-center gap-3 group w-fit focus-visible:outline-brand-accent"
+    >
+      <span className="w-7 h-7 rounded-full border border-white/30 flex items-center justify-center text-white/80 group-hover:bg-brand-accent group-hover:text-brand-ink group-hover:border-brand-accent transition-colors">
+        <span className="material-symbols-outlined text-[14px]">{icon}</span>
+      </span>
+      <span className="font-accent text-xs font-medium tracking-[0.12em] text-white/80 group-hover:text-brand-accent transition-colors">
+        {label}
+      </span>
+    </Link>
   );
 }
