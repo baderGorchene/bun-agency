@@ -45,7 +45,7 @@ export default function CaseStudyModal({ study, onClose }: CaseStudyModalProps) 
               className="bg-brand-bg w-full max-w-2xl max-h-[90vh] overflow-y-auto pointer-events-auto border-2 border-brand-ink shadow-[10px_10px_0px_#0E0E11] relative"
             >
               {/* Dark Poster Header */}
-              <div className="bg-brand-ink text-white p-8 md:p-10 relative border-b-2 border-brand-ink">
+              <div className="bg-brand-ink text-white p-8 md:p-10 relative border-b-2 border-brand-ink overflow-hidden paper-ink-grain">
                 <div className="bg-grid-dark absolute inset-0 pointer-events-none" />
                 <button
                   type="button"

@@ -1,9 +1,10 @@
-import { useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { useState, useMemo, useRef } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform, useSpring, useReducedMotion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import QuoteModal from '../components/QuoteModal';
 import FaqSection from '../components/FaqSection';
+import { EASE_EXPO, SPRING_PARALLAX, staggerContainer, fadeUpItem } from '../lib/motion';
 
 const CUSTOM_FEATURE_DEFS = [
   { id: 'websites', price: 2400, key: 'pricing.custom.features.websites' },
@@ -19,6 +20,14 @@ export default function Pricing() {
   const [selectedFeatures, setSelectedFeatures] = useState<string[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [activePlan, setActivePlan] = useState<{ title: string; price?: number; priceLabel?: string; features?: string[] }>({ title: '' });
+  const prefersReducedMotion = useReducedMotion();
+
+  const customRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: customScroll } = useScroll({
+    target: customRef,
+    offset: ['start end', 'center center'],
+  });
+  const peekY = useSpring(useTransform(customScroll, [0, 1], [-48, 0]), SPRING_PARALLAX);
 
   const customFeatures = useMemo(
     () => CUSTOM_FEATURE_DEFS.map(f => ({ id: f.id, price: f.price, label: t(f.key) })),
@@ -103,7 +112,7 @@ export default function Pricing() {
             <motion.div
               initial={{ opacity: 0, x: -24 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.6, ease: EASE_EXPO }}
             >
               <div className="flex items-center gap-3 mb-7">
                 <span className="w-5 h-1.5 bg-brand-accent border border-brand-ink block" />
@@ -132,18 +141,21 @@ export default function Pricing() {
           </div>
         </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24">
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-8%' }}
+          className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24"
+        >
           {pricing.map((p, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.06, duration: 0.4 }}
-              className={`p-9 md:p-10 flex flex-col group transition-all duration-300 relative border-2 ${
+              variants={fadeUpItem}
+              className={`p-9 md:p-10 flex flex-col group transition-transform duration-200 hover:-translate-y-1 relative overflow-hidden ${
                 p.highlight
-                  ? 'bg-brand-ink text-white border-brand-ink shadow-[8px_8px_0px_#F04422]'
-                  : 'bg-brand-surface text-brand-ink border-brand-ink shadow-[6px_6px_0px_#0E0E11]'
+                  ? 'bg-brand-ink text-white card-elevation-accent paper-ink-grain'
+                  : 'bg-brand-surface text-brand-ink card-elevation-md'
               }`}
             >
               {p.highlight && <div className="bg-grid-dark absolute inset-0 pointer-events-none" />}
@@ -207,10 +219,10 @@ export default function Pricing() {
               </div>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
 
-        {/* Interactive Custom Plan */}
-        <section className="mb-24 border-2 border-brand-ink bg-brand-surface overflow-hidden relative shadow-[8px_8px_0px_#0E0E11]">
+        {/* Interactive Custom Plan with scroll-linked peeking mascot */}
+        <section ref={customRef} className="mb-24 bg-brand-surface overflow-hidden relative card-elevation-md">
           <div className="relative z-10 flex flex-col lg:flex-row">
             <div className="flex-1 p-9 md:p-14 border-b-2 lg:border-b-0 lg:border-e-2 border-brand-ink">
               <span className="inline-block px-3 py-1 bg-brand-accent text-brand-ink border border-brand-ink font-accent text-[10px] font-bold uppercase tracking-[0.2em] mb-4">
@@ -227,13 +239,14 @@ export default function Pricing() {
                 {customFeatures.map((feature) => {
                   const selected = selectedFeatures.includes(feature.id);
                   return (
-                    <button
+                    <motion.button
                       type="button"
                       key={feature.id}
                       onClick={() => toggleFeature(feature.id)}
+                      whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                       className={`flex items-center justify-between p-5 border-2 text-start transition-all duration-200 group ${
                         selected
-                          ? 'bg-brand-ink border-brand-ink text-white'
+                          ? 'bg-brand-ink border-brand-ink text-white shadow-[3px_3px_0px_#F04422]'
                           : 'bg-brand-bg border-brand-ink/20 hover:border-brand-ink text-brand-ink'
                       }`}
                     >
@@ -249,7 +262,7 @@ export default function Pricing() {
                         className={`w-5 h-5 border border-brand-ink flex items-center justify-center shrink-0 transition-colors duration-200 ${
                           selected
                             ? 'bg-brand-accent text-brand-ink'
-                            : 'bg-white'
+                            : 'bg-brand-surface'
                         }`}
                       >
                         {selected && (
@@ -258,7 +271,7 @@ export default function Pricing() {
                           </motion.span>
                         )}
                       </div>
-                    </button>
+                    </motion.button>
                   );
                 })}
               </div>
@@ -269,11 +282,8 @@ export default function Pricing() {
                 src="/mascot-peek-top.png"
                 alt=""
                 aria-hidden="true"
-                initial={{ y: -24, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute top-0 end-4 w-28 md:w-32 h-auto object-contain pointer-events-none select-none z-10"
+                style={prefersReducedMotion ? undefined : { y: peekY }}
+                className="absolute top-0 end-4 w-28 md:w-32 h-auto object-contain pointer-events-none select-none z-10 will-change-transform"
               />
               <div className="relative z-20">
                 <span className="font-accent text-xs font-bold uppercase tracking-[0.2em] text-brand-secondary block mb-7 pe-28 max-w-[220px]">
@@ -285,8 +295,8 @@ export default function Pricing() {
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -12 }}
-                    transition={{ duration: 0.2 }}
-                    className="text-6xl font-display text-brand-ink mb-4"
+                    transition={{ duration: 0.2, ease: EASE_EXPO }}
+                    className="text-6xl font-display tabular-nums text-brand-ink mb-4"
                   >
                     ${totalPrice.toLocaleString()}
                   </motion.div>
@@ -306,7 +316,7 @@ export default function Pricing() {
                     features: selectedFeatures.map(id => customFeatures.find(f => f.id === id)?.label || '')
                   })
                 }
-                className={`btn-lime w-full py-5 text-xs font-accent font-semibold uppercase tracking-[0.18em] text-center ${
+                className={`btn-lime w-full py-5 text-xs font-accent font-semibold uppercase tracking-[0.18em] text-center relative z-20 ${
                   totalPrice === 0 ? 'opacity-45 pointer-events-none' : ''
                 }`}
               >
@@ -320,7 +330,7 @@ export default function Pricing() {
         <FaqSection />
 
         {/* Tailored Solution */}
-        <section className="border-2 border-brand-ink flex flex-col lg:flex-row bg-brand-surface overflow-hidden">
+        <section className="flex flex-col lg:flex-row bg-brand-surface overflow-hidden card-elevation-md">
           <div className="flex-[1.5] p-10 md:p-16 relative">
             <div className="relative z-10">
               <span className="inline-block px-3 py-1 bg-brand-accent text-brand-ink border border-brand-ink font-accent text-[10px] font-bold uppercase tracking-[0.2em] mb-6">
@@ -340,7 +350,7 @@ export default function Pricing() {
               </Link>
             </div>
           </div>
-          <div className="flex-1 p-10 md:p-16 bg-brand-ink text-white relative">
+          <div className="flex-1 p-10 md:p-16 bg-brand-ink text-white relative overflow-hidden paper-ink-grain">
             <div className="bg-grid-dark absolute inset-0 pointer-events-none" />
             <div className="relative z-10">
               <h3 className="text-sm mb-8 font-accent font-bold uppercase tracking-[0.2em] text-brand-accent border-b border-white/15 pb-4">

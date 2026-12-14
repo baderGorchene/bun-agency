@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import BunChatWidget from './BunChatWidget';
 import { useTranslation } from 'react-i18next';
 import { Dropdown } from './Dropdown';
+import { EASE_EXPO, SPRING_TACTILE } from '../lib/motion';
 
 const LOGO_URL = "/logo-lapainit.png";
 
@@ -33,21 +34,26 @@ export default function Layout() {
 
   return (
     <div className="min-h-screen flex flex-col relative bg-brand-bg text-brand-ink selection:bg-brand-accent selection:text-brand-ink">
+      {/* Global tactile cotton/risograph paper tooth */}
+      <div aria-hidden="true" className="paper-texture-overlay" />
+
       {/* Subtle architectural background grid */}
       <div className="fixed inset-0 bg-grid-subtle pointer-events-none z-0 opacity-65" />
 
       <header
-        className={`w-full sticky top-0 z-50 transition-all duration-300 border-b ${
+        className={`w-full sticky top-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? 'bg-brand-bg/95 backdrop-blur-md border-brand-ink/15 py-3'
-            : 'bg-brand-bg/85 backdrop-blur-sm border-brand-ink/10 py-4'
+            ? 'bg-brand-bg/95 backdrop-blur-md border-b-2 border-brand-ink py-3'
+            : 'bg-brand-bg/85 backdrop-blur-sm border-b border-brand-ink/15 py-4'
         }`}
       >
         <div className="flex justify-between items-center max-w-7xl mx-auto px-6 md:px-12 relative">
-          <Link to="/" className="group flex items-center gap-3 transition-transform duration-300 hover:-translate-y-0.5">
-            <img
+          <Link to="/" className="group flex items-center gap-3">
+            <motion.img
               src={LOGO_URL}
               alt="Lapainit"
+              whileHover={{ rotate: -6, scale: 1.06 }}
+              transition={SPRING_TACTILE}
               className="w-10 h-10 md:w-11 md:h-11 block object-contain shrink-0"
             />
             <span className="brand-font-lock text-sm md:text-base font-bold uppercase tracking-[0.22em] text-brand-ink">
@@ -87,7 +93,7 @@ export default function Layout() {
             type="button"
             aria-label="Toggle navigation menu"
             aria-expanded={isMenuOpen}
-            className="md:hidden text-brand-ink w-10 h-10 flex items-center justify-center border border-brand-ink/25 bg-white"
+            className="md:hidden text-brand-ink w-10 h-10 flex items-center justify-center border-2 border-brand-ink bg-brand-surface shadow-[2px_2px_0px_#0E0E11]"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             <motion.div
@@ -108,7 +114,8 @@ export default function Layout() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="absolute top-full start-0 w-full bg-brand-bg border-b border-brand-ink/20 overflow-hidden md:hidden z-40 shadow-lg"
+              transition={{ duration: 0.25, ease: EASE_EXPO }}
+              className="absolute top-full start-0 w-full bg-brand-bg border-b-2 border-brand-ink overflow-hidden md:hidden z-40 shadow-[0px_8px_0px_rgba(14,14,17,0.12)]"
             >
               <div className="p-8 flex flex-col gap-5">
                 {[
@@ -121,7 +128,7 @@ export default function Layout() {
                     key={item.to}
                     initial={{ x: -16, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
-                    transition={{ delay: i * 0.06 }}
+                    transition={{ delay: i * 0.05, ease: EASE_EXPO }}
                   >
                     <Link
                       to={item.to}
@@ -158,7 +165,7 @@ export default function Layout() {
 
         {/* Scroll Progress Bar underneath Navbar */}
         <motion.div
-          className="absolute bottom-[-1px] start-0 h-[3px] bg-brand-accent origin-left z-50 w-full"
+          className="absolute bottom-[-2px] start-0 h-[3px] bg-brand-accent origin-left z-50 w-full"
           style={{ scaleX: scrollYProgress }}
         />
       </header>
@@ -167,10 +174,10 @@ export default function Layout() {
         <AnimatePresence mode="wait">
           <motion.div
             key={location.pathname}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.35, ease: EASE_EXPO }}
           >
             <Outlet />
           </motion.div>
@@ -178,7 +185,7 @@ export default function Layout() {
       </main>
 
       {/* Poster-Inspired Dark CTA / Contact Footer */}
-      <footer className="w-full bg-brand-ink text-white border-t-2 border-brand-ink relative overflow-hidden">
+      <footer className="w-full bg-brand-ink text-white border-t-2 border-brand-ink relative overflow-hidden paper-ink-grain">
         <div className="bg-grid-dark absolute inset-0 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-6 py-16 md:py-20 md:px-12 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start pb-14 border-b border-white/15">
@@ -208,11 +215,15 @@ export default function Layout() {
                 className="w-64 md:w-80 h-3 text-white"
                 aria-hidden="true"
               >
-                <path
+                <motion.path
                   d="M2 10.5C74 4.5 198 2.5 338 8.5"
                   stroke="currentColor"
                   strokeWidth="3.5"
                   strokeLinecap="round"
+                  initial={{ pathLength: 0 }}
+                  whileInView={{ pathLength: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.75, ease: EASE_EXPO }}
                 />
               </svg>
 
@@ -355,7 +366,8 @@ export default function Layout() {
                 initial={{ opacity: 0, scale: 0.94, y: 12 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.94, y: 12 }}
-                className="bg-brand-bg w-full max-w-lg border-2 border-brand-ink shadow-[8px_8px_0px_#0E0E11] p-8 md:p-10 pointer-events-auto relative"
+                transition={{ duration: 0.22, ease: EASE_EXPO }}
+                className="bg-brand-bg w-full max-w-lg card-elevation-lg p-8 md:p-10 pointer-events-auto relative"
               >
                 <span className="inline-block px-3 py-1 bg-brand-accent text-brand-ink border border-brand-ink font-accent text-[10px] font-bold uppercase tracking-[0.2em] mb-4">
                   LAPAINIT
@@ -388,16 +400,20 @@ function NavLink({ to, label, active }: { to: string; label: string; active: boo
   return (
     <Link
       to={to}
-      className={`relative py-2 transition-colors duration-300 group ${
+      className={`relative py-2 transition-colors duration-200 group ${
         active ? 'text-brand-ink' : 'text-brand-secondary hover:text-brand-ink'
       }`}
     >
       <span className="relative z-10">{label}</span>
-      <span
-        className={`absolute -bottom-1 start-0 h-[3px] bg-brand-accent transition-all duration-300 ${
-          active ? 'w-full' : 'w-0 group-hover:w-full'
-        }`}
-      />
+      {active ? (
+        <motion.span
+          layoutId="nav-active-bar"
+          transition={SPRING_TACTILE}
+          className="absolute -bottom-1 start-0 h-[3px] w-full bg-brand-accent"
+        />
+      ) : (
+        <span className="absolute -bottom-1 start-0 h-[3px] w-0 bg-brand-ink/30 transition-all duration-200 group-hover:w-full" />
+      )}
     </Link>
   );
 }
@@ -420,10 +436,10 @@ function FooterBadgeRow({
       rel={external ? 'noopener noreferrer' : undefined}
       className="flex items-center gap-3 group w-fit focus-visible:outline-brand-accent"
     >
-      <span className="w-7 h-7 rounded-full border border-white/30 flex items-center justify-center text-white/80 group-hover:bg-brand-accent group-hover:text-brand-ink group-hover:border-brand-accent transition-colors">
+      <span className="w-7 h-7 rounded-full border border-white/30 flex items-center justify-center text-white/80 group-hover:bg-brand-accent group-hover:text-brand-ink group-hover:border-brand-accent transition-all duration-200 group-hover:scale-105">
         <span className="material-symbols-outlined text-[14px]">{icon}</span>
       </span>
-      <span className="font-accent text-xs font-medium tracking-[0.12em] text-white/80 group-hover:text-brand-accent transition-colors">
+      <span className="font-accent text-xs font-medium tracking-[0.12em] text-white/80 group-hover:text-brand-accent group-hover:translate-x-0.5 transition-all duration-200">
         {label}
       </span>
     </a>
@@ -436,10 +452,10 @@ function FooterRouteBadgeRow({ icon, label, to }: { icon: string; label: string;
       to={to}
       className="flex items-center gap-3 group w-fit focus-visible:outline-brand-accent"
     >
-      <span className="w-7 h-7 rounded-full border border-white/30 flex items-center justify-center text-white/80 group-hover:bg-brand-accent group-hover:text-brand-ink group-hover:border-brand-accent transition-colors">
+      <span className="w-7 h-7 rounded-full border border-white/30 flex items-center justify-center text-white/80 group-hover:bg-brand-accent group-hover:text-brand-ink group-hover:border-brand-accent transition-all duration-200 group-hover:scale-105">
         <span className="material-symbols-outlined text-[14px]">{icon}</span>
       </span>
-      <span className="font-accent text-xs font-medium tracking-[0.12em] text-white/80 group-hover:text-brand-accent transition-colors">
+      <span className="font-accent text-xs font-medium tracking-[0.12em] text-white/80 group-hover:text-brand-accent group-hover:translate-x-0.5 transition-all duration-200">
         {label}
       </span>
     </Link>

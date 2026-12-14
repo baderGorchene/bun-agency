@@ -69,14 +69,14 @@ export default function QuoteModal({ isOpen, onClose, planDetails }: QuoteModalP
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: 16 }}
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="bg-brand-bg w-full max-w-4xl max-h-[90vh] overflow-y-auto pointer-events-auto border-2 border-brand-ink shadow-[12px_12px_0px_#0E0E11] relative"
+              className="bg-brand-bg w-full max-w-4xl max-h-[90vh] overflow-y-auto pointer-events-auto card-elevation-lg relative"
             >
               {/* Close Button */}
               <button
                 type="button"
                 aria-label={t('quoteModal.closeLabel')}
                 onClick={handleClose}
-                className="absolute top-6 end-6 w-10 h-10 border border-brand-ink/20 bg-white flex items-center justify-center hover:bg-brand-ink hover:text-white transition-all duration-200 z-10"
+                className="absolute top-6 end-6 w-10 h-10 border border-brand-ink/20 bg-brand-surface flex items-center justify-center hover:bg-brand-ink hover:text-white transition-all duration-200 z-10"
               >
                 <span className="material-symbols-outlined text-sm">close</span>
               </button>
@@ -183,7 +183,7 @@ export default function QuoteModal({ isOpen, onClose, planDetails }: QuoteModalP
                             <textarea
                               value={brief}
                               onChange={(e) => setBrief(e.target.value)}
-                              className="w-full bg-white border border-brand-ink/20 p-4 min-h-[110px] font-sans focus:outline-none focus:border-brand-ink transition-colors text-sm text-brand-ink placeholder:text-brand-secondary/50"
+                              className="w-full bg-brand-surface border border-brand-ink/20 p-4 min-h-[110px] font-sans focus:outline-none focus:border-brand-ink transition-colors text-sm text-brand-ink placeholder:text-brand-secondary/50"
                               placeholder={t('quoteModal.briefPlaceholder')}
                             />
                           </div>

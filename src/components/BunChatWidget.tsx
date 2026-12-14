@@ -68,10 +68,10 @@ export default function ChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.94 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute bottom-20 end-0 w-[340px] md:w-[390px] h-[520px] bg-brand-surface border-2 border-brand-ink shadow-[8px_8px_0px_#0E0E11] flex flex-col overflow-hidden"
+            className="absolute bottom-20 end-0 w-[340px] md:w-[390px] h-[520px] bg-brand-surface card-elevation-md flex flex-col overflow-hidden"
           >
             {/* Header */}
-            <div className="bg-brand-ink p-5 text-white flex justify-between items-center border-b border-brand-ink">
+            <div className="bg-brand-ink p-5 text-white flex justify-between items-center border-b border-brand-ink relative overflow-hidden paper-ink-grain">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 bg-brand-accent rounded-full p-0.5 flex items-center justify-center shrink-0 border border-brand-ink">
                   <img
@@ -169,7 +169,7 @@ export default function ChatWidget() {
         onClick={() => setIsOpen(!isOpen)}
         whileHover={{ scale: 1.04 }}
         whileTap={{ scale: 0.96 }}
-        className="w-14 h-14 bg-brand-ink text-brand-accent flex items-center justify-center border-2 border-brand-ink shadow-[4px_4px_0px_#0E0E11] hover:bg-brand-accent hover:text-brand-ink transition-colors duration-200 focus-visible:outline-brand-accent"
+        className="w-14 h-14 bg-brand-ink text-brand-accent flex items-center justify-center card-elevation-sm hover:bg-brand-accent hover:text-brand-ink transition-colors duration-200 focus-visible:outline-brand-accent"
       >
         <AnimatePresence mode="wait">
           {isOpen ? (

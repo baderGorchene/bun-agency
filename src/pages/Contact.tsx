@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useScroll, useTransform, useSpring, useReducedMotion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
+import { EASE_EXPO, SPRING_PARALLAX } from '../lib/motion';
 
 const SERVICE_KEYS = [
   'websites',
@@ -40,6 +41,10 @@ export default function Contact() {
   const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const serviceParam = searchParams.get('service');
+  const prefersReducedMotion = useReducedMotion();
+
+  const { scrollY } = useScroll();
+  const badgeRotate = useSpring(useTransform(scrollY, [0, 600], [0, 75]), SPRING_PARALLAX);
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -83,7 +88,7 @@ export default function Contact() {
           <motion.div
             initial={{ opacity: 0, x: -24 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.6, ease: EASE_EXPO }}
             className="lg:col-span-5 relative"
           >
             <div className="relative z-10">
@@ -139,18 +144,21 @@ export default function Contact() {
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.12, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ delay: 0.12, duration: 0.6, ease: EASE_EXPO }}
             className="lg:col-span-7 relative lg:ps-8"
           >
-            <div className="bg-brand-surface border-2 border-brand-ink p-8 md:p-12 shadow-[8px_8px_0px_#0E0E11] relative z-10">
-              {/* Clean Monochrome Rabbit Emblem Badge */}
-              <div className="hidden md:flex absolute -top-7 -end-7 w-20 h-20 bg-brand-accent border-2 border-brand-ink rounded-full items-center justify-center p-2 shadow-[4px_4px_0px_#0E0E11] z-20">
+            <div className="bg-brand-surface p-8 md:p-12 card-elevation-md relative z-10">
+              {/* Scroll-linked rotating Rabbit Emblem Badge */}
+              <motion.div
+                style={prefersReducedMotion ? undefined : { rotate: badgeRotate }}
+                className="hidden md:flex absolute -top-7 -end-7 w-20 h-20 bg-brand-accent border-2 border-brand-ink rounded-full items-center justify-center p-2 shadow-[4px_4px_0px_#0E0E11] z-20 will-change-transform"
+              >
                 <img
                   src="/logo-lapainit.png"
                   alt="Lapainit Rabbit Emblem"
                   className="w-full h-full object-contain"
                 />
-              </div>
+              </motion.div>
 
               <AnimatePresence mode="wait">
                 {!submitted ? (
@@ -207,7 +215,7 @@ export default function Contact() {
                         rows={5}
                         value={details}
                         onChange={(e) => setDetails(e.target.value)}
-                        className="w-full font-sans resize-none bg-brand-bg p-4 border-2 border-brand-ink/20 focus:outline-none focus:border-brand-ink transition-colors focus:bg-white text-brand-ink placeholder:text-brand-secondary/60"
+                        className="w-full font-sans resize-none bg-brand-bg p-4 border-2 border-brand-ink/20 focus:outline-none focus:border-brand-ink transition-colors focus:bg-brand-surface text-brand-ink placeholder:text-brand-secondary/60"
                         placeholder={t('contact.form.detailsPlaceholder')}
                         required
                       ></textarea>
@@ -306,7 +314,7 @@ function InputField({ label, placeholder, type = "text", value, onChange, index 
 function ContactInfo({ icon, label, value, href, index }: ContactInfoProps) {
   const content = (
     <>
-      <div className="w-12 h-12 border-2 border-brand-ink bg-white flex items-center justify-center group-hover:bg-brand-accent transition-colors duration-200 shrink-0">
+      <div className="w-12 h-12 border-2 border-brand-ink bg-brand-surface flex items-center justify-center group-hover:bg-brand-accent group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:shadow-[3px_3px_0px_#0E0E11] transition-all duration-200 shrink-0">
         <span className="material-symbols-outlined text-xl text-brand-ink">{icon}</span>
       </div>
       <div>
