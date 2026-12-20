@@ -53,7 +53,7 @@ export function Dropdown({ options, value, onChange, className = '', align = 'le
             exit={{ opacity: 0, y: -5, scale: 0.96 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
             role="listbox"
-            className={`absolute top-full mt-3 min-w-[140px] bg-brand-surface border-2 border-brand-ink shadow-[4px_4px_0px_#0E0E11] z-50 overflow-hidden ${align === 'right' ? 'end-0' : 'start-0'}`}
+            className={`absolute top-full mt-3 min-w-[140px] bg-brand-surface border-2 border-brand-ink shadow-[4px_4px_0px_#0E0E11] z-[60] overflow-hidden ${align === 'right' ? 'end-0' : 'start-0'}`}
           >
             <div className="flex flex-col p-1">
               {options.map((option) => (

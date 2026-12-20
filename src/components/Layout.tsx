@@ -47,7 +47,7 @@ export default function Layout() {
             : 'bg-brand-bg/85 backdrop-blur-sm border-b border-brand-ink/15 py-4'
         }`}
       >
-        <div className="flex justify-between items-center max-w-7xl mx-auto px-6 md:px-12 relative">
+        <div className="flex justify-between items-center max-w-7xl mx-auto px-6 md:px-12 relative z-30">
           <Link to="/" className="group flex items-center gap-3">
             <motion.img
               src={LOGO_URL}
@@ -165,7 +165,7 @@ export default function Layout() {
 
         {/* Scroll Progress Bar underneath Navbar */}
         <motion.div
-          className="absolute bottom-[-2px] start-0 h-[3px] bg-brand-accent origin-left z-50 w-full"
+          className="absolute bottom-[-2px] start-0 h-[3px] bg-brand-accent origin-left z-10 pointer-events-none w-full"
           style={{ scaleX: scrollYProgress }}
         />
       </header>
