@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useTranslation } from 'react-i18next';
+import { trackEvent } from '../lib/analytics';
 
 export default function ChatWidget() {
   const { t, i18n } = useTranslation();
@@ -41,6 +42,7 @@ export default function ChatWidget() {
     const newMessages = [...messages, { role: 'user' as const, content: text }];
     setMessages(newMessages);
     setInput('');
+    trackEvent('chat_message', { length: text.trim().length });
 
     setTimeout(() => {
       const lower = text.toLowerCase();
@@ -76,7 +78,9 @@ export default function ChatWidget() {
                 <div className="w-9 h-9 bg-brand-accent rounded-full p-0.5 flex items-center justify-center shrink-0 border border-brand-ink">
                   <img
                     src="/logo-lapainit.png"
-                    alt="Aapit"
+                    alt="Aapit assistant rabbit emblem"
+                    width={512}
+                    height={512}
                     className="w-full h-full object-contain"
                   />
                 </div>
@@ -166,7 +170,11 @@ export default function ChatWidget() {
       <motion.button
         type="button"
         aria-label={isOpen ? t('chat.closeLabel') : t('chat.openLabel')}
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => {
+          const next = !isOpen;
+          setIsOpen(next);
+          if (next) trackEvent('chat_open');
+        }}
         whileHover={{ scale: 1.04 }}
         whileTap={{ scale: 0.96 }}
         className="w-14 h-14 bg-brand-ink text-brand-accent flex items-center justify-center card-elevation-sm hover:bg-brand-accent hover:text-brand-ink transition-colors duration-200 focus-visible:outline-brand-accent"

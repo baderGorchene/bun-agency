@@ -4,6 +4,9 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import QuoteModal from '../components/QuoteModal';
 import FaqSection from '../components/FaqSection';
+import SeoHead from '../components/SeoHead';
+import { FAQ_INDICES } from '../data/site';
+import { buildBreadcrumbSchema, buildFaqSchema } from '../lib/schema';
 import { EASE_EXPO, SPRING_PARALLAX, staggerContainer, fadeUpItem } from '../lib/motion';
 
 const CUSTOM_FEATURE_DEFS = [
@@ -98,8 +101,25 @@ export default function Pricing() {
     }
   ];
 
+  const faqItems = FAQ_INDICES.map((i) => ({
+    q: t(`faq.items.${i}.q`),
+    a: t(`faq.items.${i}.a`),
+  }));
+
   return (
     <div className="relative min-h-screen overflow-hidden">
+      <SeoHead
+        title="Pricing & Small Business Packages | Aapit"
+        description="Transparent pricing for websites, brand & print kits, video creation, SEO, and AI search (AEO). Packages start at $1,450 or build a custom quote."
+        canonicalPath="/pricing"
+        schema={[
+          buildFaqSchema(faqItems),
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Pricing', path: '/pricing' },
+          ]),
+        ]}
+      />
       <QuoteModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
@@ -282,6 +302,8 @@ export default function Pricing() {
                 src="/mascot-peek-top.png"
                 alt=""
                 aria-hidden="true"
+                width={400}
+                height={344}
                 style={prefersReducedMotion ? undefined : { y: peekY }}
                 className="absolute top-0 end-4 w-28 md:w-32 h-auto object-contain pointer-events-none select-none z-10 will-change-transform"
               />

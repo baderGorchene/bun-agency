@@ -5,6 +5,8 @@ import BunChatWidget from './BunChatWidget';
 import { useTranslation } from 'react-i18next';
 import { Dropdown } from './Dropdown';
 import { EASE_EXPO, SPRING_TACTILE } from '../lib/motion';
+import { trackEvent } from '../lib/analytics';
+import { SOCIAL_URLS, SITE_EMAIL } from '../data/site';
 
 const LOGO_URL = "/logo-lapainit.png";
 
@@ -51,7 +53,9 @@ export default function Layout() {
           <Link to="/" className="group flex items-center gap-3">
             <motion.img
               src={LOGO_URL}
-              alt="Aapit"
+              alt="Aapit rabbit emblem"
+              width={512}
+              height={512}
               whileHover={{ rotate: -6, scale: 1.06 }}
               transition={SPRING_TACTILE}
               className="w-10 h-10 md:w-11 md:h-11 block object-contain shrink-0"
@@ -62,9 +66,10 @@ export default function Layout() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-10 font-accent text-xs font-semibold uppercase tracking-[0.16em] ms-auto">
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8 font-accent text-xs font-semibold uppercase tracking-[0.16em] ms-auto">
             <NavLink to="/" label={t('nav.home')} active={location.pathname === '/'} />
-            <NavLink to="/services" label={t('nav.services')} active={location.pathname === '/services'} />
+            <NavLink to="/services" label={t('nav.services')} active={location.pathname.startsWith('/services')} />
+            <NavLink to="/work" label="Work" active={location.pathname.startsWith('/work')} />
             <NavLink to="/pricing" label={t('nav.pricing')} active={location.pathname === '/pricing'} />
           </nav>
 
@@ -77,11 +82,15 @@ export default function Layout() {
                 { value: 'ar', label: 'العربية' }
               ]}
               value={i18n.language}
-              onChange={(val) => i18n.changeLanguage(val)}
+              onChange={(val) => {
+                i18n.changeLanguage(val);
+                trackEvent('language_change', { language: val });
+              }}
               align="right"
             />
             <Link
               to="/contact"
+              onClick={() => trackEvent('booking_click', { source: 'header' })}
               className="btn-lime px-6 py-2.5 text-xs font-accent font-semibold uppercase tracking-[0.14em]"
             >
               {t('nav.contact')}
@@ -121,6 +130,7 @@ export default function Layout() {
                 {[
                   { to: '/', label: t('nav.home') },
                   { to: '/services', label: t('nav.services') },
+                  { to: '/work', label: 'Work' },
                   { to: '/pricing', label: t('nav.pricing') },
                   { to: '/contact', label: t('nav.contact') }
                 ].map((item, i) => (
@@ -247,12 +257,13 @@ export default function Layout() {
                 {t('footer.contactTitle')}
               </span>
               <div className="flex flex-col gap-3">
-                <FooterBadgeRow icon="mail" label="HELLO@AAPIT.COM" href="mailto:hello@aapit.com" />
+                <FooterBadgeRow icon="mail" label={SITE_EMAIL.toUpperCase()} href={`mailto:${SITE_EMAIL}`} />
                 <FooterRouteBadgeRow icon="layers" label={t('nav.services').toUpperCase()} to="/services" />
+                <FooterRouteBadgeRow icon="grid_view" label="WORK" to="/work" />
                 <FooterRouteBadgeRow icon="sell" label={t('nav.pricing').toUpperCase()} to="/pricing" />
-                <FooterBadgeRow icon="photo_camera" label="INSTAGRAM" href="https://instagram.com/aapit" external />
-                <FooterBadgeRow icon="work" label="LINKEDIN" href="https://linkedin.com/company/aapit" external />
-                <FooterBadgeRow icon="palette" label="BEHANCE" href="https://behance.net/aapit" external />
+                <FooterBadgeRow icon="photo_camera" label="INSTAGRAM" href={SOCIAL_URLS.instagram} external />
+                <FooterBadgeRow icon="work" label="LINKEDIN" href={SOCIAL_URLS.linkedin} external />
+                <FooterBadgeRow icon="palette" label="BEHANCE" href={SOCIAL_URLS.behance} external />
               </div>
             </div>
 
@@ -288,7 +299,9 @@ export default function Layout() {
                 <div className="absolute w-14 h-14 bg-brand-accent rounded-full p-1.5 flex items-center justify-center border border-brand-ink">
                   <img
                     src={LOGO_URL}
-                    alt="Aapit Rabbit Emblem"
+                    alt="Aapit rabbit emblem"
+                    width={512}
+                    height={512}
                     className="w-full h-full object-contain"
                   />
                 </div>
@@ -434,6 +447,7 @@ function FooterBadgeRow({
       href={href}
       target={external ? '_blank' : undefined}
       rel={external ? 'noopener noreferrer' : undefined}
+      onClick={() => trackEvent('outbound_click', { destination: href, label })}
       className="flex items-center gap-3 group w-fit focus-visible:outline-brand-accent"
     >
       <span className="w-7 h-7 rounded-full border border-white/30 flex items-center justify-center text-white/80 group-hover:bg-brand-accent group-hover:text-brand-ink group-hover:border-brand-accent transition-all duration-200 group-hover:scale-105">

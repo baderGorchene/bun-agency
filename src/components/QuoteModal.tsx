@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useTranslation } from 'react-i18next';
+import { trackEvent } from '../lib/analytics';
 
 interface QuoteModalProps {
   isOpen: boolean;
@@ -33,6 +34,7 @@ export default function QuoteModal({ isOpen, onClose, planDetails }: QuoteModalP
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
+    trackEvent('quote_request', { plan: planDetails.title, price: planDetails.price ?? planDetails.priceLabel });
   };
 
   const displayPrice =
@@ -210,7 +212,9 @@ export default function QuoteModal({ isOpen, onClose, planDetails }: QuoteModalP
                           />
                           <img
                             src="/mascot-paperplane.png"
-                            alt="Aapit Mascot"
+                            alt="Aapit rabbit mascot holding a paper airplane to confirm your quote request"
+                            width={520}
+                            height={576}
                             className="relative z-10 w-36 md:w-44 h-auto object-contain mx-auto block select-none pointer-events-none"
                           />
                         </div>

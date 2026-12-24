@@ -11,14 +11,16 @@ import {
 } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import React, { useRef, useEffect, useState } from 'react';
-import CaseStudyModal, { CaseStudyData } from '../components/CaseStudyModal';
+import SeoHead from '../components/SeoHead';
 import ParallaxImage from '../components/ParallaxImage';
+import { CASE_STUDIES, SERVICES } from '../data/site';
+import { buildOrganizationSchema, buildProfessionalServiceSchema, buildWebSiteSchema } from '../lib/schema';
+import { trackEvent } from '../lib/analytics';
 import { EASE_EXPO, SPRING_PARALLAX, SPRING_TACTILE, staggerContainer, fadeUpItem } from '../lib/motion';
 
 export default function Home() {
   const { t } = useTranslation();
   const [openServiceIndex, setOpenServiceIndex] = useState<number | null>(0);
-  const [activeCaseStudy, setActiveCaseStudy] = useState<CaseStudyData | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
   // Multi-layer Hero scroll & pointer parallax
@@ -50,55 +52,29 @@ export default function Home() {
     pointerX.set(0);
   };
 
-  const bentoServices = [
-    { num: '01', slug: 'websites', title: t('home.services.s1.title'), desc: t('home.services.s1.desc') },
-    { num: '02', slug: 'graphic-design', title: t('home.services.s2.title'), desc: t('home.services.s2.desc') },
-    { num: '03', slug: 'video', title: t('home.services.s3.title'), desc: t('home.services.s3.desc') },
-    { num: '04', slug: 'printing', title: t('home.services.s4.title'), desc: t('home.services.s4.desc') },
-    { num: '05', slug: 'seo', title: t('home.services.s5.title'), desc: t('home.services.s5.desc') },
-    { num: '06', slug: 'aeo', title: t('home.services.s6.title'), desc: t('home.services.s6.desc') },
-  ];
+  const bentoServices = SERVICES.map((s) => ({
+    num: `0${s.i18nIndex + 1}`,
+    slug: s.slug,
+    contactParam: s.contactParam,
+    title: t(`home.services.s${s.i18nIndex + 1}.title`),
+    desc: t(`home.services.s${s.i18nIndex + 1}.desc`),
+  }));
 
   const whoWeHelpItems = [0, 1, 2, 3, 4, 5, 6].map((i) => t(`home.bento.who.${i}`));
 
-  const caseStudies: CaseStudyData[] = [
-    {
-      num: '01/',
-      title: t('home.featured.p1.title'),
-      category: t('home.featured.p1.cat'),
-      metric: t('home.featured.p1.metric'),
-      summary: t('home.featured.p1.summary'),
-      deliverables: [t('home.featured.p1.d0'), t('home.featured.p1.d1'), t('home.featured.p1.d2')],
-      service: 'printing',
-      image: '/work-atelier.jpg',
-    },
-    {
-      num: '02/',
-      title: t('home.featured.p2.title'),
-      category: t('home.featured.p2.cat'),
-      metric: t('home.featured.p2.metric'),
-      summary: t('home.featured.p2.summary'),
-      deliverables: [t('home.featured.p2.d0'), t('home.featured.p2.d1'), t('home.featured.p2.d2')],
-      service: 'websites',
-      image: '/work-novagoods.jpg',
-    },
-    {
-      num: '03/',
-      title: t('home.featured.p3.title'),
-      category: t('home.featured.p3.cat'),
-      metric: t('home.featured.p3.metric'),
-      summary: t('home.featured.p3.summary'),
-      deliverables: [t('home.featured.p3.d0'), t('home.featured.p3.d1'), t('home.featured.p3.d2')],
-      service: 'video',
-      image: '/work-opal.jpg',
-    },
-  ];
-
   return (
     <div className="relative overflow-hidden">
-      <CaseStudyModal
-        study={activeCaseStudy}
-        onClose={() => setActiveCaseStudy(null)}
+      <SeoHead
+        title="Aapit | Creative & Digital Agency for Small Businesses"
+        description="Websites, graphic design, video creation, printing, SEO, and AI search (AEO) built for small businesses. Fast turnaround and transparent pricing."
+        canonicalPath="/"
+        schema={[
+          buildOrganizationSchema(),
+          buildProfessionalServiceSchema(
+            'Full-service small business creative and digital agency offering websites, graphic design, video creation, printing, SEO, and AI search (AEO).'
+          ),
+          buildWebSiteSchema(),
+        ]}
       />
 
       {/* ─── 1. Poster Hero Section with Multi-Plane Parallax ─── */}
@@ -204,6 +180,7 @@ export default function Home() {
                   <div className="flex flex-wrap gap-3">
                     <Link
                       to="/contact"
+                      onClick={() => trackEvent('booking_click', { source: 'hero' })}
                       className="btn-lime px-6 py-3 text-xs font-accent font-semibold uppercase tracking-[0.16em]"
                     >
                       {t('home.cta1')}
@@ -246,7 +223,9 @@ export default function Home() {
               {/* Plane 3: Hero Character Image with gentle scroll + pointer depth */}
               <motion.img
                 src="/hero-lapainit.png"
-                alt="Aapit Creative Mascot"
+                alt="Aapit rabbit mascot wearing a black hoodie"
+                width={504}
+                height={576}
                 style={prefersReducedMotion ? undefined : { y: mascotScrollY, x: mascotPointerX }}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -289,14 +268,21 @@ export default function Home() {
             <span className="w-2 h-2 bg-brand-ink" />
           </div>
 
-          {/* 3-Column Work Mockup Cards with Image Parallax */}
+          {/* 3-Column Work Mockup Cards linking to first-class case study routes */}
           <div className="flex-1 max-w-7xl mx-auto px-6 md:px-10 py-10 md:py-12">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-              {caseStudies.map((cs) => (
+              {CASE_STUDIES.map((cs) => (
                 <SelectedWorkCard
-                  key={cs.num}
-                  study={cs}
-                  onOpen={() => setActiveCaseStudy(cs)}
+                  key={cs.slug}
+                  slug={cs.slug}
+                  num={cs.num}
+                  title={t(`home.featured.${cs.i18nKey}.title`)}
+                  category={t(`home.featured.${cs.i18nKey}.cat`)}
+                  metric={t(`home.featured.${cs.i18nKey}.metric`)}
+                  image={cs.image}
+                  imageAlt={cs.imageAlt}
+                  width={cs.width}
+                  height={cs.height}
                 />
               ))}
             </div>
@@ -359,15 +345,23 @@ export default function Home() {
                             <p className="font-sans text-sm text-brand-secondary leading-relaxed">
                               {s.desc}
                             </p>
-                            <Link
-                              to={`/contact?service=${s.slug}`}
-                              className="inline-flex items-center gap-1.5 font-accent text-[11px] font-bold uppercase tracking-[0.14em] text-brand-ink hover:underline group/link"
-                            >
-                              {t('home.bento.exploreService')}
-                              <span className="material-symbols-outlined text-xs transition-transform group-hover/link:translate-x-1">
-                                arrow_forward
-                              </span>
-                            </Link>
+                            <div className="flex flex-wrap items-center gap-4">
+                              <Link
+                                to={`/services/${s.slug}`}
+                                className="inline-flex items-center gap-1.5 font-accent text-[11px] font-bold uppercase tracking-[0.14em] text-brand-ink hover:underline group/link"
+                              >
+                                {t('home.bento.exploreService')}
+                                <span className="material-symbols-outlined text-xs transition-transform group-hover/link:translate-x-1">
+                                  arrow_forward
+                                </span>
+                              </Link>
+                              <Link
+                                to={`/contact?service=${s.contactParam}`}
+                                className="font-accent text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-secondary hover:text-brand-ink transition-colors"
+                              >
+                                {t('nav.contact')}
+                              </Link>
+                            </div>
                           </div>
                         </motion.div>
                       )}
@@ -560,32 +554,48 @@ export default function Home() {
 /* ─── Sub-Components ─── */
 
 function SelectedWorkCard({
-  study,
-  onOpen,
+  slug,
+  num,
+  title,
+  category,
+  metric,
+  image,
+  imageAlt,
+  width,
+  height,
 }: {
   key?: React.Key;
-  study: CaseStudyData;
-  onOpen: () => void;
+  slug: string;
+  num: string;
+  title: string;
+  category: string;
+  metric: string;
+  image: string;
+  imageAlt: string;
+  width: number;
+  height: number;
 }) {
   return (
-    <button
-      type="button"
-      onClick={onOpen}
+    <Link
+      to={`/work/${slug}`}
+      onClick={() => trackEvent('case_study_view', { case_study_slug: slug, source: 'home' })}
       className="group block text-start w-full focus-visible:outline-brand-accent"
     >
       <div className="flex items-center justify-between mb-2.5">
         <span className="font-accent text-xs font-bold tracking-[0.2em] text-brand-accent">
-          {study.num}
+          {num}
         </span>
         <span className="font-accent text-[10px] font-bold uppercase tracking-[0.14em] px-2 py-0.5 bg-white/10 text-white border border-white/20">
-          {study.metric}
+          {metric}
         </span>
       </div>
 
       <div className="relative aspect-[16/10] border-2 border-white/25 bg-[#16161B] overflow-hidden transition-all duration-300 group-hover:-translate-y-1 group-hover:border-brand-accent">
         <ParallaxImage
-          src={study.image}
-          alt={study.title}
+          src={image}
+          alt={imageAlt}
+          width={width}
+          height={height}
           offset={16}
           className="transition-transform duration-500 group-hover:scale-[1.12]"
         />
@@ -600,13 +610,13 @@ function SelectedWorkCard({
 
       <div className="mt-3.5">
         <h3 className="font-accent text-xs font-bold uppercase tracking-[0.14em] text-white group-hover:text-brand-accent transition-colors">
-          {study.title}
+          {title}
         </h3>
         <p className="font-accent text-[11px] uppercase tracking-[0.14em] text-white/55 mt-0.5">
-          {study.category}
+          {category}
         </p>
       </div>
-    </button>
+    </Link>
   );
 }
 

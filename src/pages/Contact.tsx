@@ -2,6 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform, useSpring, useReducedMotion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
+import SeoHead from '../components/SeoHead';
+import { buildBreadcrumbSchema } from '../lib/schema';
+import { trackEvent } from '../lib/analytics';
 import { EASE_EXPO, SPRING_PARALLAX } from '../lib/motion';
 
 const SERVICE_KEYS = [
@@ -63,6 +66,7 @@ export default function Contact() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
+    trackEvent('form_submit', { form: 'contact', service });
   };
 
   const handleReset = () => {
@@ -81,6 +85,15 @@ export default function Contact() {
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-brand-bg">
+      <SeoHead
+        title="Contact & Start a Project | Aapit"
+        description="Start your small business website, brand design, video, print, SEO, or AI search project with Aapit. Reply within 24 hours."
+        canonicalPath="/contact"
+        schema={buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Contact', path: '/contact' },
+        ])}
+      />
       <div className="max-w-7xl mx-auto px-6 py-20 md:py-28 md:px-12 relative z-10">
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-10 items-start relative">
 
@@ -155,7 +168,9 @@ export default function Contact() {
               >
                 <img
                   src="/logo-lapainit.png"
-                  alt="Aapit Rabbit Emblem"
+                  alt="Aapit rabbit emblem"
+                  width={512}
+                  height={512}
                   className="w-full h-full object-contain"
                 />
               </motion.div>
@@ -252,7 +267,9 @@ export default function Contact() {
                       />
                       <img
                         src="/mascot-paperplane.png"
-                        alt="Aapit Mascot"
+                        alt="Aapit rabbit mascot holding a paper airplane to confirm your inquiry"
+                        width={520}
+                        height={576}
                         className="relative z-10 w-40 md:w-48 h-auto object-contain mx-auto block select-none pointer-events-none"
                       />
                     </motion.div>

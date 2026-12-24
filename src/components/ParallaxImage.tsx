@@ -6,6 +6,8 @@ interface ParallaxImageProps {
   src: string;
   alt: string;
   offset?: number;
+  width?: number;
+  height?: number;
   className?: string;
   loading?: 'lazy' | 'eager';
 }
@@ -14,6 +16,8 @@ export default function ParallaxImage({
   src,
   alt,
   offset = 18,
+  width,
+  height,
   className = '',
   loading = 'lazy',
 }: ParallaxImageProps) {
@@ -33,6 +37,8 @@ export default function ParallaxImage({
       <motion.img
         src={src}
         alt={alt}
+        width={width}
+        height={height}
         loading={loading}
         style={prefersReducedMotion ? undefined : { y: smoothY, scale: 1.09 }}
         className={`w-full h-full object-cover block will-change-transform ${className}`}

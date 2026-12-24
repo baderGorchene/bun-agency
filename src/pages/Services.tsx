@@ -2,6 +2,10 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import SeoHead from '../components/SeoHead';
+import { RelatedCaseStudies } from '../components/RelatedLinks';
+import { CASE_STUDIES, SERVICES } from '../data/site';
+import { buildBreadcrumbSchema, buildCollectionPageSchema } from '../lib/schema';
 import { EASE_EXPO, SPRING_PARALLAX, staggerContainer, fadeUpItem } from '../lib/motion';
 
 export default function Services() {
@@ -17,83 +21,37 @@ export default function Services() {
   const backdropY = useSpring(useTransform(ctaScroll, [0, 1], [24, -24]), SPRING_PARALLAX);
   const mascotY = useSpring(useTransform(ctaScroll, [0, 1], [12, -12]), SPRING_PARALLAX);
 
-  const services = [
-    {
-      slug: "websites",
-      icon: "web",
-      title: t('services.arr.0.title'),
-      desc: t('services.arr.0.desc'),
-      features: [
-        t('services.arr.0.f0'),
-        t('services.arr.0.f1'),
-        t('services.arr.0.f2'),
-        t('services.arr.0.f3')
-      ]
-    },
-    {
-      slug: "graphic-design",
-      icon: "palette",
-      title: t('services.arr.1.title'),
-      desc: t('services.arr.1.desc'),
-      features: [
-        t('services.arr.1.f0'),
-        t('services.arr.1.f1'),
-        t('services.arr.1.f2'),
-        t('services.arr.1.f3')
-      ]
-    },
-    {
-      slug: "video",
-      icon: "movie",
-      title: t('services.arr.2.title'),
-      desc: t('services.arr.2.desc'),
-      features: [
-        t('services.arr.2.f0'),
-        t('services.arr.2.f1'),
-        t('services.arr.2.f2'),
-        t('services.arr.2.f3')
-      ]
-    },
-    {
-      slug: "printing",
-      icon: "print",
-      title: t('services.arr.3.title'),
-      desc: t('services.arr.3.desc'),
-      features: [
-        t('services.arr.3.f0'),
-        t('services.arr.3.f1'),
-        t('services.arr.3.f2'),
-        t('services.arr.3.f3')
-      ]
-    },
-    {
-      slug: "seo",
-      icon: "search",
-      title: t('services.arr.4.title'),
-      desc: t('services.arr.4.desc'),
-      features: [
-        t('services.arr.4.f0'),
-        t('services.arr.4.f1'),
-        t('services.arr.4.f2'),
-        t('services.arr.4.f3')
-      ]
-    },
-    {
-      slug: "aeo",
-      icon: "auto_awesome",
-      title: t('services.arr.5.title'),
-      desc: t('services.arr.5.desc'),
-      features: [
-        t('services.arr.5.f0'),
-        t('services.arr.5.f1'),
-        t('services.arr.5.f2'),
-        t('services.arr.5.f3')
-      ]
-    }
-  ];
+  const services = SERVICES.map((s) => ({
+    slug: s.slug,
+    contactParam: s.contactParam,
+    icon: s.icon,
+    title: t(`services.arr.${s.i18nIndex}.title`),
+    desc: t(`services.arr.${s.i18nIndex}.desc`),
+    features: [0, 1, 2, 3].map((fi) => t(`services.arr.${s.i18nIndex}.f${fi}`)),
+  }));
 
   return (
     <div className="relative min-h-screen overflow-hidden">
+      <SeoHead
+        title="Creative & Digital Services for Small Business | Aapit"
+        description="Websites, graphic design, video creation, printing, local SEO, and AI search (AEO) built under one roof for small businesses."
+        canonicalPath="/services"
+        schema={[
+          buildCollectionPageSchema(
+            'Aapit Services',
+            'Six creative and digital disciplines for small businesses.',
+            '/services',
+            SERVICES.map((s) => ({
+              name: t(`services.arr.${s.i18nIndex}.title`),
+              path: `/services/${s.slug}`,
+            }))
+          ),
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Services', path: '/services' },
+          ]),
+        ]}
+      />
       <div className="max-w-7xl mx-auto px-6 py-20 md:py-28 md:px-12 relative z-10">
         <section className="mb-20 pb-14 border-b-2 border-brand-ink relative">
           <motion.div
@@ -170,15 +128,23 @@ export default function Services() {
                   ))}
                 </ul>
 
-                <Link
-                  to={`/contact?service=${s.slug}`}
-                  className="inline-flex items-center gap-2 font-accent text-xs font-bold uppercase tracking-[0.16em] text-brand-ink border-b-2 border-brand-ink/30 hover:border-brand-ink pb-1 transition-colors"
-                >
-                  {t('services.requestService')}
-                  <span className="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1">
-                    arrow_forward
-                  </span>
-                </Link>
+                <div className="flex flex-wrap items-center gap-5">
+                  <Link
+                    to={`/services/${s.slug}`}
+                    className="inline-flex items-center gap-2 font-accent text-xs font-bold uppercase tracking-[0.16em] text-brand-ink border-b-2 border-brand-ink/30 hover:border-brand-ink pb-1 transition-colors"
+                  >
+                    Learn more
+                    <span className="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1">
+                      arrow_forward
+                    </span>
+                  </Link>
+                  <Link
+                    to={`/contact?service=${s.contactParam}`}
+                    className="font-accent text-xs font-semibold uppercase tracking-[0.14em] text-brand-secondary hover:text-brand-ink transition-colors"
+                  >
+                    {t('services.requestService')}
+                  </Link>
+                </div>
               </div>
             </motion.article>
           ))}
@@ -214,13 +180,19 @@ export default function Services() {
               />
               <motion.img
                 src="/mascot-paperplane.png"
-                alt="Aapit Mascot"
+                alt="Aapit rabbit mascot flashing a peace sign and holding a paper airplane"
+                width={520}
+                height={576}
                 style={prefersReducedMotion ? undefined : { y: mascotY }}
                 className="relative z-10 w-48 md:w-60 h-auto object-contain block select-none pointer-events-none will-change-transform"
               />
             </div>
           </div>
         </section>
+
+        <div className="mt-20">
+          <RelatedCaseStudies slugs={CASE_STUDIES.map((c) => c.slug)} heading="See Our Work" />
+        </div>
       </div>
     </div>
   );
