@@ -51,13 +51,13 @@ export default function Layout() {
           <Link to="/" className="group flex items-center gap-3">
             <motion.img
               src={LOGO_URL}
-              alt="Lapainit"
+              alt="Aapit"
               whileHover={{ rotate: -6, scale: 1.06 }}
               transition={SPRING_TACTILE}
               className="w-10 h-10 md:w-11 md:h-11 block object-contain shrink-0"
             />
             <span className="brand-font-lock text-sm md:text-base font-bold uppercase tracking-[0.22em] text-brand-ink">
-              Lapainit
+              Aapit
             </span>
           </Link>
 
@@ -247,12 +247,12 @@ export default function Layout() {
                 {t('footer.contactTitle')}
               </span>
               <div className="flex flex-col gap-3">
-                <FooterBadgeRow icon="mail" label="HELLO@LAPAINIT.COM" href="mailto:hello@lapainit.com" />
+                <FooterBadgeRow icon="mail" label="HELLO@AAPIT.COM" href="mailto:hello@aapit.com" />
                 <FooterRouteBadgeRow icon="layers" label={t('nav.services').toUpperCase()} to="/services" />
                 <FooterRouteBadgeRow icon="sell" label={t('nav.pricing').toUpperCase()} to="/pricing" />
-                <FooterBadgeRow icon="photo_camera" label="INSTAGRAM" href="https://instagram.com/lapainit" external />
-                <FooterBadgeRow icon="work" label="LINKEDIN" href="https://linkedin.com/company/lapainit" external />
-                <FooterBadgeRow icon="palette" label="BEHANCE" href="https://behance.net/lapainit" external />
+                <FooterBadgeRow icon="photo_camera" label="INSTAGRAM" href="https://instagram.com/aapit" external />
+                <FooterBadgeRow icon="work" label="LINKEDIN" href="https://linkedin.com/company/aapit" external />
+                <FooterBadgeRow icon="palette" label="BEHANCE" href="https://behance.net/aapit" external />
               </div>
             </div>
 
@@ -268,7 +268,7 @@ export default function Layout() {
                 >
                   <defs>
                     <path
-                      id="lapainit-seal-path"
+                      id="aapit-seal-path"
                       d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"
                     />
                   </defs>
@@ -280,7 +280,7 @@ export default function Layout() {
                     letterSpacing="2.4"
                     className="font-accent uppercase"
                   >
-                    <textPath href="#lapainit-seal-path" startOffset="0%">
+                    <textPath href="#aapit-seal-path" startOffset="0%">
                       STRATEGY · DESIGN · PRINT · SEO · AEO ·
                     </textPath>
                   </text>
@@ -288,7 +288,7 @@ export default function Layout() {
                 <div className="absolute w-14 h-14 bg-brand-accent rounded-full p-1.5 flex items-center justify-center border border-brand-ink">
                   <img
                     src={LOGO_URL}
-                    alt="Lapainit Rabbit Emblem"
+                    alt="Aapit Rabbit Emblem"
                     className="w-full h-full object-contain"
                   />
                 </div>
@@ -370,7 +370,7 @@ export default function Layout() {
                 className="bg-brand-bg w-full max-w-lg card-elevation-lg p-8 md:p-10 pointer-events-auto relative"
               >
                 <span className="inline-block px-3 py-1 bg-brand-accent text-brand-ink border border-brand-ink font-accent text-[10px] font-bold uppercase tracking-[0.2em] mb-4">
-                  LAPAINIT
+                  AAPIT
                 </span>
                 <h2 id="legal-modal-title" className="text-3xl font-display uppercase text-brand-ink mb-4">
                   {legalModal === 'privacy' ? t('legal.privacyTitle') : t('legal.termsTitle')}

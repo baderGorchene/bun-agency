@@ -76,7 +76,7 @@ export default function ChatWidget() {
                 <div className="w-9 h-9 bg-brand-accent rounded-full p-0.5 flex items-center justify-center shrink-0 border border-brand-ink">
                   <img
                     src="/logo-lapainit.png"
-                    alt="Lapainit"
+                    alt="Aapit"
                     className="w-full h-full object-contain"
                   />
                 </div>

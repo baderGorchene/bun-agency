@@ -214,7 +214,7 @@ export default function Services() {
               />
               <motion.img
                 src="/mascot-paperplane.png"
-                alt="Lapainit Mascot"
+                alt="Aapit Mascot"
                 style={prefersReducedMotion ? undefined : { y: mascotY }}
                 className="relative z-10 w-48 md:w-60 h-auto object-contain block select-none pointer-events-none will-change-transform"
               />

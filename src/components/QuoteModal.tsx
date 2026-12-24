@@ -40,8 +40,8 @@ export default function QuoteModal({ isOpen, onClose, planDetails }: QuoteModalP
       ? `$${planDetails.price.toLocaleString()}`
       : planDetails.priceLabel;
 
-  const mailtoHref = `mailto:hello@lapainit.com?subject=${encodeURIComponent(
-    `[Lapainit Quote] ${planDetails.title}`
+  const mailtoHref = `mailto:hello@aapit.com?subject=${encodeURIComponent(
+    `[Aapit Quote] ${planDetails.title}`
   )}&body=${encodeURIComponent(
     `Plan: ${planDetails.title}${displayPrice ? ` (${displayPrice})` : ''}\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\n\nIncluded:\n${(planDetails.features || []).map((f) => `- ${f}`).join('\n')}\n\nBrief:\n${brief}`
   )}`;
@@ -210,7 +210,7 @@ export default function QuoteModal({ isOpen, onClose, planDetails }: QuoteModalP
                           />
                           <img
                             src="/mascot-paperplane.png"
-                            alt="Lapainit Mascot"
+                            alt="Aapit Mascot"
                             className="relative z-10 w-36 md:w-44 h-auto object-contain mx-auto block select-none pointer-events-none"
                           />
                         </div>

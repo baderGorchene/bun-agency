@@ -106,9 +106,9 @@ export default function Home() {
         ref={heroRef}
         onMouseMove={handleHeroMouseMove}
         onMouseLeave={handleHeroMouseLeave}
-        className="border-b-2 border-brand-ink bg-brand-bg relative overflow-hidden"
+        className="border-b-2 border-brand-ink bg-brand-bg relative overflow-hidden min-h-[calc(100svh-77px)] flex flex-col"
       >
-        <div className="max-w-7xl mx-auto px-6 md:px-12 pt-8 md:pt-12">
+        <div className="max-w-7xl w-full mx-auto px-6 md:px-12 pt-8 md:pt-12 flex-1 flex flex-col justify-between">
           {/* Top 3-Column Editorial Meta Strip */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pb-8 md:pb-10 font-accent text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-ink">
             <div className="flex flex-col items-start gap-2">
@@ -132,7 +132,7 @@ export default function Home() {
           </div>
 
           {/* Asymmetric Poster Hero Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-end">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-end flex-1">
             {/* Left Column: 3-Line Stacked Typography + Value Prop + About & Globe */}
             <div className="lg:col-span-7 pb-12 md:pb-16 relative z-10">
               <motion.div
@@ -246,7 +246,7 @@ export default function Home() {
               {/* Plane 3: Hero Character Image with gentle scroll + pointer depth */}
               <motion.img
                 src="/hero-lapainit.png"
-                alt="Lapainit Creative Mascot"
+                alt="Aapit Creative Mascot"
                 style={prefersReducedMotion ? undefined : { y: mascotScrollY, x: mascotPointerX }}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -260,7 +260,7 @@ export default function Home() {
                 className="absolute bottom-6 end-0 md:end-2 bg-brand-ink text-white px-5 py-3.5 border-2 border-brand-ink z-20 shadow-[4px_4px_0px_#F04422] will-change-transform"
               >
                 <span className="font-display text-lg md:text-xl uppercase tracking-wide block leading-none">
-                  LAPAINIT
+                  AAPIT
                 </span>
                 <span className="font-accent text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-accent block mt-1.5">
                   CREATIVE & DIGITAL
@@ -338,11 +338,10 @@ export default function Home() {
                       <motion.span
                         animate={{ rotate: isOpen ? 45 : 0 }}
                         transition={SPRING_TACTILE}
-                        className={`w-6 h-6 flex items-center justify-center font-accent text-sm font-bold shrink-0 transition-colors ${
-                          isOpen
-                            ? 'bg-brand-accent text-brand-ink border border-brand-ink'
-                            : 'text-brand-ink group-hover:bg-brand-accent'
-                        }`}
+                        className={`w-6 h-6 flex items-center justify-center font-accent text-sm font-bold shrink-0 transition-colors ${isOpen
+                          ? 'bg-brand-accent text-brand-ink border border-brand-ink'
+                          : 'text-brand-ink group-hover:bg-brand-accent'
+                          }`}
                       >
                         +
                       </motion.span>

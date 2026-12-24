@@ -73,8 +73,8 @@ export default function Contact() {
   };
 
   const selectedServiceLabel = t(`contact.options.${service}`);
-  const mailtoHref = `mailto:hello@lapainit.com?subject=${encodeURIComponent(
-    `[Lapainit Brief] ${selectedServiceLabel}`
+  const mailtoHref = `mailto:hello@aapit.com?subject=${encodeURIComponent(
+    `[Aapit Brief] ${selectedServiceLabel}`
   )}&body=${encodeURIComponent(
     `Name: ${name}\nEmail: ${email}\nService: ${selectedServiceLabel}\n\nProject Details:\n${details}`
   )}`;
@@ -121,7 +121,7 @@ export default function Contact() {
                   icon="mail"
                   label={t('contact.info.emailLabel')}
                   value={t('contact.info.emailValue')}
-                  href="mailto:hello@lapainit.com"
+                  href="mailto:hello@aapit.com"
                   index={0}
                 />
                 <ContactInfo
@@ -155,7 +155,7 @@ export default function Contact() {
               >
                 <img
                   src="/logo-lapainit.png"
-                  alt="Lapainit Rabbit Emblem"
+                  alt="Aapit Rabbit Emblem"
                   className="w-full h-full object-contain"
                 />
               </motion.div>
@@ -252,7 +252,7 @@ export default function Contact() {
                       />
                       <img
                         src="/mascot-paperplane.png"
-                        alt="Lapainit Mascot"
+                        alt="Aapit Mascot"
                         className="relative z-10 w-40 md:w-48 h-auto object-contain mx-auto block select-none pointer-events-none"
                       />
                     </motion.div>
