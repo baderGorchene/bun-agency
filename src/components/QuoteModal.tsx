@@ -2,14 +2,14 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { trackEvent } from '../lib/analytics';
+import SendStep from './SendStep';
 
 interface QuoteModalProps {
   isOpen: boolean;
   onClose: () => void;
   planDetails: {
     title: string;
-    price?: number;
-    priceLabel?: string;
+    price?: string;
     features?: string[];
   };
 }
@@ -34,19 +34,8 @@ export default function QuoteModal({ isOpen, onClose, planDetails }: QuoteModalP
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
-    trackEvent('quote_request', { plan: planDetails.title, price: planDetails.price ?? planDetails.priceLabel });
+    trackEvent('quote_request', { plan: planDetails.title, price: planDetails.price });
   };
-
-  const displayPrice =
-    planDetails.price !== undefined
-      ? `$${planDetails.price.toLocaleString()}`
-      : planDetails.priceLabel;
-
-  const mailtoHref = `mailto:hello@aapit.com?subject=${encodeURIComponent(
-    `[Aapit Quote] ${planDetails.title}`
-  )}&body=${encodeURIComponent(
-    `Plan: ${planDetails.title}${displayPrice ? ` (${displayPrice})` : ''}\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\n\nIncluded:\n${(planDetails.features || []).map((f) => `- ${f}`).join('\n')}\n\nBrief:\n${brief}`
-  )}`;
 
   return (
     <AnimatePresence>
@@ -93,13 +82,13 @@ export default function QuoteModal({ isOpen, onClose, planDetails }: QuoteModalP
                     {planDetails.title}
                   </h2>
 
-                  {displayPrice && (
+                  {planDetails.price && (
                     <div className="mb-10 pb-8 border-b border-brand-ink/10">
                       <span className="font-accent text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-secondary block mb-2">
                         {t('quoteModal.estimatedInvestment')}
                       </span>
                       <div className="text-4xl md:text-5xl font-display text-brand-ink">
-                        {displayPrice}
+                        {planDetails.price}
                       </div>
                     </div>
                   )}
@@ -137,26 +126,28 @@ export default function QuoteModal({ isOpen, onClose, planDetails }: QuoteModalP
                         <form onSubmit={handleSubmit} className="space-y-6">
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div className="space-y-1.5">
-                              <label className="font-accent text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-secondary block">
+                              <label htmlFor="quote-name" className="font-accent text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-secondary block">
                                 {t('quoteModal.nameLabel')}
                               </label>
                               <input
                                 required
                                 type="text"
-                                value={name}
+                                id="quote-name"
+                              value={name}
                                 onChange={(e) => setName(e.target.value)}
                                 className="w-full input-editorial text-sm text-brand-ink placeholder:text-brand-secondary/50"
                                 placeholder={t('quoteModal.namePlaceholder')}
                               />
                             </div>
                             <div className="space-y-1.5">
-                              <label className="font-accent text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-secondary block">
+                              <label htmlFor="quote-email" className="font-accent text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-secondary block">
                                 {t('quoteModal.emailLabel')}
                               </label>
                               <input
                                 required
                                 type="email"
-                                value={email}
+                                id="quote-email"
+                              value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 className="w-full input-editorial text-sm text-brand-ink placeholder:text-brand-secondary/50"
                                 placeholder={t('quoteModal.emailPlaceholder')}
@@ -165,12 +156,13 @@ export default function QuoteModal({ isOpen, onClose, planDetails }: QuoteModalP
                           </div>
 
                           <div className="space-y-1.5">
-                            <label className="font-accent text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-secondary block">
+                            <label htmlFor="quote-phone" className="font-accent text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-secondary block">
                               {t('quoteModal.phoneLabel')}
                             </label>
                             <input
                               required
                               type="tel"
+                              id="quote-phone"
                               value={phone}
                               onChange={(e) => setPhone(e.target.value)}
                               className="w-full input-editorial text-sm text-brand-ink placeholder:text-brand-secondary/50"
@@ -179,10 +171,11 @@ export default function QuoteModal({ isOpen, onClose, planDetails }: QuoteModalP
                           </div>
 
                           <div className="space-y-2">
-                            <label className="font-accent text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-secondary block">
+                            <label htmlFor="quote-brief" className="font-accent text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-secondary block">
                               {t('quoteModal.briefLabel')}
                             </label>
                             <textarea
+                              id="quote-brief"
                               value={brief}
                               onChange={(e) => setBrief(e.target.value)}
                               className="w-full bg-brand-surface border border-brand-ink/20 p-4 min-h-[110px] font-sans focus:outline-none focus:border-brand-ink transition-colors text-sm text-brand-ink placeholder:text-brand-secondary/50"
@@ -199,46 +192,20 @@ export default function QuoteModal({ isOpen, onClose, planDetails }: QuoteModalP
                         </form>
                       </motion.div>
                     ) : (
-                      <motion.div
-                        key="quote-success"
-                        initial={{ opacity: 0, scale: 0.96 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        className="py-12 text-center flex flex-col items-center justify-center h-full"
-                      >
-                        <div className="relative mb-5 flex items-end justify-center">
-                          <div
-                            aria-hidden="true"
-                            className="absolute bottom-1 w-28 h-28 rounded-full bg-brand-accent border-2 border-brand-ink"
-                          />
-                          <img
-                            src="/mascot-paperplane.png"
-                            alt="Aapit rabbit mascot holding a paper airplane to confirm your quote request"
-                            width={520}
-                            height={576}
-                            className="relative z-10 w-36 md:w-44 h-auto object-contain mx-auto block select-none pointer-events-none"
-                          />
-                        </div>
-                        <h3 className="text-3xl font-display uppercase text-brand-ink mb-3">
-                          {t('quoteModal.successTitle')}
-                        </h3>
-                        <p className="font-sans text-sm text-brand-secondary max-w-sm leading-relaxed mb-8">
-                          {t('quoteModal.successDesc', { name, plan: planDetails.title })}
-                        </p>
-                        <div className="flex flex-wrap justify-center gap-3">
-                          <a
-                            href={mailtoHref}
-                            className="btn-lime px-6 py-3.5 text-xs font-accent font-semibold uppercase tracking-[0.16em]"
-                          >
-                            {t('quoteModal.openEmail')}
-                          </a>
-                          <button
-                            type="button"
-                            onClick={handleClose}
-                            className="btn-outline px-6 py-3.5 text-xs font-accent font-semibold uppercase tracking-[0.16em]"
-                          >
-                            {t('quoteModal.done')}
-                          </button>
-                        </div>
+                      <motion.div key="quote-send" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+                        <SendStep
+                          name={name}
+                          subject={`Aapit: ${planDetails.title}`}
+                          fields={[
+                            [t('lead.name'), name],
+                            [t('lead.email'), email],
+                            [t('lead.phone'), phone],
+                            [t('lead.plan'), [planDetails.title, planDetails.price].filter(Boolean).join(', ')],
+                            [t('lead.service'), (planDetails.features ?? []).join(', ')],
+                            [t('lead.message'), brief],
+                          ]}
+                          onEdit={() => setSubmitted(false)}
+                        />
                       </motion.div>
                     )}
                   </AnimatePresence>

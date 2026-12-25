@@ -1,39 +1,32 @@
-import {
-  SITE_URL,
-  SITE_NAME,
-  SITE_EMAIL,
-  DEFAULT_OG_IMAGE,
-  SOCIAL_URLS,
-  type ServiceDefinition,
-  type CaseStudyDefinition,
-} from '../data/site';
+import i18n, { localePath } from '../i18n';
+import { SITE_URL, SITE_NAME, SITE_EMAIL, SOCIAL_URLS, WHATSAPP_NUMBER } from '../data/site';
+import { MONTHLY, PRICES, type PriceId } from '../data/prices';
 
 export type JsonLdObject = Record<string, unknown>;
+
+const ORG_ID = `${SITE_URL}/#organization`;
+const AREA_SERVED = ['France', 'Tunisia'].map((name) => ({ '@type': 'Country', name }));
+const absolute = (path: string) => SITE_URL + localePath(i18n.language, path);
 
 export function buildOrganizationSchema(): JsonLdObject {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': ORG_ID,
     name: SITE_NAME,
     url: SITE_URL,
     logo: `${SITE_URL}/logo-lapainit.png`,
+    description: i18n.t('home.desc'),
     email: SITE_EMAIL,
-    sameAs: [SOCIAL_URLS.instagram, SOCIAL_URLS.linkedin, SOCIAL_URLS.behance],
-  };
-}
-
-export function buildProfessionalServiceSchema(description: string): JsonLdObject {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    name: SITE_NAME,
-    url: SITE_URL,
-    image: DEFAULT_OG_IMAGE,
-    email: SITE_EMAIL,
-    description,
-    areaServed: 'Worldwide',
-    priceRange: '$$',
-    sameAs: [SOCIAL_URLS.instagram, SOCIAL_URLS.linkedin, SOCIAL_URLS.behance],
+    areaServed: AREA_SERVED,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      email: SITE_EMAIL,
+      ...(WHATSAPP_NUMBER && { telephone: `+${WHATSAPP_NUMBER}` }),
+      availableLanguage: ['fr', 'ar', 'en'],
+    },
+    sameAs: Object.values(SOCIAL_URLS),
   };
 }
 
@@ -42,97 +35,57 @@ export function buildWebSiteSchema(): JsonLdObject {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: SITE_NAME,
-    url: SITE_URL,
-    inLanguage: ['en', 'fr', 'ar'],
+    url: absolute('/'),
+    inLanguage: i18n.language,
+    publisher: { '@id': ORG_ID },
   };
 }
 
-export function buildBreadcrumbSchema(
-  items: Array<{ name: string; path: string }>
-): JsonLdObject {
+export function buildBreadcrumbSchema(items: Array<{ name: string; path: string }>): JsonLdObject {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: items.map((item, idx) => ({
+    itemListElement: items.map((item, i) => ({
       '@type': 'ListItem',
-      position: idx + 1,
+      position: i + 1,
       name: item.name,
-      item: `${SITE_URL}${item.path === '/' ? '' : item.path}`,
+      item: absolute(item.path),
     })),
   };
 }
 
-export function buildServiceSchema(
-  service: ServiceDefinition,
-  title: string,
-  description: string
-): JsonLdObject {
+export function buildServiceSchema(id: PriceId, name: string, description: string, path: string): JsonLdObject {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: title,
+    name,
     description,
-    serviceType: title,
-    provider: {
-      '@type': 'Organization',
-      name: SITE_NAME,
-      url: SITE_URL,
-    },
-    areaServed: 'Worldwide',
-    url: `${SITE_URL}/services/${service.slug}`,
-    offers: {
+    serviceType: name,
+    url: absolute(path),
+    provider: { '@type': 'Organization', '@id': ORG_ID, name: SITE_NAME, url: SITE_URL },
+    areaServed: AREA_SERVED,
+    offers: PRICES[id].map((minPrice, i) => ({
       '@type': 'Offer',
-      priceCurrency: 'USD',
-      price: service.priceFrom.replace(/[^0-9.]/g, ''),
-      availability: 'https://schema.org/InStock',
-      url: `${SITE_URL}/contact?service=${service.contactParam}`,
-    },
-  };
-}
-
-export function buildCaseStudySchema(
-  study: CaseStudyDefinition,
-  title: string,
-  summary: string
-): JsonLdObject {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: title,
-    description: summary,
-    image: `${SITE_URL}${study.image}`,
-    datePublished: `${study.year}-01-15`,
-    dateModified: '2026-12-25',
-    author: {
-      '@type': 'Organization',
-      name: SITE_NAME,
-      url: SITE_URL,
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: SITE_NAME,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${SITE_URL}/logo-lapainit.png`,
+      url: absolute('/pricing'),
+      priceSpecification: {
+        '@type': MONTHLY.includes(id) ? 'UnitPriceSpecification' : 'PriceSpecification',
+        minPrice,
+        priceCurrency: ['EUR', 'TND'][i],
+        ...(MONTHLY.includes(id) && { unitCode: 'MON' }),
       },
-    },
-    mainEntityOfPage: `${SITE_URL}/work/${study.slug}`,
+    })),
   };
 }
 
-export function buildFaqSchema(
-  items: Array<{ q: string; a: string }>
-): JsonLdObject {
+export function buildFaqSchema(items: Array<{ q: string; a: string }>): JsonLdObject {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: items.map((item) => ({
+    inLanguage: i18n.language,
+    mainEntity: items.map(({ q, a }) => ({
       '@type': 'Question',
-      name: item.q,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.a,
-      },
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
     })),
   };
 }
@@ -148,14 +101,15 @@ export function buildCollectionPageSchema(
     '@type': 'CollectionPage',
     name,
     description,
-    url: `${SITE_URL}${path}`,
+    url: absolute(path),
+    inLanguage: i18n.language,
     mainEntity: {
       '@type': 'ItemList',
-      itemListElement: items.map((item, idx) => ({
+      itemListElement: items.map((item, i) => ({
         '@type': 'ListItem',
-        position: idx + 1,
+        position: i + 1,
         name: item.name,
-        url: `${SITE_URL}${item.path}`,
+        url: absolute(item.path),
       })),
     },
   };

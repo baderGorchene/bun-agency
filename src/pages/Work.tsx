@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { CASE_STUDIES, SERVICES } from '../data/site';
@@ -13,22 +13,19 @@ export default function Work() {
   return (
     <div className="relative min-h-screen overflow-hidden">
       <SeoHead
-        title="Selected Work & Case Studies | Aapit"
-        description="Explore small business case studies from Aapit: print & brand kits, fast Shopify storefronts, AI search (AEO), and vertical launch videos."
-        canonicalPath="/work"
+        title={t('seo.work.title')}
+        description={t('seo.work.desc')}
+        path="/work"
         schema={[
           buildCollectionPageSchema(
-            'Aapit Case Studies',
-            'Selected creative and digital case studies for small businesses.',
+            t('home.featured.label'),
+            t('work.desc'),
             '/work',
-            CASE_STUDIES.map((cs) => ({
-              name: t(`home.featured.${cs.i18nKey}.title`),
-              path: `/work/${cs.slug}`,
-            }))
+            CASE_STUDIES.map((cs) => ({ name: t(`home.featured.${cs.i18nKey}.title`), path: `/work/${cs.slug}` }))
           ),
           buildBreadcrumbSchema([
-            { name: 'Home', path: '/' },
-            { name: 'Work', path: '/work' },
+            { name: t('nav.home'), path: '/' },
+            { name: t('nav.work'), path: '/work' },
           ]),
         ]}
       />
@@ -46,11 +43,11 @@ export default function Work() {
                 {t('home.featured.label')}
               </span>
             </div>
-            <h1 className="text-5xl md:text-[7rem] font-display uppercase text-brand-ink mb-6 leading-[0.9] tracking-tight">
-              <span className="block">Selected</span>
+            <h1 className="text-5xl md:text-7xl lg:text-[6rem] font-display uppercase text-brand-ink mb-6 leading-[0.9] tracking-tight">
+              <span className="block">{t('work.title1')}</span>{' '}
               <span className="inline-flex items-baseline flex-wrap mt-2">
                 <span className="bg-brand-accent text-brand-ink px-4 py-0.5 border-2 border-brand-ink inline-block">
-                  Case Studies
+                  {t('work.title2')}
                 </span>
                 <span
                   aria-hidden="true"
@@ -60,7 +57,7 @@ export default function Work() {
             </h1>
           </motion.div>
           <p className="font-sans text-lg md:text-2xl text-brand-secondary max-w-3xl border-s-4 border-brand-ink ps-6 py-1 leading-relaxed">
-            Real outcomes across print, web development, short-form video, SEO, and AI search — built for small business teams.
+            {t('work.desc')}
           </p>
         </section>
 
@@ -80,13 +77,13 @@ export default function Work() {
                 <div className="aspect-[16/10] bg-brand-ink border-b-2 border-brand-ink overflow-hidden relative">
                   <img
                     src={cs.image}
-                    alt={cs.imageAlt}
+                    alt={t(`home.featured.${cs.i18nKey}.alt`)}
                     width={cs.width}
                     height={cs.height}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 block"
                   />
                   <span className="absolute top-3 start-3 px-2.5 py-1 bg-brand-accent text-brand-ink border border-brand-ink font-accent text-[10px] font-bold uppercase tracking-[0.14em]">
-                    {t(`home.featured.${cs.i18nKey}.metric`)}
+                    {t('work.concept')}
                   </span>
                 </div>
                 <div className="p-7 flex flex-col flex-1 justify-between gap-6">
@@ -107,8 +104,8 @@ export default function Work() {
                     </p>
                   </div>
                   <span className="inline-flex items-center gap-2 font-accent text-xs font-bold uppercase tracking-[0.16em] text-brand-ink">
-                    Read case study
-                    <span className="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1">
+                    {t('ui.readConcept')}
+                    <span className="material-symbols-outlined rtl:-scale-x-100 text-sm transition-transform group-hover:translate-x-1" aria-hidden="true">
                       arrow_forward
                     </span>
                   </span>
@@ -120,7 +117,7 @@ export default function Work() {
 
         <RelatedServices
           slugs={SERVICES.slice(0, 3).map((s) => s.slug)}
-          heading="Explore Core Services"
+          heading={t('nav.services')}
         />
 
         <section className="p-10 md:p-14 bg-brand-ink text-white card-elevation-accent paper-ink-grain relative overflow-hidden">
@@ -128,18 +125,18 @@ export default function Work() {
           <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
             <div className="max-w-xl">
               <h2 className="text-3xl md:text-5xl font-display uppercase mb-3">
-                Want results like these?
+                {t('work.ctaTitle')}
               </h2>
               <p className="font-sans text-white/75 text-base">
-                Pick a transparent package or tell us about your business and we will send a practical plan within 24 hours.
+                {t('work.ctaDesc')}
               </p>
             </div>
             <div className="flex flex-wrap gap-4">
               <Link to="/pricing" className="btn-outline border-white text-white hover:bg-brand-surface hover:text-brand-ink px-7 py-4 text-xs font-accent font-semibold uppercase tracking-[0.16em]">
-                See Pricing
+                {t('nav.pricing')}
               </Link>
               <Link to="/contact" className="btn-lime-dark px-8 py-4 text-xs font-accent font-semibold uppercase tracking-[0.16em]">
-                Start a Project
+                {t('nav.startProject')}
               </Link>
             </div>
           </div>

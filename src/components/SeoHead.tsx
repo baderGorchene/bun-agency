@@ -1,82 +1,55 @@
-import { useEffect } from 'react';
-import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from '../data/site';
+import { useTranslation } from 'react-i18next';
+import { SITE_URL, SITE_NAME } from '../data/site';
+import { LANGS, localePath } from '../i18n';
 import type { JsonLdObject } from '../lib/schema';
 
 interface SeoHeadProps {
   title: string;
   description: string;
-  canonicalPath: string;
+  /** Page path without its language prefix, e.g. "/pricing". */
+  path: string;
   ogImage?: string;
-  ogType?: 'website' | 'article';
   noindex?: boolean;
-  schema?: JsonLdObject | JsonLdObject[];
+  schema?: JsonLdObject[];
 }
 
-function setMetaTag(attr: 'name' | 'property', key: string, content: string): void {
-  let el = document.head.querySelector(`meta[${attr}="${key}"]`);
-  if (!el) {
-    el = document.createElement('meta');
-    el.setAttribute(attr, key);
-    document.head.appendChild(el);
-  }
-  el.setAttribute('content', content);
-}
+const OG_LOCALES: Record<string, string> = { fr: 'fr_FR', en: 'en_US', ar: 'ar_AR' };
 
-function setCanonicalLink(href: string): void {
-  let link = document.head.querySelector('link[rel="canonical"]');
-  if (!link) {
-    link = document.createElement('link');
-    link.setAttribute('rel', 'canonical');
-    document.head.appendChild(link);
-  }
-  link.setAttribute('href', href);
-}
+/** React 19 moves title, meta and link tags into <head>, on the server and in the browser. */
+export default function SeoHead({ title, description, path, ogImage, noindex = false, schema = [] }: SeoHeadProps) {
+  const lang = useTranslation().i18n.language;
+  const url = SITE_URL + localePath(lang, path);
+  const image = SITE_URL + (ogImage ?? `/og-${lang}.png`);
 
-export default function SeoHead({
-  title,
-  description,
-  canonicalPath,
-  ogImage = DEFAULT_OG_IMAGE,
-  ogType = 'website',
-  noindex = false,
-  schema,
-}: SeoHeadProps) {
-  useEffect(() => {
-    const cleanPath = canonicalPath === '/' ? '' : canonicalPath.replace(/\/+$/, '');
-    const canonicalUrl = `${SITE_URL}${cleanPath}`;
-    const resolvedImage = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogImage}`;
-
-    document.title = title;
-    setMetaTag('name', 'description', description);
-    setMetaTag('name', 'robots', noindex ? 'noindex, follow' : 'index, follow');
-    setCanonicalLink(canonicalUrl);
-
-    setMetaTag('property', 'og:site_name', SITE_NAME);
-    setMetaTag('property', 'og:title', title);
-    setMetaTag('property', 'og:description', description);
-    setMetaTag('property', 'og:url', canonicalUrl);
-    setMetaTag('property', 'og:type', ogType);
-    setMetaTag('property', 'og:image', resolvedImage);
-
-    setMetaTag('name', 'twitter:card', 'summary_large_image');
-    setMetaTag('name', 'twitter:title', title);
-    setMetaTag('name', 'twitter:description', description);
-    setMetaTag('name', 'twitter:image', resolvedImage);
-
-    // Replace any previously injected route schema scripts
-    document.head.querySelectorAll('script[data-aapit-schema="true"]').forEach((n) => n.remove());
-
-    if (schema) {
-      const list = Array.isArray(schema) ? schema : [schema];
-      list.forEach((entry) => {
-        const script = document.createElement('script');
-        script.type = 'application/ld+json';
-        script.setAttribute('data-aapit-schema', 'true');
-        script.textContent = JSON.stringify(entry);
-        document.head.appendChild(script);
-      });
-    }
-  }, [title, description, canonicalPath, ogImage, ogType, noindex, schema]);
-
-  return null;
+  return (
+    <>
+      <title>{title}</title>
+      <meta name="description" content={description} />
+      <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+      {!noindex && (
+        <>
+          <link rel="canonical" href={url} />
+          {LANGS.map((l) => (
+            <link key={l} rel="alternate" hrefLang={l} href={SITE_URL + localePath(l, path)} />
+          ))}
+          <link rel="alternate" hrefLang="x-default" href={SITE_URL + localePath('fr', path)} />
+        </>
+      )}
+      <meta property="og:site_name" content={SITE_NAME} />
+      <meta property="og:locale" content={OG_LOCALES[lang]} />
+      <meta property="og:type" content="website" />
+      <meta property="og:url" content={url} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:image" content={image} />
+      <meta name="twitter:card" content="summary_large_image" />
+      {schema.map((entry, i) => (
+        <script
+          key={i}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(entry).replace(/</g, '\\u003c') }}
+        />
+      ))}
+    </>
+  );
 }

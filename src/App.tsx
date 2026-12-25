@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route } from 'react-router';
 import { MotionConfig } from 'motion/react';
 import Layout from './components/Layout';
 import Home from './pages/Home';
@@ -8,32 +8,28 @@ import Work from './pages/Work';
 import CaseStudyDetail from './pages/CaseStudyDetail';
 import Pricing from './pages/Pricing';
 import Contact from './pages/Contact';
+import Market from './pages/Market';
 import NotFound from './pages/NotFound';
+import { MARKETS } from './data/site';
 
+/** The router around this sets the language prefix as its basename, so links stay prefix-free. */
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Layout />}>
-            <Route index element={<Home />} />
-            <Route path="services" element={<Services />} />
-            <Route path="services/:slug" element={<ServiceDetail />} />
-            <Route path="work" element={<Work />} />
-            <Route path="work/:slug" element={<CaseStudyDetail />} />
-            <Route path="pricing" element={<Pricing />} />
-            <Route path="contact" element={<Contact />} />
-            <Route path="portfolio" element={<Navigate to="/work" replace />} />
-            <Route path="projects" element={<Navigate to="/work" replace />} />
-            <Route path="case-studies" element={<Navigate to="/work" replace />} />
-            <Route path="quote" element={<Navigate to="/pricing" replace />} />
-            <Route path="book" element={<Navigate to="/contact" replace />} />
-            <Route path="services/video" element={<Navigate to="/services/video-creation" replace />} />
-            <Route path="services/aeo" element={<Navigate to="/services/ai-search-aeo" replace />} />
-            <Route path="*" element={<NotFound />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="services" element={<Services />} />
+          <Route path="services/:slug" element={<ServiceDetail />} />
+          <Route path="work" element={<Work />} />
+          <Route path="work/:slug" element={<CaseStudyDetail />} />
+          <Route path="pricing" element={<Pricing />} />
+          <Route path="contact" element={<Contact />} />
+          <Route path={MARKETS.france.path} element={<Market id="france" />} />
+          <Route path={MARKETS.tunisie.path} element={<Market id="tunisie" />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
     </MotionConfig>
   );
 }

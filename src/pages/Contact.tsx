@@ -1,27 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import React, { useId, useState } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform, useSpring, useReducedMotion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router';
 import SeoHead from '../components/SeoHead';
+import SendStep from '../components/SendStep';
+import { SERVICES, SITE_EMAIL, WHATSAPP_NUMBER } from '../data/site';
 import { buildBreadcrumbSchema } from '../lib/schema';
 import { trackEvent } from '../lib/analytics';
 import { EASE_EXPO, SPRING_PARALLAX } from '../lib/motion';
 
-const SERVICE_KEYS = [
-  'websites',
-  'graphic-design',
-  'video',
-  'printing',
-  'seo',
-  'aeo',
-  'full-package'
-] as const;
-
-type ServiceKey = typeof SERVICE_KEYS[number];
-
-function isValidServiceKey(val: string | null): val is ServiceKey {
-  return !!val && (SERVICE_KEYS as readonly string[]).includes(val);
-}
+const SERVICE_KEYS: string[] = [...SERVICES.map((s) => s.slug), 'full-package'];
 
 interface InputFieldProps {
   label: string;
@@ -51,17 +39,11 @@ export default function Contact() {
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [service, setService] = useState<ServiceKey>(
-    isValidServiceKey(serviceParam) ? serviceParam : 'websites'
+  const [service, setService] = useState(
+    serviceParam && SERVICE_KEYS.includes(serviceParam) ? serviceParam : 'websites'
   );
   const [details, setDetails] = useState('');
   const [submitted, setSubmitted] = useState(false);
-
-  useEffect(() => {
-    if (isValidServiceKey(serviceParam)) {
-      setService(serviceParam);
-    }
-  }, [serviceParam]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -69,30 +51,20 @@ export default function Contact() {
     trackEvent('form_submit', { form: 'contact', service });
   };
 
-  const handleReset = () => {
-    setSubmitted(false);
-    setName('');
-    setEmail('');
-    setDetails('');
-  };
-
-  const selectedServiceLabel = t(`contact.options.${service}`);
-  const mailtoHref = `mailto:hello@aapit.com?subject=${encodeURIComponent(
-    `[Aapit Brief] ${selectedServiceLabel}`
-  )}&body=${encodeURIComponent(
-    `Name: ${name}\nEmail: ${email}\nService: ${selectedServiceLabel}\n\nProject Details:\n${details}`
-  )}`;
+  const serviceLabel = (key: string) => t(key === 'full-package' ? 'contact.options.full-package' : `svc.${key}.title`);
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-brand-bg">
       <SeoHead
-        title="Contact & Start a Project | Aapit"
-        description="Start your small business website, brand design, video, print, SEO, or AI search project with Aapit. Reply within 24 hours."
-        canonicalPath="/contact"
-        schema={buildBreadcrumbSchema([
-          { name: 'Home', path: '/' },
-          { name: 'Contact', path: '/contact' },
-        ])}
+        title={t('seo.contact.title')}
+        description={t('seo.contact.desc')}
+        path="/contact"
+        schema={[
+          buildBreadcrumbSchema([
+            { name: t('nav.home'), path: '/' },
+            { name: t('nav.contact'), path: '/contact' },
+          ]),
+        ]}
       />
       <div className="max-w-7xl mx-auto px-6 py-20 md:py-28 md:px-12 relative z-10">
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-10 items-start relative">
@@ -112,8 +84,8 @@ export default function Contact() {
                 </span>
               </div>
 
-              <h1 className="text-5xl md:text-[6.2rem] font-display uppercase text-brand-ink mb-8 leading-[0.9] tracking-tight relative">
-                <span className="block">{t('contact.title1')}</span>
+              <h1 className="text-4xl sm:text-6xl lg:text-[3rem] xl:text-[3.2rem] font-display uppercase text-brand-ink mb-8 leading-[0.9] tracking-tight relative">
+                <span className="block">{t('contact.title1')}</span>{' '}
                 <span className="inline-flex items-baseline flex-wrap mt-2">
                   <span className="bg-brand-accent text-brand-ink px-4 py-0.5 border-2 border-brand-ink inline-block">
                     {t('contact.title2')}
@@ -133,10 +105,19 @@ export default function Contact() {
                 <ContactInfo
                   icon="mail"
                   label={t('contact.info.emailLabel')}
-                  value={t('contact.info.emailValue')}
-                  href="mailto:hello@aapit.com"
+                  value={SITE_EMAIL}
+                  href={`mailto:${SITE_EMAIL}`}
                   index={0}
                 />
+                {WHATSAPP_NUMBER && (
+                  <ContactInfo
+                    icon="chat"
+                    label={t('contact.info.whatsappLabel')}
+                    value={`+${WHATSAPP_NUMBER}`.replace(/^(\+216)(\d{2})(\d{3})(\d{3})$/, '$1 $2 $3 $4')}
+                    href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                    index={1}
+                  />
+                )}
                 <ContactInfo
                   icon="location_on"
                   label={t('contact.info.studioLabel')}
@@ -168,14 +149,14 @@ export default function Contact() {
               >
                 <img
                   src="/logo-lapainit.png"
-                  alt="Aapit rabbit emblem"
+                  alt=""
                   width={512}
                   height={512}
                   className="w-full h-full object-contain"
                 />
               </motion.div>
 
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="wait" initial={false}>
                 {!submitted ? (
                   <motion.form
                     key="form"
@@ -203,17 +184,18 @@ export default function Contact() {
                     </div>
 
                     <div className="relative group">
-                      <label className="font-accent text-[11px] font-bold uppercase tracking-[0.18em] text-brand-secondary block mb-2 group-focus-within:text-brand-ink transition-colors">
+                      <label htmlFor="contact-service" className="font-accent text-[11px] font-bold uppercase tracking-[0.18em] text-brand-secondary block mb-2 group-focus-within:text-brand-ink transition-colors">
                         {t('contact.form.serviceLabel')}
                       </label>
                       <select
+                        id="contact-service"
                         value={service}
-                        onChange={(e) => setService(e.target.value as ServiceKey)}
+                        onChange={(e) => setService(e.target.value)}
                         className="w-full input-editorial bg-transparent appearance-none cursor-pointer text-brand-ink pe-8"
                       >
                         {SERVICE_KEYS.map((key) => (
                           <option key={key} value={key}>
-                            {t(`contact.options.${key}`)}
+                            {serviceLabel(key)}
                           </option>
                         ))}
                       </select>
@@ -223,10 +205,11 @@ export default function Contact() {
                     </div>
 
                     <div>
-                      <label className="font-accent text-[11px] font-bold uppercase tracking-[0.18em] text-brand-secondary block mb-3">
+                      <label htmlFor="contact-details" className="font-accent text-[11px] font-bold uppercase tracking-[0.18em] text-brand-secondary block mb-3">
                         {t('contact.form.detailsLabel')}
                       </label>
                       <textarea
+                        id="contact-details"
                         rows={5}
                         value={details}
                         onChange={(e) => setDetails(e.target.value)}
@@ -242,58 +225,25 @@ export default function Contact() {
                     >
                       <span className="flex items-center justify-center gap-3">
                         {t('contact.form.submit')}
-                        <span className="material-symbols-outlined text-base transition-transform duration-300 group-hover:translate-x-1.5">
+                        <span className="material-symbols-outlined rtl:-scale-x-100 text-base transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden="true">
                           trending_flat
                         </span>
                       </span>
                     </button>
                   </motion.form>
                 ) : (
-                  <motion.div
-                    key="success"
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="text-center py-16 relative z-10 flex flex-col items-center"
-                  >
-                    <motion.div
-                      className="relative mb-6 flex items-end justify-center"
-                      initial={{ scale: 0.9, y: 12, opacity: 0 }}
-                      animate={{ scale: 1, y: 0, opacity: 1 }}
-                      transition={{ type: "spring", damping: 18 }}
-                    >
-                      <div
-                        aria-hidden="true"
-                        className="absolute bottom-2 w-32 h-32 rounded-full bg-brand-accent border-2 border-brand-ink"
-                      />
-                      <img
-                        src="/mascot-paperplane.png"
-                        alt="Aapit rabbit mascot holding a paper airplane to confirm your inquiry"
-                        width={520}
-                        height={576}
-                        className="relative z-10 w-40 md:w-48 h-auto object-contain mx-auto block select-none pointer-events-none"
-                      />
-                    </motion.div>
-                    <h2 className="text-4xl font-display uppercase mb-4 text-brand-ink">
-                      {t('contact.success.title')}
-                    </h2>
-                    <p className="font-sans text-brand-secondary mb-10 max-w-md leading-relaxed">
-                      {t('contact.success.desc', { name, service: selectedServiceLabel })}
-                    </p>
-                    <div className="flex flex-wrap items-center justify-center gap-4">
-                      <a
-                        href={mailtoHref}
-                        className="btn-lime px-8 py-3.5 font-accent text-xs font-semibold uppercase tracking-[0.16em]"
-                      >
-                        {t('contact.success.openEmail')}
-                      </a>
-                      <button
-                        type="button"
-                        onClick={handleReset}
-                        className="btn-outline px-8 py-3.5 font-accent text-xs font-semibold uppercase tracking-[0.16em]"
-                      >
-                        {t('contact.success.sendAnother')}
-                      </button>
-                    </div>
+                  <motion.div key="send" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+                    <SendStep
+                      name={name}
+                      subject={`Aapit: ${serviceLabel(service)}`}
+                      fields={[
+                        [t('lead.name'), name],
+                        [t('lead.email'), email],
+                        [t('lead.service'), serviceLabel(service)],
+                        [t('lead.message'), details],
+                      ]}
+                      onEdit={() => setSubmitted(false)}
+                    />
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -306,6 +256,7 @@ export default function Contact() {
 }
 
 function InputField({ label, placeholder, type = "text", value, onChange, index = 0 }: InputFieldProps) {
+  const id = useId();
   return (
     <motion.div
       initial={{ opacity: 0, y: 12 }}
@@ -313,10 +264,11 @@ function InputField({ label, placeholder, type = "text", value, onChange, index 
       transition={{ delay: 0.15 + index * 0.06, duration: 0.4 }}
       className="relative group"
     >
-      <label className="font-accent text-[11px] font-bold uppercase tracking-[0.18em] text-brand-secondary block mb-1.5 group-focus-within:text-brand-ink transition-colors">
+      <label htmlFor={id} className="font-accent text-[11px] font-bold uppercase tracking-[0.18em] text-brand-secondary block mb-1.5 group-focus-within:text-brand-ink transition-colors">
         {label}
       </label>
       <input
+        id={id}
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -339,7 +291,7 @@ function ContactInfo({ icon, label, value, href, index }: ContactInfoProps) {
           {label}
         </span>
         <span className="font-sans text-base font-medium text-brand-ink group-hover:underline">
-          {value}
+          <bdi>{value}</bdi>
         </span>
       </div>
     </>

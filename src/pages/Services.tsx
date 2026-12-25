@@ -1,15 +1,16 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'motion/react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import SeoHead from '../components/SeoHead';
 import { RelatedCaseStudies } from '../components/RelatedLinks';
 import { CASE_STUDIES, SERVICES } from '../data/site';
+import { MONTHLY, PRICES, formatPrice } from '../data/prices';
 import { buildBreadcrumbSchema, buildCollectionPageSchema } from '../lib/schema';
 import { EASE_EXPO, SPRING_PARALLAX, staggerContainer, fadeUpItem } from '../lib/motion';
 
 export default function Services() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const prefersReducedMotion = useReducedMotion();
   const ctaRef = useRef<HTMLElement>(null);
 
@@ -22,33 +23,29 @@ export default function Services() {
   const mascotY = useSpring(useTransform(ctaScroll, [0, 1], [12, -12]), SPRING_PARALLAX);
 
   const services = SERVICES.map((s) => ({
-    slug: s.slug,
-    contactParam: s.contactParam,
-    icon: s.icon,
-    title: t(`services.arr.${s.i18nIndex}.title`),
-    desc: t(`services.arr.${s.i18nIndex}.desc`),
-    features: [0, 1, 2, 3].map((fi) => t(`services.arr.${s.i18nIndex}.f${fi}`)),
+    ...s,
+    title: t(`svc.${s.slug}.title`),
+    desc: t(`svc.${s.slug}.desc`),
+    features: [0, 1, 2, 3].map((fi) => t(`svc.${s.slug}.f${fi}`)),
+    price: formatPrice(PRICES[s.slug], i18n.language).main + (MONTHLY.includes(s.slug) ? t('ui.perMonth') : ''),
   }));
 
   return (
     <div className="relative min-h-screen overflow-hidden">
       <SeoHead
-        title="Creative & Digital Services for Small Business | Aapit"
-        description="Websites, graphic design, video creation, printing, local SEO, and AI search (AEO) built under one roof for small businesses."
-        canonicalPath="/services"
+        title={t('seo.services.title')}
+        description={t('seo.services.desc')}
+        path="/services"
         schema={[
           buildCollectionPageSchema(
-            'Aapit Services',
-            'Six creative and digital disciplines for small businesses.',
+            t('nav.services'),
+            t('services.desc'),
             '/services',
-            SERVICES.map((s) => ({
-              name: t(`services.arr.${s.i18nIndex}.title`),
-              path: `/services/${s.slug}`,
-            }))
+            services.map((s) => ({ name: s.title, path: `/services/${s.slug}` }))
           ),
           buildBreadcrumbSchema([
-            { name: 'Home', path: '/' },
-            { name: 'Services', path: '/services' },
+            { name: t('nav.home'), path: '/' },
+            { name: t('nav.services'), path: '/services' },
           ]),
         ]}
       />
@@ -66,8 +63,8 @@ export default function Services() {
                 {t('services.label')}
               </span>
             </div>
-            <h1 className="text-5xl md:text-[7rem] font-display uppercase text-brand-ink mb-8 leading-[0.9] tracking-tight">
-              <span className="block">{t('services.title1')}</span>
+            <h1 className="text-5xl md:text-7xl lg:text-[6rem] font-display uppercase text-brand-ink mb-8 leading-[0.9] tracking-tight">
+              <span className="block">{t('services.title1')}</span>{' '}
               <span className="inline-flex items-baseline flex-wrap mt-2">
                 <span className="bg-brand-accent text-brand-ink px-4 py-0.5 border-2 border-brand-ink inline-block">
                   {t('services.title2')}
@@ -89,13 +86,13 @@ export default function Services() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-8%' }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-brand-ink border-2 border-brand-ink mb-24 card-elevation-sm"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-brand-ink border-2 border-brand-ink mb-24 card-elevation-sm"
         >
           {services.map((s, i) => (
             <motion.article
               key={s.slug}
               variants={fadeUpItem}
-              className="bg-brand-surface p-9 md:p-10 flex flex-col justify-between hover:bg-brand-bg transition-colors duration-300 group relative overflow-hidden"
+              className="bg-brand-surface p-7 flex flex-col justify-between hover:bg-brand-bg transition-colors duration-300 group relative overflow-hidden"
             >
               {/* Top vermilion sweep bar */}
               <span
@@ -114,7 +111,10 @@ export default function Services() {
                     0{i + 1}/
                   </span>
                 </div>
-                <h2 className="text-3xl font-display uppercase text-brand-ink mb-4">{s.title}</h2>
+                <h2 className="text-2xl font-display uppercase text-brand-ink mb-2">{s.title}</h2>
+                <p className="font-accent text-xs font-bold text-brand-ink mb-4">
+                  {t('ui.startingAt')} {s.price}
+                </p>
                 <p className="font-sans text-brand-secondary mb-8 text-sm leading-relaxed">{s.desc}</p>
               </div>
 
@@ -133,13 +133,13 @@ export default function Services() {
                     to={`/services/${s.slug}`}
                     className="inline-flex items-center gap-2 font-accent text-xs font-bold uppercase tracking-[0.16em] text-brand-ink border-b-2 border-brand-ink/30 hover:border-brand-ink pb-1 transition-colors"
                   >
-                    Learn more
-                    <span className="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1">
+                    {t('ui.learnMore')}
+                    <span className="material-symbols-outlined rtl:-scale-x-100 text-sm transition-transform group-hover:translate-x-1" aria-hidden="true">
                       arrow_forward
                     </span>
                   </Link>
                   <Link
-                    to={`/contact?service=${s.contactParam}`}
+                    to={`/contact?service=${s.slug}`}
                     className="font-accent text-xs font-semibold uppercase tracking-[0.14em] text-brand-secondary hover:text-brand-ink transition-colors"
                   >
                     {t('services.requestService')}
@@ -180,7 +180,7 @@ export default function Services() {
               />
               <motion.img
                 src="/mascot-paperplane.png"
-                alt="Aapit rabbit mascot flashing a peace sign and holding a paper airplane"
+                alt=""
                 width={520}
                 height={576}
                 style={prefersReducedMotion ? undefined : { y: mascotY }}
@@ -191,7 +191,7 @@ export default function Services() {
         </section>
 
         <div className="mt-20">
-          <RelatedCaseStudies slugs={CASE_STUDIES.map((c) => c.slug)} heading="See Our Work" />
+          <RelatedCaseStudies slugs={CASE_STUDIES.map((c) => c.slug)} heading={t('ui.seeWork')} />
         </div>
       </div>
     </div>

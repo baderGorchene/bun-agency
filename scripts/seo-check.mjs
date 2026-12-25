@@ -1,168 +1,87 @@
-import fs from 'node:fs';
-import path from 'node:path';
-
-const ROOT = process.cwd();
-const DIST_DIR = path.join(ROOT, 'dist');
-const PUBLIC_DIR = path.join(ROOT, 'public');
-const PAGES_DIR = path.join(ROOT, 'src', 'pages');
+// Checks the built pages in dist/. Run `npm run build` first.
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 
 const errors = [];
 const warnings = [];
+const fail = (page, message) => errors.push(`${page}: ${message}`);
+const exists = (path) => existsSync(join('dist', path)) || existsSync(join('dist', path, 'index.html'));
 
-function checkHtmlFiles() {
-  const htmlFiles = [];
-  function walk(dir) {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) walk(full);
-      else if (entry.name === 'index.html') htmlFiles.push(full);
-    }
-  }
-  if (!fs.existsSync(DIST_DIR)) {
-    errors.push('dist/ does not exist. Run npm run build first.');
-    return;
-  }
-  walk(DIST_DIR);
-
-  const seenTitles = new Map();
-  for (const file of htmlFiles) {
-    const rel = path.relative(DIST_DIR, file);
-    const html = fs.readFileSync(file, 'utf8');
-
-    const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/);
-    if (!titleMatch || !titleMatch[1].trim()) {
-      errors.push(`${rel}: missing <title>`);
-    } else {
-      const title = titleMatch[1].replace(/&amp;/g, '&').trim();
-      if (title.length > 65) warnings.push(`${rel}: title is ${title.length} chars (>65): "${title}"`);
-      if (seenTitles.has(title)) {
-        errors.push(`${rel}: duplicate <title> "${title}" (also in ${seenTitles.get(title)})`);
-      } else {
-        seenTitles.set(title, rel);
-      }
-    }
-
-    const descMatch = html.match(/<meta\s+name="description"\s+content="([\s\S]*?)"/);
-    if (!descMatch || !descMatch[1].trim()) {
-      errors.push(`${rel}: missing meta description`);
-    }
-
-    if (!/<link\s+rel="canonical"\s+href="https:\/\/[^"]+"/.test(html)) {
-      errors.push(`${rel}: missing valid canonical <link>`);
-    }
-
-    const jsonLdMatches = [...html.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
-    if (jsonLdMatches.length === 0) {
-      errors.push(`${rel}: missing JSON-LD structured data`);
-    }
-    for (const m of jsonLdMatches) {
-      try {
-        const parsed = JSON.parse(m[1]);
-        if (!parsed['@context'] || !parsed['@type']) {
-          errors.push(`${rel}: JSON-LD missing @context or @type`);
-        }
-      } catch (e) {
-        errors.push(`${rel}: invalid JSON-LD (${e.message})`);
-      }
-    }
-  }
-}
-
-function checkPageHeadings() {
-  for (const file of fs.readdirSync(PAGES_DIR)) {
-    if (!file.endsWith('.tsx')) continue;
-    const content = fs.readFileSync(path.join(PAGES_DIR, file), 'utf8');
-    const h1Count = (content.match(/<h1[\s>]/g) || []).length;
-    if (h1Count !== 1) {
-      errors.push(`src/pages/${file}: expected exactly 1 <h1>, found ${h1Count}`);
-    }
-  }
-}
-
-function checkRobotsAndSitemap() {
-  const robotsPath = path.join(PUBLIC_DIR, 'robots.txt');
-  const sitemapPath = path.join(PUBLIC_DIR, 'sitemap.xml');
-
-  if (!fs.existsSync(robotsPath)) {
-    errors.push('public/robots.txt is missing');
-  } else {
-    const robots = fs.readFileSync(robotsPath, 'utf8');
-    if (!/Sitemap:\s*https:\/\//i.test(robots)) {
-      errors.push('public/robots.txt missing Sitemap directive');
-    }
-  }
-
-  if (!fs.existsSync(sitemapPath)) {
-    errors.push('public/sitemap.xml is missing');
-  } else {
-    const sitemap = fs.readFileSync(sitemapPath, 'utf8');
-    const locs = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-    if (locs.length === 0) {
-      errors.push('public/sitemap.xml contains no <loc> URLs');
-    }
-    for (const loc of locs) {
-      const urlPath = new URL(loc).pathname;
-      const htmlPath = urlPath === '/'
-        ? path.join(DIST_DIR, 'index.html')
-        : path.join(DIST_DIR, urlPath.replace(/^\//, ''), 'index.html');
-      if (!fs.existsSync(htmlPath)) {
-        errors.push(`sitemap URL ${loc} has no built HTML shell at ${path.relative(ROOT, htmlPath)}`);
-      }
-    }
-  }
-}
-
-function checkInternalLinks() {
-  const validStaticPaths = new Set([
-    '/',
-    '/services',
-    '/services/websites',
-    '/services/graphic-design',
-    '/services/video-creation',
-    '/services/printing',
-    '/services/seo',
-    '/services/ai-search-aeo',
-    '/work',
-    '/work/atelier-print-brand-kit',
-    '/work/novagoods-storefront',
-    '/work/opal-launch-campaign',
-    '/pricing',
-    '/contact',
-  ]);
-
-  function walkSrc(dir) {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) walkSrc(full);
-      else if (entry.name.endsWith('.tsx')) {
-        const content = fs.readFileSync(full, 'utf8');
-        const staticLinks = [...content.matchAll(/to="(\/[^"{}]*)"/g)];
-        for (const m of staticLinks) {
-          const clean = m[1].split('?')[0].split('#')[0];
-          if (!validStaticPaths.has(clean)) {
-            errors.push(`${path.relative(ROOT, full)}: broken internal <Link to="${m[1]}">`);
-          }
-        }
-      }
-    }
-  }
-  walkSrc(path.join(ROOT, 'src'));
-}
-
-checkHtmlFiles();
-checkPageHeadings();
-checkRobotsAndSitemap();
-checkInternalLinks();
-
-if (warnings.length > 0) {
-  console.log('SEO Warnings:');
-  for (const w of warnings) console.log(`  - ${w}`);
-}
-
-if (errors.length > 0) {
-  console.error('SEO Check FAILED:');
-  for (const e of errors) console.error(`  - ${e}`);
+if (!existsSync('dist/sitemap.xml')) {
+  console.error('dist/sitemap.xml is missing. Run `npm run build` first.');
   process.exit(1);
 }
 
-console.log('SEO Check PASSED (titles, descriptions, canonicals, JSON-LD, H1s, links, robots.txt, sitemap.xml).');
+const entries = [...readFileSync('dist/sitemap.xml', 'utf8').matchAll(/<url><loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+const pages = new Map(entries.map((url) => {
+  const file = join('dist', new URL(url).pathname, 'index.html');
+  return [url, existsSync(file) ? readFileSync(file, 'utf8') : ''];
+}));
+const alternatesOf = (html) =>
+  Object.fromEntries([...html.matchAll(/<link rel="alternate" hrefLang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]]));
+const seen = { title: new Map(), description: new Map() };
+const icons = new Set(readFileSync('index.html', 'utf8').match(/icon_names=([^&"]+)/)[1].split(','));
+
+for (const [url, html] of pages) {
+  const path = new URL(url).pathname;
+  if (!html) { fail(path, 'in the sitemap but not built'); continue; }
+  const lang = path.match(/^\/(en|ar)(?=\/|$)/)?.[1] ?? 'fr';
+  const text = html.replace(/<(script|style|head)\b[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ');
+
+  if (!html.includes(`<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">`)) fail(path, 'wrong lang or dir');
+  if ((html.match(/<h1\b/g) ?? []).length !== 1) fail(path, 'needs exactly one h1');
+  if (html.match(/<link rel="canonical" href="([^"]+)"/)?.[1] !== url) fail(path, 'canonical is not its own URL');
+  if (html.includes('content="noindex')) fail(path, 'noindex on a page in the sitemap');
+  const words = text.trim().split(/\s+/).length;
+  if (words < 150) fail(path, `only ${words} words in the HTML`);
+
+  const values = {
+    title: html.match(/<title>([^<]*)<\/title>/)?.[1].replace(/&amp;/g, '&') ?? '',
+    description: html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '',
+  };
+  for (const [kind, max] of [['title', 65], ['description', 165]]) {
+    const value = values[kind];
+    if (!value) fail(path, `no ${kind}`);
+    else if (seen[kind].has(value)) fail(path, `same ${kind} as ${seen[kind].get(value)}`);
+    seen[kind].set(value, path);
+    if (value.length > max) warnings.push(`${path}: ${kind} has ${value.length} characters`);
+  }
+
+  const alternates = alternatesOf(html);
+  for (const l of ['fr', 'en', 'ar', 'x-default']) {
+    const target = pages.get(alternates[l]);
+    if (!target) fail(path, `hreflang ${l} points to a missing page`);
+    else if (alternatesOf(target)[lang] !== url) fail(path, `hreflang ${l} does not link back`);
+  }
+
+  for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try {
+      const data = JSON.parse(json);
+      // Google asks that FAQ markup matches what visitors can read.
+      if (data['@type'] === 'FAQPage' && !data.mainEntity.every((q) => html.includes(q.name.replace(/'/g, '&#x27;'))))
+        fail(path, 'FAQ schema has a question that is not on the page');
+    } catch { fail(path, 'broken JSON-LD'); }
+  }
+
+  for (const [, href] of html.matchAll(/<a\b[^>]*?href="(\/[^"?#]*)/g)) if (!exists(href)) fail(path, `broken link ${href}`);
+  for (const [, src] of html.matchAll(/<img\b[^>]*?src="(\/[^"]+)"/g)) if (!exists(src)) fail(path, `missing image ${src}`);
+  const share = html.match(/<meta property="og:image" content="https?:\/\/[^/]+([^"]+)"/)?.[1];
+  if (!share || !exists(share)) fail(path, `missing share image ${share}`);
+  for (const [, icon] of html.matchAll(/material-symbols-outlined[^>]*>([a-z_]+)</g))
+    if (!icons.has(icon)) fail(path, `icon ${icon} is not in the index.html font link`);
+
+  const rawKey = text.match(/\b(nav|ui|seo|home|svc|plan|market|faq|homeFaq|work|send|contact|pricing|footer|chat)\.[a-z0-9]+(\.[\w-]+)*\b/i);
+  if (rawKey && !/\.(com|tn|fr)$/.test(rawKey[0])) fail(path, `untranslated key ${rawKey[0]}`);
+  if (/\{\{|undefined|NaN/.test(text)) fail(path, 'unfilled value in the text');
+}
+
+// Every language must have the same strings.
+const keys = Object.fromEntries(readdirSync('src/locales').map((f) =>
+  [f, new Set([...readFileSync(join('src/locales', f), 'utf8').matchAll(/^ {2}"([^"]+)":/gm)].map((m) => m[1]))]));
+for (const [a, setA] of Object.entries(keys)) for (const [b, setB] of Object.entries(keys))
+  for (const k of setA) if (!setB.has(k)) fail(b, `missing "${k}" (present in ${a})`);
+
+warnings.forEach((w) => console.warn(`warning  ${w}`));
+errors.forEach((e) => console.error(`error    ${e}`));
+console.log(`${pages.size} pages checked: ${errors.length} errors, ${warnings.length} warnings`);
+process.exit(errors.length ? 1 : 0);

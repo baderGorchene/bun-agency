@@ -1,28 +1,20 @@
-import { useState, useMemo, useRef } from 'react';
+import { useState, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform, useSpring, useReducedMotion } from 'motion/react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import QuoteModal from '../components/QuoteModal';
 import FaqSection from '../components/FaqSection';
 import SeoHead from '../components/SeoHead';
-import { FAQ_INDICES } from '../data/site';
+import { PLANS, SERVICES } from '../data/site';
+import { MONTHLY, PRICES, formatPrice, type PriceId } from '../data/prices';
 import { buildBreadcrumbSchema, buildFaqSchema } from '../lib/schema';
 import { EASE_EXPO, SPRING_PARALLAX, staggerContainer, fadeUpItem } from '../lib/motion';
 
-const CUSTOM_FEATURE_DEFS = [
-  { id: 'websites', price: 2400, key: 'pricing.custom.features.websites' },
-  { id: 'graphicDesign', price: 1200, key: 'pricing.custom.features.graphicDesign' },
-  { id: 'video', price: 1500, key: 'pricing.custom.features.video' },
-  { id: 'printing', price: 850, key: 'pricing.custom.features.printing' },
-  { id: 'seo', price: 950, key: 'pricing.custom.features.seo' },
-  { id: 'aeo', price: 1100, key: 'pricing.custom.features.aeo' }
-] as const;
-
 export default function Pricing() {
-  const { t } = useTranslation();
-  const [selectedFeatures, setSelectedFeatures] = useState<string[]>([]);
+  const { t, i18n } = useTranslation();
+  const [selectedFeatures, setSelectedFeatures] = useState<PriceId[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [activePlan, setActivePlan] = useState<{ title: string; price?: number; priceLabel?: string; features?: string[] }>({ title: '' });
+  const [activePlan, setActivePlan] = useState<{ title: string; price?: string; features?: string[] }>({ title: '' });
   const prefersReducedMotion = useReducedMotion();
 
   const customRef = useRef<HTMLElement>(null);
@@ -32,91 +24,50 @@ export default function Pricing() {
   });
   const peekY = useSpring(useTransform(customScroll, [0, 1], [-48, 0]), SPRING_PARALLAX);
 
-  const customFeatures = useMemo(
-    () => CUSTOM_FEATURE_DEFS.map(f => ({ id: f.id, price: f.price, label: t(f.key) })),
-    [t]
+  /** Main currency first for the language, with "/month" where it applies. */
+  const priceOf = (id: PriceId) => {
+    const { main, other } = formatPrice(PRICES[id], i18n.language);
+    const suffix = MONTHLY.includes(id) ? t('ui.perMonth') : '';
+    return { main: main + suffix, other: other + suffix };
+  };
+
+  const total = formatPrice(
+    [0, 1].map((currency) => selectedFeatures.reduce((sum, id) => sum + PRICES[id][currency], 0)),
+    i18n.language
   );
 
-  const totalPrice = useMemo(() => {
-    return selectedFeatures.reduce((acc, id) => {
-      const feature = CUSTOM_FEATURE_DEFS.find(f => f.id === id);
-      return acc + (feature?.price || 0);
-    }, 0);
-  }, [selectedFeatures]);
-
-  const openModal = (plan: { title: string; price?: number; priceLabel?: string; features?: string[] }) => {
+  const openModal = (plan: typeof activePlan) => {
     setActivePlan(plan);
     setIsModalOpen(true);
   };
 
-  const toggleFeature = (id: string) => {
+  const toggleFeature = (id: PriceId) => {
     setSelectedFeatures(prev =>
       prev.includes(id) ? prev.filter(f => f !== id) : [...prev, id]
     );
   };
 
-  const pricing = [
-    {
-      tier: t('pricing.arr.0.tier'),
-      title: t('pricing.arr.0.title'),
-      subtitle: t('pricing.arr.0.subtitle'),
-      startingLabel: t('pricing.arr.0.startingLabel'),
-      price: t('pricing.arr.0.price'),
-      timeline: t('pricing.arr.0.timeline'),
-      features: [
-        t('pricing.arr.0.f0'),
-        t('pricing.arr.0.f1'),
-        t('pricing.arr.0.f2'),
-        t('pricing.arr.0.f3')
-      ]
-    },
-    {
-      tier: t('pricing.arr.1.tier'),
-      title: t('pricing.arr.1.title'),
-      subtitle: t('pricing.arr.1.subtitle'),
-      startingLabel: t('pricing.arr.1.startingLabel'),
-      price: t('pricing.arr.1.price'),
-      timeline: t('pricing.arr.1.timeline'),
-      features: [
-        t('pricing.arr.1.f0'),
-        t('pricing.arr.1.f1'),
-        t('pricing.arr.1.f2'),
-        t('pricing.arr.1.f3')
-      ]
-    },
-    {
-      tier: t('pricing.arr.2.tier'),
-      title: t('pricing.arr.2.title'),
-      subtitle: t('pricing.arr.2.subtitle'),
-      startingLabel: t('pricing.arr.2.startingLabel'),
-      price: t('pricing.arr.2.price'),
-      timeline: t('pricing.arr.2.timeline'),
-      features: [
-        t('pricing.arr.2.f0'),
-        t('pricing.arr.2.f1'),
-        t('pricing.arr.2.f2'),
-        t('pricing.arr.2.f3')
-      ],
-      highlight: true
-    }
-  ];
-
-  const faqItems = FAQ_INDICES.map((i) => ({
-    q: t(`faq.items.${i}.q`),
-    a: t(`faq.items.${i}.a`),
+  const plans = PLANS.map((id) => ({
+    id,
+    title: t(`plan.${id}.title`),
+    price: priceOf(id),
+    features: [0, 1, 2, 3].map((i) => t(`plan.${id}.f${i}`)),
+    highlight: id === 'growth',
   }));
+
+  const faqItems = [0, 1, 2, 3, 4, 5].map((i) => ({ q: t(`faq.items.${i}.q`), a: t(`faq.items.${i}.a`) }));
 
   return (
     <div className="relative min-h-screen overflow-hidden">
       <SeoHead
-        title="Pricing & Small Business Packages | Aapit"
-        description="Transparent pricing for websites, brand & print kits, video creation, SEO, and AI search (AEO). Packages start at $1,450 or build a custom quote."
-        canonicalPath="/pricing"
+        title={t('seo.pricing.title')}
+        description={t('seo.pricing.desc')}
+        path="/pricing"
         schema={[
           buildFaqSchema(faqItems),
           buildBreadcrumbSchema([
-            { name: 'Home', path: '/' },
-            { name: 'Pricing', path: '/pricing' },
+            { name: t('nav.home'), path: '/' },
+            { name: t('nav.pricing'), path: '/pricing' },
           ]),
         ]}
       />
@@ -140,8 +91,8 @@ export default function Pricing() {
                   {t('pricing.label')}
                 </span>
               </div>
-              <h1 className="text-5xl md:text-[7rem] font-display uppercase text-brand-ink leading-[0.9] tracking-tight">
-                <span className="block">{t('pricing.title1')}</span>
+              <h1 className="text-5xl md:text-7xl lg:text-[5.4rem] font-display uppercase text-brand-ink leading-[0.9] tracking-tight">
+                <span className="block">{t('pricing.title1')}</span>{' '}
                 <span className="inline-flex items-baseline flex-wrap mt-2">
                   <span className="bg-brand-accent text-brand-ink px-4 py-0.5 border-2 border-brand-ink inline-block">
                     {t('pricing.title2')}
@@ -168,9 +119,9 @@ export default function Pricing() {
           viewport={{ once: true, margin: '-8%' }}
           className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24"
         >
-          {pricing.map((p, i) => (
+          {plans.map((p) => (
             <motion.div
-              key={i}
+              key={p.id}
               variants={fadeUpItem}
               className={`p-9 md:p-10 flex flex-col group transition-transform duration-200 hover:-translate-y-1 relative overflow-hidden ${
                 p.highlight
@@ -189,12 +140,12 @@ export default function Pricing() {
                           : 'border-brand-ink text-brand-ink bg-brand-bg'
                       }`}
                     >
-                      {p.tier}
+                      {t(`plan.${p.id}.tier`)}
                     </span>
                     <span className={`font-accent text-[11px] font-bold uppercase tracking-[0.12em] px-2.5 py-1 border ${
                       p.highlight ? 'border-white/25 text-brand-accent' : 'border-brand-ink/25 text-brand-ink bg-brand-bg'
                     }`}>
-                      {p.timeline}
+                      {t(`plan.${p.id}.time`)}
                     </span>
                   </div>
 
@@ -202,15 +153,18 @@ export default function Pricing() {
 
                   <div className="mb-4">
                     <span className={`font-accent text-[10px] uppercase tracking-[0.16em] block mb-1 ${p.highlight ? 'text-white/60' : 'text-brand-secondary'}`}>
-                      {p.startingLabel}
+                      {t('ui.startingAt')}
                     </span>
                     <div className={`text-3xl md:text-4xl font-display ${p.highlight ? 'text-brand-accent' : 'text-brand-ink'}`}>
-                      {p.price}
+                      {p.price.main}
                     </div>
+                    <span className={`font-sans text-sm ${p.highlight ? 'text-white/75' : 'text-brand-secondary'}`}>
+                      {p.price.other}
+                    </span>
                   </div>
 
                   <p className={`font-sans text-sm ${p.highlight ? 'text-white/75' : 'text-brand-secondary'}`}>
-                    {p.subtitle}
+                    {t(`plan.${p.id}.subtitle`)}
                   </p>
                 </div>
 
@@ -229,7 +183,7 @@ export default function Pricing() {
 
                 <button
                   type="button"
-                  onClick={() => openModal({ title: p.title, priceLabel: `${p.startingLabel} ${p.price}`, features: p.features })}
+                  onClick={() => openModal({ title: p.title, price: `${t('ui.startingAt')} ${p.price.main}`, features: p.features })}
                   className={`w-full py-4 text-xs font-accent font-semibold uppercase tracking-[0.2em] text-center ${
                     p.highlight ? 'btn-lime-dark' : 'btn-invert'
                   }`}
@@ -240,6 +194,37 @@ export default function Pricing() {
             </motion.div>
           ))}
         </motion.div>
+
+        {/* One table with every price: easy to compare, and easy for search and AI tools to quote */}
+        <section className="mb-24">
+          <h2 className="text-3xl md:text-5xl font-display uppercase text-brand-ink mb-8">{t('pricing.tableTitle')}</h2>
+          <div className="overflow-x-auto bg-brand-surface card-elevation-sm">
+            <table className="w-full text-start font-sans text-sm md:text-base">
+              <thead className="bg-brand-ink text-white font-accent text-xs uppercase tracking-[0.14em]">
+                <tr>
+                  {[t('ui.service'), t('pricing.tablePrice'), t('ui.timeline')].map((label) => (
+                    <th key={label} scope="col" className="text-start p-4 md:px-6">{label}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-brand-ink/15">
+                {SERVICES.map((s) => (
+                  <tr key={s.slug}>
+                    <th scope="row" className="text-start p-4 md:px-6 font-bold">
+                      <Link to={`/services/${s.slug}`} className="hover:underline">{t(`svc.${s.slug}.title`)}</Link>
+                    </th>
+                    <td className="p-4 md:px-6">
+                      <span className="whitespace-nowrap font-bold">{priceOf(s.slug).main}</span>{' '}
+                      <span className="whitespace-nowrap text-brand-secondary">({priceOf(s.slug).other})</span>
+                    </td>
+                    <td className="p-4 md:px-6 text-brand-secondary">{t(`svc.${s.slug}.time`)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="font-sans text-sm text-brand-secondary mt-4">{t('pricing.taxNote')}</p>
+        </section>
 
         {/* Interactive Custom Plan with scroll-linked peeking mascot */}
         <section ref={customRef} className="mb-24 bg-brand-surface overflow-hidden relative card-elevation-md">
@@ -256,13 +241,14 @@ export default function Pricing() {
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {customFeatures.map((feature) => {
-                  const selected = selectedFeatures.includes(feature.id);
+                {SERVICES.map(({ slug }) => {
+                  const selected = selectedFeatures.includes(slug);
                   return (
                     <motion.button
                       type="button"
-                      key={feature.id}
-                      onClick={() => toggleFeature(feature.id)}
+                      key={slug}
+                      aria-pressed={selected}
+                      onClick={() => toggleFeature(slug)}
                       whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                       className={`flex items-center justify-between p-5 border-2 text-start transition-all duration-200 group ${
                         selected
@@ -272,10 +258,10 @@ export default function Pricing() {
                     >
                       <div>
                         <span className="font-accent text-xs font-bold uppercase tracking-wider block">
-                          {feature.label}
+                          {t(`svc.${slug}.title`)}
                         </span>
                         <span className={`font-sans text-xs mt-1 block ${selected ? 'text-brand-accent font-semibold' : 'text-brand-secondary'}`}>
-                          ${feature.price.toLocaleString()}
+                          {priceOf(slug).main}
                         </span>
                       </div>
                       <div
@@ -313,14 +299,15 @@ export default function Pricing() {
                 </span>
                 <AnimatePresence mode="wait">
                   <motion.div
-                    key={totalPrice}
+                    key={total.main}
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -12 }}
                     transition={{ duration: 0.2, ease: EASE_EXPO }}
-                    className="text-6xl font-display tabular-nums text-brand-ink mb-4"
+                    className="text-5xl font-display tabular-nums text-brand-ink mb-4"
                   >
-                    ${totalPrice.toLocaleString()}
+                    {total.main}
+                    <span className="block font-sans text-base text-brand-secondary mt-2">{total.other}</span>
                   </motion.div>
                 </AnimatePresence>
                 <p className="font-sans text-brand-secondary text-sm mb-10">
@@ -330,16 +317,16 @@ export default function Pricing() {
 
               <button
                 type="button"
-                disabled={totalPrice === 0}
+                disabled={selectedFeatures.length === 0}
                 onClick={() =>
                   openModal({
                     title: t('pricing.custom.title'),
-                    price: totalPrice,
-                    features: selectedFeatures.map(id => customFeatures.find(f => f.id === id)?.label || '')
+                    price: `${total.main} (${total.other})`,
+                    features: selectedFeatures.map((id) => t(`svc.${id}.title`)),
                   })
                 }
                 className={`btn-lime w-full py-5 text-xs font-accent font-semibold uppercase tracking-[0.18em] text-center relative z-20 ${
-                  totalPrice === 0 ? 'opacity-45 pointer-events-none' : ''
+                  selectedFeatures.length === 0 ? 'opacity-45 pointer-events-none' : ''
                 }`}
               >
                 {t('pricing.custom.contact')}
@@ -349,7 +336,9 @@ export default function Pricing() {
         </section>
 
         {/* FAQ Section */}
-        <FaqSection />
+        <div className="mb-24">
+          <FaqSection items={faqItems} />
+        </div>
 
         {/* Tailored Solution */}
         <section className="flex flex-col lg:flex-row bg-brand-surface overflow-hidden card-elevation-md">

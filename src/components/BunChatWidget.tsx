@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { trackEvent } from '../lib/analytics';
 
 export default function ChatWidget() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<{ role: 'user' | 'assistant'; content: string }[]>([
     { role: 'assistant', content: t('chat.greeting') }
@@ -18,15 +18,6 @@ export default function ChatWidget() {
     t('chat.suggestions.2'),
     t('chat.suggestions.3')
   ];
-
-  // Keep initial greeting synced with active language before conversation starts
-  useEffect(() => {
-    setMessages((prev) =>
-      prev.length === 1 && prev[0].role === 'assistant'
-        ? [{ role: 'assistant', content: t('chat.greeting') }]
-        : prev
-    );
-  }, [i18n.language, t]);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -46,16 +37,17 @@ export default function ChatWidget() {
 
     setTimeout(() => {
       const lower = text.toLowerCase();
-      let reply = t('chat.replies.default');
-      if (lower.includes('service') || lower.includes('خدم') || lower.includes('proposez')) {
-        reply = t('chat.replies.services');
-      } else if (lower.includes('print') || lower.includes('design') || lower.includes('impression') || lower.includes('طباع')) {
-        reply = t('chat.replies.print');
-      } else if (lower.includes('seo') || lower.includes('aeo') || lower.includes('ia') || lower.includes('ذكاء')) {
-        reply = t('chat.replies.seo');
-      } else if (lower.includes('cost') || lower.includes('price') || lower.includes('start') || lower.includes('démarrer') || lower.includes('tarif') || lower.includes('أبدأ') || lower.includes('سعر')) {
-        reply = t('chat.replies.pricing');
-      }
+      // First match wins. ponytail: keyword matching, swap for a real assistant if visitors ask harder questions.
+      const topics: Array<[string, RegExp]> = [
+        ['auto', /automat|أتمت/],
+        ['seo', /\bseo\b|\baeo\b|\bgeo\b|\bia\b|\bai\b|google|chatgpt|جوجل|ذكاء/],
+        ['time', /how long|when|time|délai|quand|combien de temps|مدة|متى|آجال/],
+        ['pricing', /price|cost|how much|prix|tarif|combien|coût|سعر|أسعار|(^|\s)كم\s|تكلف/],
+        ['start', /start|begin|démarr|commenc|أبدأ|البدء/],
+        ['services', /service|offer|propos|خدم/],
+      ];
+      const topic = topics.find(([, words]) => words.test(lower))?.[0] ?? 'default';
+      const reply = t(`chat.replies.${topic}`);
 
       setMessages((prev) => [...prev, { role: 'assistant' as const, content: reply }]);
     }, 500);
@@ -78,16 +70,16 @@ export default function ChatWidget() {
                 <div className="w-9 h-9 bg-brand-accent rounded-full p-0.5 flex items-center justify-center shrink-0 border border-brand-ink">
                   <img
                     src="/logo-lapainit.png"
-                    alt="Aapit assistant rabbit emblem"
+                    alt=""
                     width={512}
                     height={512}
                     className="w-full h-full object-contain"
                   />
                 </div>
                 <div>
-                  <h4 className="font-accent text-xs font-semibold uppercase tracking-[0.14em] text-white leading-tight">
+                  <p className="font-accent text-xs font-semibold uppercase tracking-[0.14em] text-white leading-tight">
                     {t('chat.title')}
-                  </h4>
+                  </p>
                   <p className="font-accent text-[10px] text-white/70 tracking-wider flex items-center gap-1.5 mt-0.5">
                     <span className="w-2 h-2 rounded-full bg-brand-accent inline-block" />
                     {t('chat.status')}

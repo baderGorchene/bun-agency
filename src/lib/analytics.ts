@@ -7,7 +7,8 @@ export type AnalyticsEventName =
   | 'service_view'
   | 'chat_open'
   | 'chat_message'
-  | 'language_change';
+  | 'language_change'
+  | 'lead_send';
 
 export interface AnalyticsPayload {
   [key: string]: string | number | boolean | undefined;

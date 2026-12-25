@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { SERVICES, CASE_STUDIES } from '../data/site';
+import { MONTHLY, PRICES, formatPrice } from '../data/prices';
 
-export function RelatedServices({ slugs, heading = 'Related Services' }: { slugs: string[]; heading?: string }) {
-  const { t } = useTranslation();
+export function RelatedServices({ slugs, heading }: { slugs: string[]; heading: string }) {
+  const { t, i18n } = useTranslation();
   const items = SERVICES.filter((s) => slugs.includes(s.slug));
   if (items.length === 0) return null;
 
@@ -26,19 +27,20 @@ export function RelatedServices({ slugs, heading = 'Related Services' }: { slugs
                   <span className="material-symbols-outlined text-2xl text-brand-ink">{s.icon}</span>
                 </div>
                 <span className="font-accent text-[11px] font-bold uppercase tracking-[0.14em] text-brand-secondary">
-                  From {s.priceFrom}
+                  {t('ui.startingAt')} {formatPrice(PRICES[s.slug], i18n.language).main}
+                  {MONTHLY.includes(s.slug) && t('ui.perMonth')}
                 </span>
               </div>
               <h3 className="text-xl font-display uppercase text-brand-ink mb-2">
-                {t(`services.arr.${s.i18nIndex}.title`)}
+                {t(`svc.${s.slug}.title`)}
               </h3>
               <p className="font-sans text-sm text-brand-secondary leading-relaxed mb-5">
-                {t(`services.arr.${s.i18nIndex}.desc`)}
+                {t(`svc.${s.slug}.desc`)}
               </p>
             </div>
             <span className="inline-flex items-center gap-1.5 font-accent text-xs font-bold uppercase tracking-[0.16em] text-brand-ink">
-              Explore service
-              <span className="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1">
+              {t('ui.exploreService')}
+              <span className="material-symbols-outlined rtl:-scale-x-100 text-sm transition-transform group-hover:translate-x-1" aria-hidden="true">
                 arrow_forward
               </span>
             </span>
@@ -49,7 +51,7 @@ export function RelatedServices({ slugs, heading = 'Related Services' }: { slugs
   );
 }
 
-export function RelatedCaseStudies({ slugs, heading = 'Related Work' }: { slugs: string[]; heading?: string }) {
+export function RelatedCaseStudies({ slugs, heading }: { slugs: string[]; heading: string }) {
   const { t } = useTranslation();
   const items = CASE_STUDIES.filter((c) => slugs.includes(c.slug));
   if (items.length === 0) return null;
@@ -65,8 +67,8 @@ export function RelatedCaseStudies({ slugs, heading = 'Related Work' }: { slugs:
           to="/work"
           className="font-accent text-xs font-bold uppercase tracking-[0.16em] text-brand-ink hover:underline inline-flex items-center gap-1.5"
         >
-          View all work
-          <span className="material-symbols-outlined text-sm">arrow_forward</span>
+          {t('ui.viewAllWork')}
+          <span className="material-symbols-outlined rtl:-scale-x-100 text-sm" aria-hidden="true">arrow_forward</span>
         </Link>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -79,7 +81,7 @@ export function RelatedCaseStudies({ slugs, heading = 'Related Work' }: { slugs:
             <div className="aspect-[16/10] bg-brand-ink border-b-2 border-brand-ink overflow-hidden">
               <img
                 src={cs.image}
-                alt={cs.imageAlt}
+                alt={t(`home.featured.${cs.i18nKey}.alt`)}
                 width={cs.width}
                 height={cs.height}
                 loading="lazy"
@@ -93,7 +95,7 @@ export function RelatedCaseStudies({ slugs, heading = 'Related Work' }: { slugs:
                     {cs.num}
                   </span>
                   <span className="font-accent text-[10px] font-bold uppercase tracking-[0.14em] text-brand-secondary">
-                    {t(`home.featured.${cs.i18nKey}.metric`)}
+                    {t('work.concept')}
                   </span>
                 </div>
                 <h3 className="text-xl font-display uppercase text-brand-ink mb-1">

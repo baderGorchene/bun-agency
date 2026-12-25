@@ -6,6 +6,5 @@
 /book               /contact                   301
 /services/video     /services/video-creation   301
 /services/aeo       /services/ai-search-aeo    301
-
-# SPA fallback for client routes
-/*                  /index.html                200
+/fr                 /                          301
+/fr/*               /:splat                    301

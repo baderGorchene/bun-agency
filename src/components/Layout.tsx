@@ -1,12 +1,12 @@
-import { Link, Outlet, useLocation } from 'react-router-dom';
+import { Link, Outlet, useLocation } from 'react-router';
 import { motion, AnimatePresence, useScroll } from 'motion/react';
 import { useState, useEffect } from 'react';
 import BunChatWidget from './BunChatWidget';
 import { useTranslation } from 'react-i18next';
-import { Dropdown } from './Dropdown';
 import { EASE_EXPO, SPRING_TACTILE } from '../lib/motion';
 import { trackEvent } from '../lib/analytics';
-import { SOCIAL_URLS, SITE_EMAIL } from '../data/site';
+import { MARKETS, SOCIAL_URLS, SITE_EMAIL, WHATSAPP_NUMBER } from '../data/site';
+import { LANGS, localePath } from '../i18n';
 
 const LOGO_URL = "/logo-lapainit.png";
 
@@ -16,7 +16,7 @@ export default function Layout() {
   const [legalModal, setLegalModal] = useState<'privacy' | 'terms' | null>(null);
   const location = useLocation();
   const { scrollYProgress } = useScroll();
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -28,11 +28,6 @@ export default function Layout() {
     setIsMenuOpen(false);
     window.scrollTo(0, 0);
   }, [location]);
-
-  useEffect(() => {
-    document.documentElement.dir = i18n.language === 'ar' ? 'rtl' : 'ltr';
-    document.documentElement.lang = i18n.language;
-  }, [i18n.language]);
 
   return (
     <div className="min-h-screen flex flex-col relative bg-brand-bg text-brand-ink selection:bg-brand-accent selection:text-brand-ink">
@@ -53,7 +48,7 @@ export default function Layout() {
           <Link to="/" className="group flex items-center gap-3">
             <motion.img
               src={LOGO_URL}
-              alt="Aapit rabbit emblem"
+              alt=""
               width={512}
               height={512}
               whileHover={{ rotate: -6, scale: 1.06 }}
@@ -66,28 +61,16 @@ export default function Layout() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8 font-accent text-xs font-semibold uppercase tracking-[0.16em] ms-auto">
+          <nav aria-label={t('nav.main')} className="hidden lg:flex items-center gap-8 font-accent text-xs font-semibold uppercase tracking-[0.16em] ms-auto">
             <NavLink to="/" label={t('nav.home')} active={location.pathname === '/'} />
             <NavLink to="/services" label={t('nav.services')} active={location.pathname.startsWith('/services')} />
-            <NavLink to="/work" label="Work" active={location.pathname.startsWith('/work')} />
+            <NavLink to="/work" label={t('nav.work')} active={location.pathname.startsWith('/work')} />
             <NavLink to="/pricing" label={t('nav.pricing')} active={location.pathname === '/pricing'} />
           </nav>
 
           {/* Actions */}
-          <div className="hidden md:flex items-center gap-6 ms-10">
-            <Dropdown
-              options={[
-                { value: 'en', label: 'English' },
-                { value: 'fr', label: 'Français' },
-                { value: 'ar', label: 'العربية' }
-              ]}
-              value={i18n.language}
-              onChange={(val) => {
-                i18n.changeLanguage(val);
-                trackEvent('language_change', { language: val });
-              }}
-              align="right"
-            />
+          <div className="hidden lg:flex items-center gap-6 ms-10">
+            <LanguageLinks />
             <Link
               to="/contact"
               onClick={() => trackEvent('booking_click', { source: 'header' })}
@@ -100,9 +83,9 @@ export default function Layout() {
           {/* Mobile Menu Button */}
           <button
             type="button"
-            aria-label="Toggle navigation menu"
+            aria-label={t('nav.toggle')}
             aria-expanded={isMenuOpen}
-            className="md:hidden text-brand-ink w-10 h-10 flex items-center justify-center border-2 border-brand-ink bg-brand-surface shadow-[2px_2px_0px_#0E0E11]"
+            className="lg:hidden text-brand-ink w-10 h-10 flex items-center justify-center border-2 border-brand-ink bg-brand-surface shadow-[2px_2px_0px_#0E0E11]"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             <motion.div
@@ -124,13 +107,13 @@ export default function Layout() {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.25, ease: EASE_EXPO }}
-              className="absolute top-full start-0 w-full bg-brand-bg border-b-2 border-brand-ink overflow-hidden md:hidden z-40 shadow-[0px_8px_0px_rgba(14,14,17,0.12)]"
+              className="absolute top-full start-0 w-full bg-brand-bg border-b-2 border-brand-ink overflow-hidden lg:hidden z-40 shadow-[0px_8px_0px_rgba(14,14,17,0.12)]"
             >
               <div className="p-8 flex flex-col gap-5">
                 {[
                   { to: '/', label: t('nav.home') },
                   { to: '/services', label: t('nav.services') },
-                  { to: '/work', label: 'Work' },
+                  { to: '/work', label: t('nav.work') },
                   { to: '/pricing', label: t('nav.pricing') },
                   { to: '/contact', label: t('nav.contact') }
                 ].map((item, i) => (
@@ -150,16 +133,7 @@ export default function Layout() {
                 ))}
 
                 <div className="pt-4 border-t border-brand-ink/10 flex items-center justify-between">
-                  <Dropdown
-                    options={[
-                      { value: 'en', label: 'English' },
-                      { value: 'fr', label: 'Français' },
-                      { value: 'ar', label: 'العربية' }
-                    ]}
-                    value={i18n.language}
-                    onChange={(val) => i18n.changeLanguage(val)}
-                    align="left"
-                  />
+                  <LanguageLinks />
                 </div>
 
                 <Link
@@ -181,7 +155,8 @@ export default function Layout() {
       </header>
 
       <main className="flex-grow flex flex-col relative z-10">
-        <AnimatePresence mode="wait">
+        {/* initial={false}: built pages show their content at once, without waiting for JavaScript */}
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={location.pathname}
             initial={{ opacity: 0, y: 6 }}
@@ -258,9 +233,14 @@ export default function Layout() {
               </span>
               <div className="flex flex-col gap-3">
                 <FooterBadgeRow icon="mail" label={SITE_EMAIL.toUpperCase()} href={`mailto:${SITE_EMAIL}`} />
+                {WHATSAPP_NUMBER && (
+                  <FooterBadgeRow icon="chat" label="WHATSAPP" href={`https://wa.me/${WHATSAPP_NUMBER}`} external />
+                )}
                 <FooterRouteBadgeRow icon="layers" label={t('nav.services').toUpperCase()} to="/services" />
-                <FooterRouteBadgeRow icon="grid_view" label="WORK" to="/work" />
+                <FooterRouteBadgeRow icon="grid_view" label={t('nav.work').toUpperCase()} to="/work" />
                 <FooterRouteBadgeRow icon="sell" label={t('nav.pricing').toUpperCase()} to="/pricing" />
+                <FooterRouteBadgeRow icon="location_on" label={t('market.france.nav').toUpperCase()} to={MARKETS.france.path} />
+                <FooterRouteBadgeRow icon="location_on" label={t('market.tunisie.nav').toUpperCase()} to={MARKETS.tunisie.path} />
                 <FooterBadgeRow icon="photo_camera" label="INSTAGRAM" href={SOCIAL_URLS.instagram} external />
                 <FooterBadgeRow icon="work" label="LINKEDIN" href={SOCIAL_URLS.linkedin} external />
                 <FooterBadgeRow icon="palette" label="BEHANCE" href={SOCIAL_URLS.behance} external />
@@ -292,14 +272,14 @@ export default function Layout() {
                     className="font-accent uppercase"
                   >
                     <textPath href="#aapit-seal-path" startOffset="0%">
-                      STRATEGY · DESIGN · PRINT · SEO · AEO ·
+                      {t('footer.seal')}
                     </textPath>
                   </text>
                 </motion.svg>
                 <div className="absolute w-14 h-14 bg-brand-accent rounded-full p-1.5 flex items-center justify-center border border-brand-ink">
                   <img
                     src={LOGO_URL}
-                    alt="Aapit rabbit emblem"
+                    alt=""
                     width={512}
                     height={512}
                     className="w-full h-full object-contain"
@@ -406,6 +386,30 @@ export default function Layout() {
 
       <BunChatWidget />
     </div>
+  );
+}
+
+/** Real links, not buttons: each language is a separate page that search engines can follow. */
+function LanguageLinks() {
+  const { t, i18n } = useTranslation();
+  const { pathname } = useLocation();
+  return (
+    <nav aria-label={t('nav.language')} className="flex items-center gap-3 font-accent text-xs font-semibold tracking-[0.1em]">
+      {LANGS.map((l) => (
+        <a
+          key={l}
+          href={localePath(l, pathname)}
+          hrefLang={l}
+          lang={l}
+          aria-label={{ fr: 'Français', en: 'English', ar: 'العربية' }[l]}
+          aria-current={l === i18n.language ? 'true' : undefined}
+          onClick={() => trackEvent('language_change', { language: l })}
+          className="py-2 text-brand-secondary hover:text-brand-ink aria-[current]:text-brand-ink aria-[current]:border-b-2 border-brand-accent transition-colors"
+        >
+          {{ fr: 'FR', en: 'EN', ar: 'عربي' }[l]}
+        </a>
+      ))}
+    </nav>
   );
 }
 
