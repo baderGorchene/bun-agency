@@ -183,7 +183,7 @@
   }
 
   .input-editorial {
-    @apply border-none border-b-2 border-brand-ink/25 bg-transparent rounded-none px-0 py-3 font-sans transition-colors duration-200 focus:outline-none focus:ring-0 focus:border-brand-ink;
+    @apply border-none border-b-2 border-brand-ink/25 bg-transparent rounded-none px-0 py-3 font-sans transition-colors duration-200 focus:ring-0 focus:border-brand-ink;
   }
 
   .brand-font-lock {
@@ -314,15 +314,17 @@
   .reader-progress > span { display: block; height: 4px; background: rgba(255, 255, 255, 0.25); }
   .reader-progress i { display: block; height: 100%; background: var(--color-accent); transform-origin: left; }
   [dir="rtl"] .reader-progress i { transform-origin: right; }
-  .reader-cta { flex: none; align-self: stretch; display: grid; place-items: center; padding-inline: 0.5rem; max-width: 5.6rem; text-align: center; background: var(--color-accent); color: var(--color-ink); font: 700 0.75rem/1.15 var(--font-accent); }
-  @media (min-width: 768px) { .reader-cta { max-width: none; padding-inline: 1.2rem; font-size: 0.875rem; } }
+  .reader-cta { flex: none; align-self: stretch; display: grid; place-items: center; padding-inline: 0.5rem; white-space: nowrap; background: var(--color-accent); color: var(--color-ink); font: 700 0.75rem/1.15 var(--font-accent); }
+  @media (min-width: 768px) { .reader-cta { padding-inline: 1.2rem; font-size: 0.875rem; } }
+  /* Very narrow phones: wrap, so the page counter keeps its place. */
+  @media (max-width: 359px) { .reader-cta { max-width: 5.6rem; white-space: normal; text-align: center; } }
 
   .cover-figure { position: absolute; width: auto; max-width: none; filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff); }
   .cover-girl { left: 50%; top: 0.4rem; height: min(56%, 110vw); translate: calc(-50% + var(--px, 0) * -30px) calc(var(--py, 0) * -18px); }
 
   .cover-badge {
     position: absolute; z-index: 3; top: 0.75rem; inset-inline-start: 0.75rem; width: 5.6rem; border: 2px solid var(--color-ink);
-    background: #fff; font: 700 0.6rem/1.25 var(--font-accent); text-align: center;
+    background: #fff; font: 700 0.75rem/1.25 var(--font-accent); text-align: center;
   }
   .cover-badge img { display: block; width: 100%; height: auto; background: var(--color-accent); border-bottom: 2px solid var(--color-ink); }
   .cover-badge strong { display: block; padding: 0.3rem 0.2rem; font: 400 0.8rem/1 var(--font-display); border-bottom: 2px solid var(--color-ink); }
@@ -355,9 +357,9 @@
     font: 600 0.875rem/1.35 var(--font-sans);
   }
   .cover-price, .cover-credit { position: absolute; z-index: 3; bottom: 0.75rem; }
-  .cover-price { inset-inline-start: 0.75rem; padding: 0.35rem 0.5rem; background: #fff; border: 2px solid var(--color-ink); font: 700 0.7rem/1.2 var(--font-accent); }
+  .cover-price { inset-inline-start: 0.75rem; padding: 0.35rem 0.5rem; background: #fff; border: 2px solid var(--color-ink); font: 700 0.75rem/1.2 var(--font-accent); }
   .cover-credit { inset-inline-end: 5.5rem; text-align: end; padding: 0.35rem 0.5rem; background: #fff; border: 2px solid var(--color-ink); font: 400 1.25rem/1 var(--font-display); }
-  .cover-credit span { display: block; margin-bottom: 0.2rem; font: 700 0.7rem/1.2 var(--font-accent); }
+  .cover-credit span { display: block; margin-bottom: 0.2rem; font: 700 0.75rem/1.2 var(--font-accent); }
 
   @media (prefers-reduced-motion: no-preference) {
     .cover-girl { animation: pop-in 0.7s 0.1s var(--ease-out-expo) backwards; }
@@ -367,7 +369,7 @@
 
   @media (min-width: 768px) {
     .cover-girl { top: 1%; height: 90%; }
-    .cover-badge { top: 1.75rem; inset-inline-start: 2.5rem; width: 7.5rem; font-size: 0.7rem; }
+    .cover-badge { top: 1.75rem; inset-inline-start: 2.5rem; width: 7.5rem; }
     .cover-badge strong { font-size: 1.05rem; }
     .cover-copy { bottom: 1.75rem; }
     .cover-logo-top { font-size: min(5.6vw, 9svh); }
@@ -545,7 +547,7 @@
     .technique > .panel-art { width: 45%; }
     .technique > .technique-box { inset-inline-start: 45%; padding: 0.25rem 0.55rem; gap: 0.2rem; }
     .panel:nth-of-type(even) > .technique > .technique-box { inset-inline-end: 45%; }
-    .technique-name { font-size: 0.7rem; line-height: 1.15; }
+    .technique-name { line-height: 1.15; }
     .technique .panel-heading { font-size: 1rem; line-height: 1.15 !important; }
     .who li { padding-block: 0.12rem; }
   }

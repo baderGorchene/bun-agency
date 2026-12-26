@@ -60,7 +60,7 @@ export default function QuoteModal({ isOpen, onClose, planDetails }: QuoteModalP
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: 16 }}
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="bg-brand-bg w-full max-w-4xl max-h-[90vh] overflow-y-auto pointer-events-auto card-elevation-lg relative"
+              className="bg-brand-bg w-full max-w-4xl max-h-[90svh] overflow-y-auto pointer-events-auto card-elevation-lg relative"
             >
               {/* Close Button */}
               <button
@@ -75,7 +75,7 @@ export default function QuoteModal({ isOpen, onClose, planDetails }: QuoteModalP
               <div className="flex flex-col md:flex-row">
                 {/* Left Side: Summary */}
                 <div className="flex-1 p-10 md:p-12 bg-brand-surface border-b md:border-b-0 md:border-e border-brand-ink/12">
-                  <span className="inline-block px-3 py-1 bg-brand-accent text-brand-ink border border-brand-ink/20 font-accent text-[10px] font-semibold uppercase tracking-[0.2em] mb-6">
+                  <span className="inline-block px-3 py-1 bg-brand-accent text-brand-ink border border-brand-ink/20 font-accent text-xs font-semibold uppercase tracking-[0.2em] mb-6">
                     {t('quoteModal.summaryBadge')}
                   </span>
                   <h2 id="quote-modal-title" className="text-3xl md:text-4xl font-display mb-8 text-brand-ink">
@@ -84,7 +84,7 @@ export default function QuoteModal({ isOpen, onClose, planDetails }: QuoteModalP
 
                   {planDetails.price && (
                     <div className="mb-10 pb-8 border-b border-brand-ink/10">
-                      <span className="font-accent text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-secondary block mb-2">
+                      <span className="font-accent text-xs font-semibold uppercase tracking-[0.2em] text-brand-secondary block mb-2">
                         {t('quoteModal.estimatedInvestment')}
                       </span>
                       <div className="text-4xl md:text-5xl font-display text-brand-ink">
@@ -95,7 +95,7 @@ export default function QuoteModal({ isOpen, onClose, planDetails }: QuoteModalP
 
                   {planDetails.features && planDetails.features.length > 0 && (
                     <div>
-                      <span className="font-accent text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-secondary block mb-5">
+                      <span className="font-accent text-xs font-semibold uppercase tracking-[0.2em] text-brand-secondary block mb-5">
                         {t('quoteModal.includedServices')}
                       </span>
                       <ul className="space-y-3.5">
@@ -126,7 +126,7 @@ export default function QuoteModal({ isOpen, onClose, planDetails }: QuoteModalP
                         <form onSubmit={handleSubmit} className="space-y-6">
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div className="space-y-1.5">
-                              <label htmlFor="quote-name" className="font-accent text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-secondary block">
+                              <label htmlFor="quote-name" className="font-accent text-xs font-semibold uppercase tracking-[0.18em] text-brand-secondary block">
                                 {t('quoteModal.nameLabel')}
                               </label>
                               <input
@@ -140,7 +140,7 @@ export default function QuoteModal({ isOpen, onClose, planDetails }: QuoteModalP
                               />
                             </div>
                             <div className="space-y-1.5">
-                              <label htmlFor="quote-email" className="font-accent text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-secondary block">
+                              <label htmlFor="quote-email" className="font-accent text-xs font-semibold uppercase tracking-[0.18em] text-brand-secondary block">
                                 {t('quoteModal.emailLabel')}
                               </label>
                               <input
@@ -156,7 +156,7 @@ export default function QuoteModal({ isOpen, onClose, planDetails }: QuoteModalP
                           </div>
 
                           <div className="space-y-1.5">
-                            <label htmlFor="quote-phone" className="font-accent text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-secondary block">
+                            <label htmlFor="quote-phone" className="font-accent text-xs font-semibold uppercase tracking-[0.18em] text-brand-secondary block">
                               {t('quoteModal.phoneLabel')}
                             </label>
                             <input
@@ -171,14 +171,14 @@ export default function QuoteModal({ isOpen, onClose, planDetails }: QuoteModalP
                           </div>
 
                           <div className="space-y-2">
-                            <label htmlFor="quote-brief" className="font-accent text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-secondary block">
+                            <label htmlFor="quote-brief" className="font-accent text-xs font-semibold uppercase tracking-[0.18em] text-brand-secondary block">
                               {t('quoteModal.briefLabel')}
                             </label>
                             <textarea
                               id="quote-brief"
                               value={brief}
                               onChange={(e) => setBrief(e.target.value)}
-                              className="w-full bg-brand-surface border border-brand-ink/20 p-4 min-h-[110px] font-sans focus:outline-none focus:border-brand-ink transition-colors text-sm text-brand-ink placeholder:text-brand-secondary/50"
+                              className="w-full bg-brand-surface border border-brand-ink/20 p-4 min-h-[110px] font-sans focus:border-brand-ink transition-colors text-sm text-brand-ink placeholder:text-brand-secondary/50"
                               placeholder={t('quoteModal.briefPlaceholder')}
                             />
                           </div>

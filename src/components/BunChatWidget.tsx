@@ -103,7 +103,7 @@ export default function ChatWidget() {
                   <p className="font-accent text-xs font-semibold uppercase tracking-[0.14em] text-white leading-tight">
                     {t('chat.title')}
                   </p>
-                  <p className="font-accent text-[10px] text-white/70 tracking-wider flex items-center gap-1.5 mt-0.5">
+                  <p className="font-accent text-xs text-white/70 tracking-wider flex items-center gap-1.5 mt-0.5">
                     <span className="w-2 h-2 rounded-full bg-brand-accent inline-block" />
                     {t('chat.status')}
                   </p>
@@ -164,7 +164,7 @@ export default function ChatWidget() {
                     type="button"
                     key={s}
                     onClick={() => handleSend(s)}
-                    className="font-accent text-[11px] font-medium px-3 py-1.5 border border-brand-ink/15 bg-brand-surface text-brand-ink hover:bg-brand-accent hover:text-brand-ink hover:border-brand-ink transition-colors text-start"
+                    className="font-accent text-xs font-medium px-3 py-1.5 border border-brand-ink/15 bg-brand-surface text-brand-ink hover:bg-brand-accent hover:text-brand-ink hover:border-brand-ink transition-colors text-start"
                   >
                     {s}
                   </button>
@@ -184,7 +184,7 @@ export default function ChatWidget() {
                 maxLength={500}
                 aria-label={t('chat.placeholder')}
                 placeholder={t('chat.placeholder')}
-                className="flex-grow bg-transparent border-none focus:outline-none text-sm py-2 px-1 font-sans text-brand-ink placeholder:text-brand-secondary/60"
+                className="flex-grow bg-transparent border-none text-sm py-2 px-1 font-sans text-brand-ink placeholder:text-brand-secondary/60"
               />
               <button
                 type="submit"

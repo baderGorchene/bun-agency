@@ -152,7 +152,7 @@ export default function Layout() {
             </div>
           </div>
 
-          <div className="pt-7 max-sm:pe-[45%] flex flex-col xl:flex-row items-start xl:items-center gap-4 xl:gap-10 text-[11px] font-accent uppercase tracking-[0.14em] text-white/80">
+          <div className="pt-7 max-sm:pe-[45%] flex flex-col xl:flex-row items-start xl:items-center gap-4 xl:gap-10 text-xs font-accent uppercase tracking-[0.14em] text-white/80">
             <p>{t('footer.copyright')}</p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
               <button
@@ -196,7 +196,7 @@ export default function Layout() {
                 transition={{ duration: 0.22, ease: EASE_EXPO }}
                 className="manga bg-brand-bg w-full max-w-lg card-elevation-lg p-8 md:p-10 pointer-events-auto relative"
               >
-                <span className="inline-block px-3 py-1 bg-brand-accent text-brand-ink border border-brand-ink font-accent text-[10px] font-bold uppercase tracking-[0.2em] mb-4">
+                <span className="inline-block px-3 py-1 bg-brand-accent text-brand-ink border border-brand-ink font-accent text-xs font-bold uppercase tracking-[0.2em] mb-4">
                   AAPIT
                 </span>
                 <h2 id="legal-modal-title" className="text-xl sm:text-3xl font-display uppercase text-brand-ink mb-4">

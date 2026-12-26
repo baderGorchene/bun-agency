@@ -108,7 +108,7 @@ export default function Pricing() {
                 <div className={`mb-8 border-b pb-8 ${p.highlight ? 'border-white/15' : 'border-brand-ink/15'}`}>
                   <div className="flex justify-between items-center mb-6 gap-2">
                     <span
-                      className={`font-accent text-[10px] uppercase tracking-[0.18em] font-bold border px-3 py-1.5 inline-block ${
+                      className={`font-accent text-xs uppercase font-bold border px-2 py-1.5 inline-block ${
                         p.highlight
                           ? 'border-brand-accent bg-brand-accent text-brand-ink'
                           : 'border-brand-ink text-brand-ink bg-brand-bg'
@@ -116,7 +116,7 @@ export default function Pricing() {
                     >
                       {t(`plan.${p.id}.tier`)}
                     </span>
-                    <span className={`font-accent text-[11px] font-bold uppercase tracking-[0.12em] px-2.5 py-1 border ${
+                    <span className={`font-accent text-xs font-bold uppercase px-2 py-1 border ${
                       p.highlight ? 'border-white/25 text-brand-accent' : 'border-brand-ink/25 text-brand-ink bg-brand-bg'
                     }`}>
                       {t(`plan.${p.id}.time`)}
@@ -126,7 +126,7 @@ export default function Pricing() {
                   <h2 className="text-2xl lg:text-3xl mb-4 font-display uppercase break-words">{p.title}</h2>
 
                   <div className="mb-4">
-                    <span className={`font-accent text-[10px] uppercase tracking-[0.16em] block mb-1 ${p.highlight ? 'text-white/60' : 'text-brand-secondary'}`}>
+                    <span className={`font-accent text-xs uppercase tracking-[0.16em] block mb-1 ${p.highlight ? 'text-white/60' : 'text-brand-secondary'}`}>
                       {t('ui.startingAt')}
                     </span>
                     <div className={`text-3xl font-display ${p.highlight ? 'text-brand-accent' : 'text-brand-ink'}`}>
@@ -204,7 +204,7 @@ export default function Pricing() {
         <section ref={customRef} className="mb-24 bg-brand-surface overflow-hidden relative card-elevation-md">
           <div className="relative z-10 flex flex-col lg:flex-row">
             <div className="flex-1 p-9 md:p-14 border-b-2 lg:border-b-0 lg:border-e-2 border-brand-ink">
-              <span className="inline-block px-3 py-1 bg-brand-accent text-brand-ink border border-brand-ink font-accent text-[10px] font-bold uppercase tracking-[0.2em] mb-4">
+              <span className="inline-block px-3 py-1 bg-brand-accent text-brand-ink border border-brand-ink font-accent text-xs font-bold uppercase tracking-[0.2em] mb-4">
                 {t('pricing.custom.eyebrow')}
               </span>
               <h2 className="text-3xl md:text-5xl font-display uppercase text-brand-ink mb-4">
@@ -318,7 +318,7 @@ export default function Pricing() {
         <section className="flex flex-col lg:flex-row bg-brand-surface overflow-hidden card-elevation-md">
           <div className="flex-[1.5] p-10 md:p-16 relative">
             <div className="relative z-10">
-              <span className="inline-block px-3 py-1 bg-brand-accent text-brand-ink border border-brand-ink font-accent text-[10px] font-bold uppercase tracking-[0.2em] mb-6">
+              <span className="inline-block px-3 py-1 bg-brand-accent text-brand-ink border border-brand-ink font-accent text-xs font-bold uppercase tracking-[0.2em] mb-6">
                 {t('pricing.tailored.label')}
               </span>
               <h2 className="text-4xl md:text-6xl mb-6 font-display uppercase text-brand-ink">
@@ -329,7 +329,7 @@ export default function Pricing() {
               </p>
               <Link
                 to="/contact?service=full-package"
-                className="btn-lime px-10 py-5 text-xs font-accent font-semibold uppercase tracking-[0.18em]"
+                className="btn-lime px-6 sm:px-10 py-5 text-xs font-accent font-semibold uppercase tracking-[0.18em]"
               >
                 {t('pricing.tailored.btn')}
               </Link>
