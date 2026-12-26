@@ -14,7 +14,7 @@ interface SendStepProps {
 export default function SendStep({ name, subject, fields, onEdit }: SendStepProps) {
   const { t } = useTranslation();
   const body = fields.filter(([, v]) => v.trim()).map(([label, v]) => `${label}: ${v.trim()}`).join('\n');
-  const button = 'px-7 py-3.5 text-base font-bold';
+  const button = 'px-7 py-3.5 text-xs font-accent font-semibold uppercase tracking-[0.16em]';
 
   return (
     <div role="status" className="text-center py-10 flex flex-col items-center">
@@ -28,7 +28,7 @@ export default function SendStep({ name, subject, fields, onEdit }: SendStepProp
           className="relative z-10 w-40 h-auto object-contain block select-none pointer-events-none"
         />
       </div>
-      <h2 className="text-3xl md:text-4xl font-display text-brand-ink mb-3">{t('send.title')}</h2>
+      <h2 className="text-3xl md:text-4xl font-display uppercase text-brand-ink mb-3">{t('send.title')}</h2>
       <p className="font-sans text-sm md:text-base text-brand-secondary max-w-md leading-relaxed mb-8">
         {t('send.desc', { name })}
       </p>

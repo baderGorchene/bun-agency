@@ -8,9 +8,9 @@ The words for every scene, in English, French and Arabic. Prices are written as 
 |---|---|---|---|
 | Magazine name | AAPIT | AAPIT | AAPIT |
 | Chapter line | Chapter 1: The café on the corner | Chapitre 1 : Le café du coin | الفصل 1: مقهى الحي |
-| **Title, line 1** | **Be the** | **Soyez le** | **كن** |
-| **Title, line 2, highlighted** | **hero** | **héros** | **بطل** |
-| **Title, line 3** | **of your story.** | **de votre histoire.** | **قصتك.** |
+| **Title, line 1** | **Your work** | **Votre travail** | **عملك** |
+| **Title, line 2** | **deserves the** | **mérite de** | **يستحق** |
+| **Title, line 3, highlighted** | **spotlight.** | **briller.** | **الأضواء.** |
 | Under the title | You do great work. We help people find it, with websites, videos, marketing and automation for small businesses. | Vous faites du bon travail. Nous aidons les gens à le trouver : sites web, vidéos, marketing et automatisations pour petites entreprises. | أنت تتقن عملك، ونحن نساعد الناس على إيجاده: مواقع ويب وفيديوهات وتسويق وأتمتة للمؤسسات الصغرى. |
 | Cover price sticker | Websites from {{p.websites}} | Sites web dès {{p.websites}} | مواقع ابتداءً من {{q.websites}} |
 | Main button | Make me visible | Rendez-moi visible | أريد أن يجدني الناس |
@@ -81,9 +81,9 @@ The homepage text as built on 26 December 2026. Where it differs from the scenes
 | `home.cover.cta` | Make me visible | Rendez-moi visible | أريد أن يجدني الناس |
 | `home.cover.price` | Websites from {{p.websites}} | Sites web dès {{p.websites}} | مواقع ابتداءً من {{q.websites}} |
 | `home.cover.read` | Read the chapter | Lire le chapitre | اقرأ الفصل |
-| `home.hero.line1` | Be the | Soyez le | كن |
-| `home.hero.line2` | hero | héros | بطل |
-| `home.hero.line3` | of your story. | de votre histoire. | قصتك. |
+| `home.hero.line1` | Your work | Votre travail | عملك |
+| `home.hero.line2` | deserves the | mérite de | يستحق |
+| `home.hero.line3` | spotlight. | briller. | الأضواء. |
 | `home.hero.valueProp` | You do great work. We help people find it, with websites, videos, marketing and automation for small businesses. | Vous faites du bon travail. Nous aidons les gens à le trouver : sites web, vidéos, marketing et automatisations pour petites entreprises. | أنت تتقن عملك، ونحن نساعد الناس على إيجاده: مواقع ويب وفيديوهات وتسويق وأتمتة للمؤسسات الصغرى. |
 | `home.story.caption` | Best coffee on the street. Nowhere online. | Le meilleur café de la rue. Introuvable en ligne. | أفضل قهوة في الشارع. ولا أثر لها على الإنترنت. |
 | `home.story.found` | Found you. | Trouvé. | وجدتك. |

@@ -86,7 +86,7 @@ export default function ServiceDetail() {
         {/* Deliverables & Overview */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-5 space-y-4">
-            <h2 className="text-3xl font-display text-brand-ink">{t('ui.included')}</h2>
+            <h2 className="text-3xl font-display uppercase text-brand-ink">{t('ui.included')}</h2>
             <p className="font-sans text-base text-brand-secondary leading-relaxed">{t(`${key}.desc`)}</p>
           </div>
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">

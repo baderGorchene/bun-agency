@@ -1,7 +1,11 @@
+import { Link } from 'react-router';
+import { useTranslation } from 'react-i18next';
 import { SERVICES } from '../data/site';
-import { ServiceCard } from './MangaParts';
+import { ArtPanel, PanelArt } from './MangaParts';
+import { MONTHLY, PRICES, formatPrice } from '../data/prices';
 
 export function RelatedServices({ slugs, heading }: { slugs: string[]; heading: string }) {
+  const { t, i18n } = useTranslation();
   const items = SERVICES.filter((s) => slugs.includes(s.slug));
   if (items.length === 0) return null;
 
@@ -9,10 +13,36 @@ export function RelatedServices({ slugs, heading }: { slugs: string[]; heading: 
     <section className="pt-14 border-t-2 border-brand-ink">
       <div className="flex items-center gap-3 mb-7">
         <span className="w-5 h-1.5 bg-brand-accent border border-brand-ink block" />
-        <h2 className="text-2xl md:text-3xl font-display text-brand-ink">{heading}</h2>
+        <h2 className="text-2xl md:text-3xl font-display uppercase text-brand-ink">{heading}</h2>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {items.map((s) => <ServiceCard key={s.slug} slug={s.slug} heading="h3" />)}
+        {items.map((s) => (
+          <Link
+            key={s.slug}
+            to={`/services/${s.slug}`}
+            className="manga-card group"
+          >
+            <ArtPanel className="small-art"><PanelArt name={s.slug} /></ArtPanel>
+            <div>
+              <h3 className="text-xl font-display uppercase text-brand-ink mb-2">
+                {t(`svc.${s.slug}.title`)}
+              </h3>
+              <p className="font-accent text-sm font-bold text-brand-ink mb-3">
+                {t('ui.startingAt')} {formatPrice(PRICES[s.slug], i18n.language).main}
+                {MONTHLY.includes(s.slug) && t('ui.perMonth')}
+              </p>
+              <p className="font-sans text-sm text-brand-secondary leading-relaxed">
+                {t(`svc.${s.slug}.desc`)}
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-1.5 font-accent text-xs font-bold uppercase tracking-[0.16em] text-brand-ink">
+              {t('ui.exploreService')}
+              <span className="material-symbols-outlined rtl:-scale-x-100 text-sm transition-transform group-hover:translate-x-1" aria-hidden="true">
+                arrow_forward
+              </span>
+            </span>
+          </Link>
+        ))}
       </div>
     </section>
   );

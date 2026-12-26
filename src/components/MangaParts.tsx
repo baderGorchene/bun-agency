@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { withPhone } from '../lib/images';
-import { MONTHLY, PRICES, formatPrice, type PriceId } from '../data/prices';
 
 /** Which part of each drawing to keep when a panel crops it, as CSS object-position. */
 const FOCUS: Record<string, string> = {
@@ -28,32 +27,6 @@ export function ArtPanel({ children, caption, className = '' }: { children: Reac
   );
 }
 
-/** A service as one clickable panel: drawing, price tag, short description. */
-export function ServiceCard({ slug, heading: Heading = 'h2', page }: { key?: React.Key; slug: PriceId; heading?: 'h2' | 'h3'; page?: number }) {
-  const { t, i18n } = useTranslation();
-  return (
-    <Link to={`/services/${slug}`} className="manga-card">
-      <div className="card-art">
-        <PanelArt name={slug} />
-        <p className="price-tag">
-          <span className="sr-only">{t('ui.startingAt')} </span>
-          {formatPrice(PRICES[slug], i18n.language).main}{MONTHLY.includes(slug) && t('ui.perMonth')}
-        </p>
-      </div>
-      <div className="card-copy">
-        <Heading>{t(`svc.${slug}.title`)}</Heading>
-        <p className="card-tagline">{t(taglineKey(slug))}</p>
-        <p>{t(`svc.${slug}.desc`)}</p>
-      </div>
-      <span className="card-more">
-        {t('ui.learnMore')}
-        <span className="material-symbols-outlined rtl:-scale-x-100 text-xl" aria-hidden="true">arrow_forward</span>
-      </span>
-      {page && <span aria-hidden="true" className="page-number">{page}</span>}
-    </Link>
-  );
-}
-
 /** Path back up from a detail page: home, its section, then the page itself. */
 export function Crumbs({ section, to, title }: { section: string; to: string; title: string }) {
   const { t } = useTranslation();
@@ -75,14 +48,14 @@ interface MangaHeadProps {
   desc: React.ReactNode;
   /** Goes below the text. */
   under?: React.ReactNode;
-  /** Fills the other column. Without it, the text sits beside the title and the page's first block overlaps the band. */
-  children?: React.ReactNode;
+  /** Fills the other column. */
+  children: React.ReactNode;
 }
 
 /** Opening band of an inside page. */
 export function MangaHead({ label, lines, desc, under, children }: MangaHeadProps) {
   return (
-    <section className={`manga-head ${children ? '' : 'manga-head-plain'}`}>
+    <section className="manga-head">
       <div className="manga-head-grid">
         <div className="manga-head-copy">
           {label && <div className="manga-tag">{label}</div>}
@@ -103,7 +76,7 @@ export function MangaCta({ title, text, art, children }: { title: string; text: 
   return (
     <section className="manga-cta fill-burst">
       <div className="manga-cta-copy">
-        <h2 className="text-3xl md:text-5xl leading-none">{title}</h2>
+        <h2 className="text-3xl md:text-5xl uppercase leading-none">{title}</h2>
         <p>{text}</p>
         <div className="flex flex-wrap gap-3">{children}</div>
       </div>

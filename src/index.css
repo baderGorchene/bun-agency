@@ -36,8 +36,12 @@
 
 @layer base {
   body {
-    @apply text-brand-ink font-sans font-normal antialiased;
-    background: #fff radial-gradient(rgb(14 14 17 / 0.16) 1px, transparent 1.4px) 0 0 / 9px 9px;
+    @apply bg-brand-bg text-brand-ink font-sans font-normal antialiased;
+    background-image:
+      radial-gradient(ellipse at 50% 0%, rgba(252, 251, 248, 0.55) 0%, transparent 70%),
+      radial-gradient(ellipse at 50% 100%, rgba(232, 228, 218, 0.45) 0%, transparent 70%),
+      repeating-linear-gradient(0deg, rgba(14, 14, 17, 0.012) 0px, rgba(14, 14, 17, 0.012) 1px, transparent 1px, transparent 3px),
+      repeating-linear-gradient(90deg, rgba(14, 14, 17, 0.01) 0px, rgba(14, 14, 17, 0.01) 1px, transparent 1px, transparent 4px);
   }
 
   html[lang="ar"] body {
@@ -69,9 +73,7 @@
 
   .manga :is(h1, h2, h3, .font-display) { letter-spacing: 0; }
   /* The Latin display font has one heavy weight; El Messiri needs its bold to match it. */
-  html[lang="ar"] :is(.cover-logo, .cover-facts dd, .price-tag, .big-price, .sheet-title, .panel-heading, .facts dt, .manga h2, .manga h3) { font-weight: 700 !important; }
-
-  html[lang="ar"] :is(.cover-facts dd, .price-tag, .big-price) { font-family: "Space Grotesk", "El Messiri", sans-serif !important; }
+  html[lang="ar"] :is(.cover-logo, .sheet-title, .panel-heading, .facts dt, .manga h2, .manga h3) { font-weight: 700 !important; }
 
   summary {
     list-style: none;
@@ -130,6 +132,13 @@
     mix-blend-mode: screen;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='inkNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23inkNoise)'/%3E%3C/svg%3E");
     background-size: 200px 200px;
+  }
+
+  .bg-grid-subtle {
+    background-image:
+      linear-gradient(to right, rgba(14, 14, 17, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(14, 14, 17, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
 
   .bg-grid-dark {
@@ -247,8 +256,7 @@
 
 /* ─── Manga cover (homepage hero) ─── */
 @layer components {
-  /* Phones and tablets: drawing on top, words below. From 1024px: side by side, split by a slanted panel. */
-  .cover-page { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: max(600px, calc(100svh - var(--bar))); border-bottom: 4px solid var(--color-ink); }
+  .cover-page { position: relative; overflow: hidden; height: calc(100svh - var(--bar)); min-height: 600px; background: #fff radial-gradient(rgb(14 14 17 / 0.2) 1px, transparent 1.4px) 0 0 / 9px 9px; color: var(--color-ink); border-bottom: 4px solid var(--color-ink); }
   .reader { position: relative; overflow: clip; background: var(--color-accent); }
   .reader-bar { display: none; }
   .strip-page { height: 600px; margin: 1.25rem 0.75rem; }
@@ -309,17 +317,21 @@
   .reader-cta { flex: none; align-self: stretch; display: grid; place-items: center; padding-inline: 0.5rem; max-width: 5.6rem; text-align: center; background: var(--color-accent); color: var(--color-ink); font: 700 0.75rem/1.15 var(--font-accent); }
   @media (min-width: 768px) { .reader-cta { max-width: none; padding-inline: 1.2rem; font-size: 0.875rem; } }
 
-  .cover-art { position: relative; flex: 1 1 13rem; pointer-events: none; }
-  [dir="rtl"] .cover-art { transform: scaleX(-1); }
-  .cover-panel { position: absolute; inset: 0; background: var(--color-ink); clip-path: polygon(0 0, 100% 0, 100% 87%, 0 100%); }
-  .cover-panel::before { content: ""; position: absolute; inset: 0 0 6px; background: url("/manga/rays.svg") 50% 42% / cover; clip-path: inherit; }
-  .cover-girl {
-    position: absolute; left: 50%; top: 0.4rem; height: min(103%, 118vw); width: auto; max-width: none;
-    translate: calc(-50% + var(--px, 0) * -30px) calc(var(--py, 0) * -18px);
-    filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff);
+  .cover-figure { position: absolute; width: auto; max-width: none; filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff); }
+  .cover-girl { left: 50%; top: 0.4rem; height: min(56%, 110vw); translate: calc(-50% + var(--px, 0) * -30px) calc(var(--py, 0) * -18px); }
+
+  .cover-badge {
+    position: absolute; z-index: 3; top: 0.75rem; inset-inline-start: 0.75rem; width: 5.6rem; border: 2px solid var(--color-ink);
+    background: #fff; font: 700 0.6rem/1.25 var(--font-accent); text-align: center;
   }
-  .cover-copy { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0.9rem; padding: 0.6rem 1rem 1.25rem; }
-  .cover-copy .manga-tag { display: none; }
+  .cover-badge img { display: block; width: 100%; height: auto; background: var(--color-accent); border-bottom: 2px solid var(--color-ink); }
+  .cover-badge strong { display: block; padding: 0.3rem 0.2rem; font: 400 0.8rem/1 var(--font-display); border-bottom: 2px solid var(--color-ink); }
+  .cover-badge span { display: block; padding: 0.3rem; }
+
+  .cover-copy {
+    position: absolute; z-index: 2; inset-inline: 0; bottom: 4.9rem; padding-inline: 1rem;
+    display: flex; flex-direction: column; align-items: center; gap: 0.9rem; text-align: center;
+  }
   .cover-logo {
     --e: 0.011em; /* one step of the 3D side */
     font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0; line-height: 0.95;
@@ -333,20 +345,19 @@
       0 calc(var(--e) * 7) 0 #8f1d0e, 0 calc(var(--e) * 8) 0 #8f1d0e, 0 calc(var(--e) * 9) 0 #0e0e11,
       0 calc(var(--e) * 10) 0 #0e0e11, 0 calc(var(--e) * 11) 0 #0e0e11, 0 calc(var(--e) * 12) 0 #0e0e11;
   }
-  .cover-logo > .cover-logo-top { font-size: min(8vw, 5.2svh); -webkit-text-stroke: 0; text-shadow: none; }
-  /* Room for the accent on the É. */
-  html[lang="fr"] .cover-logo-main { margin-top: 0.17em; }
-  .cover-logo-main { margin-bottom: 0.14em; font-size: min(25vw, 14svh); color: var(--color-accent); }
+  .cover-logo-top { font-size: min(11.8vw, 6.6svh); color: #fff; position: relative; z-index: 1; }
+  .cover-logo-main { font-size: min(15.6vw, 21svh); color: var(--color-accent); }
   [dir="rtl"] .cover-logo, [dir="rtl"] .cover-logo > span { font-family: "El Messiri", sans-serif !important; line-height: 1.15 !important; }
-  [dir="rtl"] .cover-logo > .cover-logo-top { font-size: min(11vw, 5.4svh); }
-  [dir="rtl"] .cover-logo-main { font-size: min(26vw, 12svh); }
-  .cover-sub { max-width: 32rem; font: 500 1rem/1.45 var(--font-sans); }
-  .cover-actions { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; }
-  .cover-read { gap: 0.6rem; }
-  /* The corner stays free for the chat button. */
-  .cover-price { display: flex; align-items: center; min-height: 2.75rem; font: 700 0.95rem/1.2 var(--font-accent); text-decoration: underline 3px var(--color-accent); text-underline-offset: 0.4em; }
-  .cover-facts { display: none; }
-  @media (max-width: 767px) { .cover-actions > .btn-lime { flex: 1 0 100%; } .cover-price { margin-inline-end: 40%; } }
+  [dir="rtl"] .cover-logo-top { font-size: min(12.5vw, 6.2svh); }
+  [dir="rtl"] .cover-logo-main { font-size: min(22vw, 14svh); }
+  .cover-sub {
+    max-width: 38rem; padding: 0.5rem 0.9rem; background: #fff; border: 2px solid var(--color-ink);
+    font: 600 0.875rem/1.35 var(--font-sans);
+  }
+  .cover-price, .cover-credit { position: absolute; z-index: 3; bottom: 0.75rem; }
+  .cover-price { inset-inline-start: 0.75rem; padding: 0.35rem 0.5rem; background: #fff; border: 2px solid var(--color-ink); font: 700 0.7rem/1.2 var(--font-accent); }
+  .cover-credit { inset-inline-end: 5.5rem; text-align: end; padding: 0.35rem 0.5rem; background: #fff; border: 2px solid var(--color-ink); font: 400 1.25rem/1 var(--font-display); }
+  .cover-credit span { display: block; margin-bottom: 0.2rem; font: 700 0.7rem/1.2 var(--font-accent); }
 
   @media (prefers-reduced-motion: no-preference) {
     .cover-girl { animation: pop-in 0.7s 0.1s var(--ease-out-expo) backwards; }
@@ -354,41 +365,32 @@
     .cover-logo-main { animation: ink-in 0.6s 1s ease-out backwards; }
   }
 
-  @media (min-width: 1024px) {
-    .cover-art { position: absolute; inset: 0; }
-    .cover-panel { inset: 0 0 0 47%; clip-path: polygon(13% 0, 100% 0, 100% 100%, 0 100%); }
-    .cover-panel::before { inset: 0 0 0 7px; }
-    .cover-girl { left: auto; right: 3%; top: auto; bottom: -6%; height: min(105%, 62vw); translate: calc(var(--px, 0) * -30px) calc(var(--py, 0) * -18px); }
-    .cover-copy { flex: 1; justify-content: center; gap: 1.4rem; width: 54%; padding: 2rem 4%; }
-    .cover-copy .manga-tag { display: block; }
-    .cover-logo > .cover-logo-top { font-size: min(3.9vw, 7svh); }
-    .cover-logo-main { font-size: min(12.5vw, 21svh); }
-    [dir="rtl"] .cover-logo > .cover-logo-top { font-size: min(5vw, 8svh); }
+  @media (min-width: 768px) {
+    .cover-girl { top: 1%; height: 90%; }
+    .cover-badge { top: 1.75rem; inset-inline-start: 2.5rem; width: 7.5rem; font-size: 0.7rem; }
+    .cover-badge strong { font-size: 1.05rem; }
+    .cover-copy { bottom: 1.75rem; }
+    .cover-logo-top { font-size: min(5.6vw, 9svh); }
+    .cover-logo-main { font-size: min(11.5vw, 21svh); }
+    [dir="rtl"] .cover-logo-top { font-size: min(5.6vw, 8.5svh); }
     [dir="rtl"] .cover-logo-main { font-size: min(12vw, 18svh); }
-    .cover-sub { font-size: 1.2rem; }
-    .cover-price { display: none; }
-    .cover-facts { position: relative; width: 56%; display: grid; grid-template-columns: repeat(3, auto); background: #fff; border-top: 3px solid var(--color-ink); }
-    .cover-facts > div { padding: 0.8rem 1.4rem; border-inline-end: 3px solid var(--color-ink); }
-    .cover-facts > div:first-child { padding-inline-start: 4vw; }
-    .cover-facts dt { font: 500 0.9rem/1.4 var(--font-sans); }
-    .cover-facts dd { font: 400 1.6rem/1.2 var(--font-display); white-space: nowrap; }
-  }
-  /* Short laptop screens: the facts stay above the fold. */
-  @media (min-width: 1024px) and (max-height: 760px) {
-    .cover-copy { gap: 0.8rem; padding-block: 1rem; }
-    .cover-logo > .cover-logo-main { font-size: min(12.5vw, 17svh); }
     .cover-sub { font-size: 1rem; }
-    .cover-facts > div { padding-block: 0.5rem; }
+    .cover-price { bottom: 1.75rem; inset-inline-start: 2.5rem; }
+    .cover-credit { bottom: 1.75rem; inset-inline-end: 7rem; font-size: 1.8rem; }
   }
-  @media (max-width: 767px) and (max-height: 700px) {
-    .cover-art { flex-basis: 9rem; }
-    .cover-copy { gap: 0.6rem; }
-    .cover-sub { font-size: 0.9rem; line-height: 1.35; }
+
+  @media (min-width: 768px) and (max-width: 1023px) { .cover-credit { display: none; } }
+  @media (min-width: 768px) and (max-aspect-ratio: 1) {
+    .cover-girl { top: 1%; height: min(74%, 110vw); }
   }
   /* Small phones with the browser bars showing */
   @media (max-width: 767px) and (max-height: 640px) {
-    .cover-page { min-height: 520px; }
-    .cover-sub { font-size: 0.875rem; }
+    .cover-badge span, .cover-price > span, .cover-credit { display: none !important; }
+    .cover-page { min-height: 480px; }
+    .cover-copy { bottom: 5.2rem; gap: 0.5rem; }
+    .cover-sub { font-size: 0.8rem; }
+    .cover-logo-top { font-size: min(9.4vw, 5.6svh); }
+    .cover-logo-main { font-size: min(13.4vw, 21svh); }
     .panel .step-number { font-size: 2.6rem; }
     .technique .panel-heading { font-size: 1rem; }
     .panel .bubble:not(.bubble-shout) { font-size: 0.75rem; padding-block: 0.5em; }
@@ -568,14 +570,12 @@
   @media (min-width: 1024px) { [dir="ltr"] .panel > .technique[href$="marketing-strategy"] .technique-box { margin-inline: auto 0.9rem; } }
 
   /* ─── Inside pages (services, work, pricing, contact) ─── */
-  .manga-head { position: relative; overflow: hidden; isolation: isolate; background: var(--color-accent) url("/manga/rays.svg") 50% 45% / cover; border-bottom: 4px solid var(--color-ink); }
+  .manga-head { position: relative; overflow: hidden; isolation: isolate; background: var(--color-accent); border-bottom: 4px solid var(--color-ink); }
   .manga-head-grid { max-width: 80rem; margin-inline: auto; padding: 2.5rem 1.25rem 3rem; display: grid; gap: 2rem; align-items: center; }
   .manga-head-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 1.2rem; min-width: 0; }
   .manga-head .cover-logo { font-size: clamp(1.8rem, 9vw, 4rem); line-height: 1.02; }
   .manga-head .cover-logo > span { color: #fff; }
   [dir="rtl"] .manga-head .cover-logo { font-size: clamp(3rem, 14vw, 5rem); }
-  /* Pricing: the packs overlap the lower part of the band. */
-  .manga-head-plain .manga-head-grid { padding-bottom: 11rem; }
   .manga-tag { padding: 0.35rem 0.7rem; background: var(--color-ink); color: #fff; font: 700 0.8rem/1.25 var(--font-accent); }
   .manga-head-desc, .manga-infos { background: #fff; border: 3px solid var(--color-ink); padding: 0.9rem 1.1rem; }
   .manga-head-desc { max-width: 36rem; font: 500 1rem/1.5 var(--font-sans); }
@@ -587,44 +587,22 @@
   .art-clip, .art-inner { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%); }
   .art-clip { background: var(--color-ink); }
   .art-inner { bottom: 4px; }
+  .manga-card:nth-child(even) :is(.art-clip, .art-inner) { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 86%); }
   .art-caption { bottom: -0.3rem; inset-inline-start: 1rem; margin: 0; max-width: calc(100% - 2rem); font-size: 1.05rem; }
   .manga-head-art :is(.art-clip, .art-inner) { clip-path: polygon(6% 0, 100% 4%, 95% 100%, 0 95%); }
   .manga-head-art .art-inner { inset: 4px; }
   .manga-head-art .art-caption { bottom: 0.2rem; }
 
   .manga-grid { display: grid; gap: 1.5rem; }
-  .manga-card { height: 100%; display: flex; flex-direction: column; background: #fff; border: 3px solid var(--color-ink); transition: translate 0.2s var(--ease-out-expo), box-shadow 0.2s; }
-  .manga-card:hover { translate: 0 -4px; box-shadow: 7px 7px 0 var(--color-accent); }
-  .card-art { position: relative; height: 15.5rem; overflow: hidden; border-bottom: 3px solid var(--color-ink); }
-  .price-tag { position: absolute; bottom: 0; inset-inline-end: 0; padding: 0.45rem 1rem 0.55rem; background: var(--color-accent); border: solid var(--color-ink); border-width: 3px 0 0; border-inline-start-width: 3px; font: 400 1.7rem/1 var(--font-display); }
-  .card-copy { flex: 1; padding: 1.35rem 1.5rem 1.6rem; font: 400 1.05rem/1.5 var(--font-sans); }
-  .card-copy :is(h2, h3) { font-size: 1.75rem; line-height: 1.1; }
-  .card-copy .card-tagline { margin: 0.3rem 0 0.6rem; font-weight: 700; color: #b8300f; }
-  .card-more { display: flex; align-items: center; justify-content: space-between; min-height: 3.25rem; padding-inline: 1.5rem; background: var(--color-ink); color: #fff; font: 700 1rem/1.2 var(--font-accent); transition: background-color 0.15s, color 0.15s; }
-  .manga-card:hover .card-more { background: var(--color-accent); color: var(--color-ink); }
-
-  /* At the foot of a service card, as on a manga page. */
-  .page-number { grid-column: 1 / -1; padding-block: 0.7rem; text-align: center; font: 400 1.125rem/1 var(--font-display); }
-
-  /* The lead service, across the whole page. */
-  .lead-service { display: grid; background: var(--color-ink); color: #fff; border: 3px solid var(--color-ink); }
-  .lead-art { position: relative; min-height: 17rem; }
-  .lead-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.6rem; font: 400 1.1rem/1.5 var(--font-sans); }
-  .lead-copy h2 { font-size: clamp(2rem, 3vw, 2.7rem); line-height: 1.08; }
-  .big-price { font: 400 3.6rem/1.05 var(--font-display); }
-  .lead-copy .big-price, .plan-hot .big-price { color: var(--color-accent); }
-  .ticks { display: grid; gap: 0.65rem; font: 500 1rem/1.4 var(--font-sans); }
-  .ticks li { display: flex; align-items: baseline; gap: 0.75rem; }
-  .ticks li::before { content: ""; flex: none; width: 0.6rem; height: 0.6rem; background: var(--color-accent); }
-
-  .plans { position: relative; margin-top: -8rem; display: grid; gap: 1.75rem; }
-  .plan { display: flex; flex-direction: column; background: #fff; border: 4px solid var(--color-ink); }
-  .plan-hot { background: var(--color-ink); color: #fff; box-shadow: 10px 10px 0 var(--color-accent); }
-  .plan-copy { flex: 1; display: flex; flex-direction: column; gap: 0.9rem; padding: 1.5rem 1.6rem 1.9rem; font: 400 1.05rem/1.4 var(--font-sans); }
-  .plan-copy h2 { font-size: 2.1rem; line-height: 1.05; }
-  .plan-copy .big-price { white-space: nowrap; }
-  .plan-art { position: relative; height: 10rem; overflow: hidden; border-bottom: 4px solid var(--color-ink); }
-  .plan-hot .plan-art { border-color: var(--color-accent); }
+  .manga-card { display: flex; flex-direction: column; background: #fff; border: 3px solid var(--color-ink); transition: translate 0.2s var(--ease-out-expo), box-shadow 0.2s; }
+  .manga-card:hover { translate: 0 -4px; box-shadow: 7px 7px 0 var(--color-ink); }
+  .manga-card > :not(.art-panel) { padding: 1.4rem 1.5rem 0; }
+  .manga-card > :last-child { padding-bottom: 1.5rem; }
+  .manga-card > :nth-child(2):not(:last-child) { flex: 1; }
+  .manga-card .panel-art { transition: scale 0.4s var(--ease-out-expo); }
+  .manga-card:hover .panel-art { scale: 1.04; }
+  .plan-art { height: 11rem; margin: 0 -1.75rem 1.5rem; }
+  .plan-art .art-clip { background: var(--color-accent); }
 
   .manga-form { position: relative; min-width: 0; padding: 0 1.4rem 1.6rem; background: var(--color-surface); border: 3px solid var(--color-ink); box-shadow: 7px 7px 0 var(--color-ink); }
   .form-art { height: 12rem; margin: 0 -1.4rem 1.8rem; }
@@ -637,27 +615,14 @@
   .manga-offer dt { font: 700 0.8rem/1.4 var(--font-accent); color: var(--color-slate); }
   .manga-offer strong { display: block; font-size: 1.15rem; }
   .manga-offer strong.font-display { font-size: 1.7rem; font-weight: 400; line-height: 1.2; }
+  .small-art { height: 11rem; }
 
   .manga-foot { isolation: isolate; background-image: radial-gradient(rgb(255 255 255 / 0.16) 1px, transparent 1.4px); background-size: 9px 9px; }
-  .manga-foot .cover-logo { font-size: clamp(2.1rem, 9vw, 3.6rem); line-height: 1.05; }
+  .manga-foot .cover-logo { font-size: clamp(1.9rem, 8.4vw, 3rem); line-height: 1.05; }
   .manga-foot .cover-logo > span { color: #fff; }
-  .foot-copy { position: relative; max-width: 80rem; margin-inline: auto; padding: 3.5rem 1.5rem 2rem; }
-  .foot-links { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 1.5rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 2px solid rgb(255 255 255 / 0.35); }
-  .foot-links h3 { margin-bottom: 0.3rem; font: 700 1rem/1.3 var(--font-accent); color: var(--color-accent); }
-  .foot-links a { display: flex; align-items: center; width: fit-content; min-height: 2.75rem; font: 500 1.05rem/1.3 var(--font-sans); transition: color 0.15s; }
-  .manga-foot :is(.foot-links a, .foot-legal button):hover { color: var(--color-accent); }
-  .foot-legal { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; margin-top: 1.5rem; font: 500 0.9rem/1.5 var(--font-sans); }
-  .foot-legal button { min-height: 2.75rem; }
-  .manga-foot :focus-visible { outline-color: #fff; }
-  .foot-art { position: relative; height: 19rem; overflow: hidden; background: url("/manga/rays.svg") 50% 40% / cover; pointer-events: none; }
-  .manga-foot-girl { position: absolute; left: 50%; top: 1.2rem; height: 32rem; width: auto; max-width: none; translate: -50% 0; filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff); }
-  [dir="rtl"] .foot-art { transform: scaleX(-1); }
-
-  .faq { display: grid; gap: 2rem; }
-  .faq-title { font-size: clamp(2.6rem, 5vw, 4.4rem); line-height: 1.02; }
-  .faq-girl { display: flex; align-items: flex-end; gap: 0.8rem; margin-top: 1.5rem; }
-  .faq-girl img { width: 7rem; height: auto; }
-  .faq-girl p { max-width: 14rem; margin-bottom: 3rem; padding: 1.2rem 1.6rem; background: #fff; border: 3px solid var(--color-ink); border-radius: 50%; font: 700 1rem/1.3 var(--font-sans); text-align: center; text-wrap: balance; }
+  /* In the bottom corner, in front of the divider (content is z-10). Clicks pass through. */
+  .manga-foot-girl { position: absolute; z-index: 11; pointer-events: none; bottom: 0; inset-inline-end: 0; width: auto; max-width: none; height: 15rem; filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 -2px 0 #fff); }
+  [dir="rtl"] .manga-foot-girl { transform: scaleX(-1); }
 
   .manga-cta { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; border: 4px solid var(--color-ink); }
   .manga-cta-copy { align-self: stretch; margin: 1rem; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; background: #fff; border: 3px solid var(--color-ink); font: 500 1.05rem/1.5 var(--font-sans); }
@@ -669,13 +634,9 @@
     .manga-head-art, .manga-head-figure { animation: pop-in 0.6s 0.1s var(--ease-out-expo) backwards; }
   }
   @media (min-width: 768px) {
-    .manga-grid { grid-template-columns: 1fr 1fr; }
-    .plan-copy > .plan-sub { min-height: 2.8em; }
-    .foot-copy { padding: 4.5rem 3rem 2rem; }
-    .foot-links { grid-template-columns: repeat(3, auto); justify-content: space-between; }
-    .faq-girl img { width: 11rem; }
-    .faq-girl p { margin-bottom: 5rem; }
+    .manga-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
     .art-panel { height: 18rem; }
+    .small-art { height: 12rem; }
     .form-art { height: 15rem; }
     .manga-form { padding-inline: 2.4rem; }
     .form-art { margin-inline: -2.4rem; }
@@ -685,31 +646,20 @@
     .manga-cta-copy { align-self: center; width: min(58%, 38rem); margin: 2.5rem; padding: 2.2rem; }
     .manga-cta-art { height: 22rem; }
   }
-  @media (min-width: 768px) and (max-width: 1023px) { .manga-grid > :last-child:nth-child(odd) { grid-column: span 2; } }
   @media (min-width: 1024px) {
     .manga-head-grid { grid-template-columns: 1.1fr 1fr; gap: 3rem; }
     .manga-head .cover-logo { font-size: min(4.9vw, 4.4rem); }
     [dir="rtl"] .manga-head .cover-logo { font-size: min(7vw, 6rem); }
     .manga-head-figure, .manga-head-art { height: 26rem; }
-    .manga-head-plain .manga-head-grid { grid-template-columns: 1fr; padding-block: 2.75rem 14rem; }
-    .manga-head-plain .manga-head-copy { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 3rem; }
-    .manga-head-plain .manga-head-desc { max-width: 26rem; }
-    .lead-service { grid-template-columns: 1.45fr 1fr; }
-    .lead-copy { padding: 2.2rem; }
-    .plans { margin-top: -10.5rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .plan-hot { margin-top: -1.75rem; }
-    .plan-hot .plan-art { height: 11.75rem; }
-    .plan-hot .big-price { font-size: 4.4rem; }
-    .manga-foot .cover-logo { font-size: min(4.4vw, 4rem); }
-    [dir="rtl"] .manga-foot .cover-logo { font-size: min(5vw, 4.4rem); }
-    .foot-main { max-width: 60%; }
-    .foot-art { position: absolute; inset-block: 0; inset-inline: 66% 0; height: auto; clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); }
-    .manga-foot-girl { left: auto; right: 14%; top: auto; bottom: 0; height: min(92%, 38rem); translate: none; }
-    .faq { grid-template-columns: 1fr 1.7fr; gap: 3rem; }
-    .manga-grid { grid-template-columns: repeat(6, 1fr); }
-    .manga-grid > :nth-child(n) { grid-column: span 3; }
-    .manga-grid > :nth-child(-n + 3) { grid-column: span 2; }
+    .manga-foot .cover-logo { font-size: min(3.7vw, 3.1rem); }
+    [dir="rtl"] .manga-foot .cover-logo { font-size: min(5vw, 4.2rem); }
+    .manga-foot-girl { height: 32rem; }
+    .manga-grid { grid-template-columns: repeat(12, 1fr); }
+    .manga-grid > * { grid-column: span 5; }
+    .manga-grid > :is(:nth-child(4n + 1), :nth-child(4n)) { grid-column: span 7; }
   }
+  /* Ends where the footer content ends: half of max-w-7xl (40rem) minus its 3rem padding. */
+  @media (min-width: 1280px) { .manga-foot-girl { height: 36rem; inset-inline-end: calc(50% - 37rem); } }
 }
 
 @keyframes ink-in { from { color: #fff; } }

@@ -132,7 +132,7 @@ export default function Contact() {
                     </div>
 
                     <div className="relative group">
-                      <label htmlFor="contact-service" className="font-accent text-sm font-bold text-brand-secondary block mb-2 group-focus-within:text-brand-ink transition-colors">
+                      <label htmlFor="contact-service" className="font-accent text-[11px] font-bold uppercase tracking-[0.18em] text-brand-secondary block mb-2 group-focus-within:text-brand-ink transition-colors">
                         {t('contact.form.serviceLabel')}
                       </label>
                       <select
@@ -153,7 +153,7 @@ export default function Contact() {
                     </div>
 
                     <div>
-                      <label htmlFor="contact-details" className="font-accent text-sm font-bold text-brand-secondary block mb-3">
+                      <label htmlFor="contact-details" className="font-accent text-[11px] font-bold uppercase tracking-[0.18em] text-brand-secondary block mb-3">
                         {t('contact.form.detailsLabel')}
                       </label>
                       <textarea
@@ -169,7 +169,7 @@ export default function Contact() {
 
                     <button
                       type="submit"
-                      className="btn-lime w-full py-5 text-sm font-accent font-semibold group"
+                      className="btn-lime w-full py-5 text-xs font-accent font-semibold uppercase tracking-[0.2em] group"
                     >
                       <span className="flex items-center justify-center gap-3">
                         {t('contact.form.submit')}
@@ -210,7 +210,7 @@ function InputField({ label, placeholder, type = "text", value, onChange, index 
       transition={{ delay: 0.15 + index * 0.06, duration: 0.4 }}
       className="relative group"
     >
-      <label htmlFor={id} className="font-accent text-sm font-bold text-brand-secondary block mb-1.5 group-focus-within:text-brand-ink transition-colors">
+      <label htmlFor={id} className="font-accent text-[11px] font-bold uppercase tracking-[0.18em] text-brand-secondary block mb-1.5 group-focus-within:text-brand-ink transition-colors">
         {label}
       </label>
       <input
@@ -233,7 +233,7 @@ function ContactInfo({ icon, label, value, href, index }: ContactInfoProps) {
         <span className="material-symbols-outlined text-xl text-brand-ink">{icon}</span>
       </div>
       <div>
-        <span className="font-accent text-sm font-bold text-brand-secondary block mb-1">
+        <span className="font-accent text-[10px] font-bold uppercase tracking-[0.18em] text-brand-secondary block mb-1">
           {label}
         </span>
         <span className="font-sans text-base font-medium text-brand-ink group-hover:underline">
