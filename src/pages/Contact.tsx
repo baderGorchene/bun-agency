@@ -1,5 +1,5 @@
-import React, { useId, useState } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform, useSpring, useReducedMotion } from 'motion/react';
+import React, { useEffect, useId, useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 import SeoHead from '../components/SeoHead';
@@ -7,7 +7,7 @@ import SendStep from '../components/SendStep';
 import { SERVICES, SITE_EMAIL, WHATSAPP_NUMBER } from '../data/site';
 import { buildBreadcrumbSchema } from '../lib/schema';
 import { trackEvent } from '../lib/analytics';
-import { EASE_EXPO, SPRING_PARALLAX } from '../lib/motion';
+import { ArtPanel, MangaHead, PanelArt } from '../components/MangaParts';
 
 const SERVICE_KEYS: string[] = [...SERVICES.map((s) => s.slug), 'full-package'];
 
@@ -32,18 +32,17 @@ export default function Contact() {
   const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const serviceParam = searchParams.get('service');
-  const prefersReducedMotion = useReducedMotion();
-
-  const { scrollY } = useScroll();
-  const badgeRotate = useSpring(useTransform(scrollY, [0, 600], [0, 75]), SPRING_PARALLAX);
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [service, setService] = useState(
-    serviceParam && SERVICE_KEYS.includes(serviceParam) ? serviceParam : 'websites'
-  );
+  const [service, setService] = useState('websites');
   const [details, setDetails] = useState('');
   const [submitted, setSubmitted] = useState(false);
+
+  // After load, not as the first value: the prerendered page cannot know the ?service= in the address.
+  useEffect(() => {
+    if (serviceParam && SERVICE_KEYS.includes(serviceParam)) setService(serviceParam);
+  }, [serviceParam]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -54,7 +53,7 @@ export default function Contact() {
   const serviceLabel = (key: string) => t(key === 'full-package' ? 'contact.options.full-package' : `svc.${key}.title`);
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-brand-bg">
+    <div className="manga relative overflow-hidden">
       <SeoHead
         title={t('seo.contact.title')}
         description={t('seo.contact.desc')}
@@ -66,42 +65,11 @@ export default function Contact() {
           ]),
         ]}
       />
-      <div className="max-w-7xl mx-auto px-6 py-20 md:py-28 md:px-12 relative z-10">
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-10 items-start relative">
-
-          {/* Left Column - Typography & Info */}
-          <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, ease: EASE_EXPO }}
-            className="lg:col-span-5 relative"
-          >
-            <div className="relative z-10">
-              <div className="flex items-center gap-3 mb-7">
-                <span className="w-5 h-1.5 bg-brand-accent border border-brand-ink block" />
-                <span className="font-accent text-xs font-bold uppercase tracking-[0.22em] text-brand-ink">
-                  {t('contact.label')}
-                </span>
-              </div>
-
-              <h1 className="text-4xl sm:text-6xl lg:text-[3rem] xl:text-[3.2rem] font-display uppercase text-brand-ink mb-8 leading-[0.9] tracking-tight relative">
-                <span className="block">{t('contact.title1')}</span>{' '}
-                <span className="inline-flex items-baseline flex-wrap mt-2">
-                  <span className="bg-brand-accent text-brand-ink px-4 py-0.5 border-2 border-brand-ink inline-block">
-                    {t('contact.title2')}
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="w-4 h-4 md:w-5 md:h-5 bg-brand-ink inline-block ms-2.5 shrink-0"
-                  />
-                </span>
-              </h1>
-
-              <p className="font-sans text-lg md:text-xl text-brand-secondary max-w-md leading-relaxed mb-12 border-s-4 border-brand-ink ps-6 py-1">
-                {t('contact.desc')}
-              </p>
-
-              <div className="space-y-5 relative">
+      <MangaHead
+        page="contact"
+        label={t('contact.label')}
+        under={
+              <div className="manga-infos">
                 <ContactInfo
                   icon="mail"
                   label={t('contact.info.emailLabel')}
@@ -131,31 +99,10 @@ export default function Contact() {
                   index={2}
                 />
               </div>
-            </div>
-          </motion.div>
-
-          {/* Right Column - Form */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.12, duration: 0.6, ease: EASE_EXPO }}
-            className="lg:col-span-7 relative lg:ps-8"
-          >
-            <div className="bg-brand-surface p-8 md:p-12 card-elevation-md relative z-10">
-              {/* Scroll-linked rotating Rabbit Emblem Badge */}
-              <motion.div
-                style={prefersReducedMotion ? undefined : { rotate: badgeRotate }}
-                className="hidden md:flex absolute -top-7 -end-7 w-20 h-20 bg-brand-accent border-2 border-brand-ink rounded-full items-center justify-center p-2 shadow-[4px_4px_0px_#0E0E11] z-20 will-change-transform"
-              >
-                <img
-                  src="/logo-lapainit.png"
-                  alt=""
-                  width={512}
-                  height={512}
-                  className="w-full h-full object-contain"
-                />
-              </motion.div>
-
+        }
+      >
+            <div className="manga-form">
+              <ArtPanel caption={t('home.method.1')} className="form-art"><PanelArt name="method-1" focus="50% 30%" loading="eager" /></ArtPanel>
               <AnimatePresence mode="wait" initial={false}>
                 {!submitted ? (
                   <motion.form
@@ -199,7 +146,7 @@ export default function Contact() {
                           </option>
                         ))}
                       </select>
-                      <span className="material-symbols-outlined absolute end-0 bottom-3 text-lg pointer-events-none text-brand-secondary group-hover:text-brand-ink transition-colors">
+                      <span className="material-symbols-outlined absolute end-0 rtl:right-auto rtl:left-0 bottom-3 text-lg pointer-events-none text-brand-secondary group-hover:text-brand-ink transition-colors">
                         expand_more
                       </span>
                     </div>
@@ -248,9 +195,7 @@ export default function Contact() {
                 )}
               </AnimatePresence>
             </div>
-          </motion.div>
-        </section>
-      </div>
+      </MangaHead>
     </div>
   );
 }

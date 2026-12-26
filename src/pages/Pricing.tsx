@@ -8,7 +8,11 @@ import SeoHead from '../components/SeoHead';
 import { PLANS, SERVICES } from '../data/site';
 import { MONTHLY, PRICES, formatPrice, type PriceId } from '../data/prices';
 import { buildBreadcrumbSchema, buildFaqSchema } from '../lib/schema';
+import { ArtPanel, MangaHead, PanelArt } from '../components/MangaParts';
 import { EASE_EXPO, SPRING_PARALLAX, staggerContainer, fadeUpItem } from '../lib/motion';
+
+/** Drawing on each pack. */
+const PLAN_ART = { launch: 'method-4', growth: 'video-creation', autopilot: 'automation' } as const;
 
 export default function Pricing() {
   const { t, i18n } = useTranslation();
@@ -58,7 +62,7 @@ export default function Pricing() {
   const faqItems = [0, 1, 2, 3, 4, 5].map((i) => ({ q: t(`faq.items.${i}.q`), a: t(`faq.items.${i}.a`) }));
 
   return (
-    <div className="relative min-h-screen overflow-hidden">
+    <div className="manga relative min-h-screen overflow-hidden">
       <SeoHead
         title={t('seo.pricing.title')}
         description={t('seo.pricing.desc')}
@@ -77,60 +81,30 @@ export default function Pricing() {
         planDetails={activePlan}
       />
 
-      <div className="max-w-7xl mx-auto px-6 py-20 md:py-28 md:px-12 relative z-10">
-        <section className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-20 pb-14 border-b-2 border-brand-ink">
-          <div className="md:col-span-8">
-            <motion.div
-              initial={{ opacity: 0, x: -24 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, ease: EASE_EXPO }}
-            >
-              <div className="flex items-center gap-3 mb-7">
-                <span className="w-5 h-1.5 bg-brand-accent border border-brand-ink block" />
-                <span className="font-accent text-xs font-bold uppercase tracking-[0.22em] text-brand-ink">
-                  {t('pricing.label')}
-                </span>
-              </div>
-              <h1 className="text-5xl md:text-7xl lg:text-[5.4rem] font-display uppercase text-brand-ink leading-[0.9] tracking-tight">
-                <span className="block">{t('pricing.title1')}</span>{' '}
-                <span className="inline-flex items-baseline flex-wrap mt-2">
-                  <span className="bg-brand-accent text-brand-ink px-4 py-0.5 border-2 border-brand-ink inline-block">
-                    {t('pricing.title2')}
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="w-4 h-4 md:w-5 md:h-5 bg-brand-ink inline-block ms-2.5 shrink-0"
-                  />
-                </span>
-              </h1>
-            </motion.div>
-          </div>
-          <div className="md:col-span-4 flex flex-col justify-end">
-            <p className="font-sans text-lg md:text-xl text-brand-secondary border-s-4 border-brand-ink ps-6 py-1 leading-relaxed">
-              {t('pricing.desc')}
-            </p>
-          </div>
-        </section>
+      <MangaHead page="pricing" label={t('pricing.label')}>
+        <ArtPanel caption={t('home.method.2')} className="manga-head-art"><PanelArt name="method-2" focus="50% 20%" loading="eager" /></ArtPanel>
+      </MangaHead>
 
+      <div className="max-w-7xl mx-auto px-6 py-16 md:py-24 md:px-12 relative z-10">
         <motion.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-8%' }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24"
+          className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-24"
         >
           {plans.map((p) => (
             <motion.div
               key={p.id}
               variants={fadeUpItem}
-              className={`p-9 md:p-10 flex flex-col group transition-transform duration-200 hover:-translate-y-1 relative overflow-hidden ${
+              className={`px-7 pb-8 flex flex-col group transition-transform duration-200 hover:-translate-y-1 relative overflow-hidden ${
                 p.highlight
                   ? 'bg-brand-ink text-white card-elevation-accent paper-ink-grain'
                   : 'bg-brand-surface text-brand-ink card-elevation-md'
               }`}
             >
-              {p.highlight && <div className="bg-grid-dark absolute inset-0 pointer-events-none" />}
-              <div className="relative z-10 h-full flex flex-col">
+              <ArtPanel className="plan-art"><PanelArt name={PLAN_ART[p.id]} /></ArtPanel>
+              <div className="relative z-10 flex-1 flex flex-col">
                 <div className={`mb-8 border-b pb-8 ${p.highlight ? 'border-white/15' : 'border-brand-ink/15'}`}>
                   <div className="flex justify-between items-center mb-6 gap-2">
                     <span
@@ -149,13 +123,13 @@ export default function Pricing() {
                     </span>
                   </div>
 
-                  <h2 className="text-3xl md:text-4xl mb-4 font-display uppercase tracking-tight">{p.title}</h2>
+                  <h2 className="text-2xl lg:text-3xl mb-4 font-display uppercase break-words">{p.title}</h2>
 
                   <div className="mb-4">
                     <span className={`font-accent text-[10px] uppercase tracking-[0.16em] block mb-1 ${p.highlight ? 'text-white/60' : 'text-brand-secondary'}`}>
                       {t('ui.startingAt')}
                     </span>
-                    <div className={`text-3xl md:text-4xl font-display ${p.highlight ? 'text-brand-accent' : 'text-brand-ink'}`}>
+                    <div className={`text-3xl font-display ${p.highlight ? 'text-brand-accent' : 'text-brand-ink'}`}>
                       {p.price.main}
                     </div>
                     <span className={`font-sans text-sm ${p.highlight ? 'text-white/75' : 'text-brand-secondary'}`}>

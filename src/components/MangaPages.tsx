@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { CASE_STUDIES, SERVICES, type ServiceDefinition } from '../data/site';
 import { MONTHLY, PRICES, formatPrice } from '../data/prices';
 import { trackEvent } from '../lib/analytics';
+import { PanelArt, WebsiteBoard } from './MangaParts';
 
 type Point = [x: number, y: number];
 /** Panel corners in % of the page, for desktop and (when different) phones. Arabic mirrors them, so it reads right to left. */
@@ -133,14 +134,7 @@ function WebsitePage() {
   return (
     <Sheet layout={DUO} title={t('svc.websites.title')}>
       <div className="fill-burst">
-        <div aria-hidden="true" className="board">
-          <img src="/manga/build-website.webp" alt="" width={900} height={900} loading="lazy" />
-          <div className="browser">
-            <span className="browser-bar"><i /><i /><i /></span>
-            <img {...CAFE} className="browser-photo" />
-            <span className="browser-lines"><b /><b /><em /></span>
-          </div>
-        </div>
+        <WebsiteBoard />
       </div>
       <div className="fill-white panel-text">
         <h3 className="panel-heading">{t('home.site.title')}</h3>
@@ -149,17 +143,6 @@ function WebsitePage() {
       </div>
     </Sheet>
   );
-}
-
-/** Which part of each drawing to keep when a panel crops it, as CSS object-position. */
-const FOCUS: Record<string, string> = {
-  'video-creation': '48% 0%', 'marketing-strategy': '48% 40%', automation: '30% 0%', seo: '45% 0%',
-  'ai-search-aeo': '50% 13%', 'graphic-design': '62% 0%', printing: '46% 8%',
-  'method-1': '4% 55%', 'method-2': '14% 40%', 'method-3': '55% 65%', 'method-4': '8% 15%',
-};
-
-function PanelArt({ name }: { name: string }) {
-  return <img src={`/manga/${name}.webp`} alt="" width={1152} height={864} loading="lazy" className="panel-art" style={{ objectPosition: FOCUS[name] }} />;
 }
 
 function Technique({ service, fill }: { key?: React.Key; service: ServiceDefinition; fill: string }) {
