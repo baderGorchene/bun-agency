@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
 /** Native <details>, so every answer is in the HTML that search engines and AI tools read. */
-export default function FaqSection({ items, title }: { items: Array<{ q: string; a: string }>; title?: string }) {
+export default function FaqSection({ items, title }: { items: Array<{ q: string; a: string; img?: string }>; title?: string }) {
   const { t } = useTranslation();
 
   return (
@@ -17,7 +17,7 @@ export default function FaqSection({ items, title }: { items: Array<{ q: string;
       </div>
 
       <div className="bg-brand-surface divide-y-2 divide-brand-ink card-elevation-sm">
-        {items.map(({ q, a }, i) => (
+        {items.map(({ q, a, img }, i) => (
           <details key={q} open={i === 0} className="group">
             <summary className="p-6 md:p-8 flex items-center justify-between gap-6 cursor-pointer hover:bg-brand-bg transition-colors">
               <h3 className="font-sans text-base md:text-lg font-bold text-brand-ink">{q}</h3>
@@ -28,9 +28,10 @@ export default function FaqSection({ items, title }: { items: Array<{ q: string;
                 +
               </span>
             </summary>
-            <p className="font-sans text-sm md:text-base text-brand-secondary leading-relaxed px-6 md:px-8 pb-7 max-w-3xl">
-              {a}
-            </p>
+            <div className="flex items-end justify-between gap-4 px-6 md:px-8">
+              <p className="font-sans text-sm md:text-base text-brand-secondary leading-relaxed pb-7 max-w-3xl">{a}</p>
+              {img && <img src={img} alt="" width={200} height={258} loading="lazy" className="w-20 md:w-28 h-auto shrink-0" />}
+            </div>
           </details>
         ))}
       </div>
