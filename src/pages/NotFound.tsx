@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import SeoHead from '../components/SeoHead';
+import { withPhone } from '../lib/images';
 
 export default function NotFound() {
   const { t } = useTranslation();
@@ -9,7 +10,7 @@ export default function NotFound() {
   return (
     <div className="manga max-w-4xl mx-auto px-6 py-16 md:py-24 text-center">
       <SeoHead title={t('seo.notfound.title')} description={t('seo.notfound.desc')} path="/" noindex />
-      <img src="/manga/owner-worried.webp" alt="" width={720} height={854} className="h-64 w-auto mx-auto mb-8" />
+      <img {...withPhone('/manga/owner-worried.webp')} alt="" width={720} height={854} className="h-64 w-auto mx-auto mb-8" />
       <span className="inline-block px-3.5 py-1.5 bg-brand-accent text-brand-ink border border-brand-ink font-accent text-xs font-bold uppercase tracking-[0.2em] mb-6">
         {t('notfound.label')}
       </span>

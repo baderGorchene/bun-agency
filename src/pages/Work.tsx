@@ -7,6 +7,7 @@ import SeoHead from '../components/SeoHead';
 import { RelatedServices } from '../components/RelatedLinks';
 import { ArtPanel, MangaCta, MangaHead, PanelArt } from '../components/MangaParts';
 import { staggerContainer, fadeUpItem } from '../lib/motion';
+import { withPhone } from '../lib/images';
 
 export default function Work() {
   const { t } = useTranslation();
@@ -50,7 +51,7 @@ export default function Work() {
                 className="manga-card group flex-1"
               >
                 <ArtPanel className="concept-art">
-                  <img src={cs.image} alt={t(`home.featured.${cs.i18nKey}.alt`)} width={cs.width} height={cs.height} className="panel-art" />
+                  <img {...withPhone(cs.image)} alt={t(`home.featured.${cs.i18nKey}.alt`)} width={cs.width} height={cs.height} className="panel-art" />
                   <span className="manga-tag absolute top-4 start-4">{t('work.concept')}</span>
                 </ArtPanel>
                 <div className="flex flex-col flex-1 justify-between gap-6">
@@ -90,7 +91,7 @@ export default function Work() {
         <MangaCta
           title={t('work.ctaTitle')}
           text={t('work.ctaDesc')}
-          art={<img src="/manga/owner-worried.webp" alt="" width={720} height={854} loading="lazy" className="manga-cta-art" />}
+          art={<img {...withPhone('/manga/owner-worried.webp')} alt="" width={720} height={854} loading="lazy" className="manga-cta-art" />}
         >
           <Link to="/contact" className="btn-lime px-7 py-4 text-sm font-bold">{t('nav.startProject')}</Link>
           <Link to="/pricing" className="btn-outline px-7 py-4 text-sm font-bold">{t('nav.pricing')}</Link>

@@ -5,6 +5,7 @@ import { CASE_STUDIES, SERVICES, type ServiceDefinition } from '../data/site';
 import { MONTHLY, PRICES, formatPrice } from '../data/prices';
 import { trackEvent } from '../lib/analytics';
 import { PanelArt, WebsiteBoard } from './MangaParts';
+import { withPhone } from '../lib/images';
 
 type Point = [x: number, y: number];
 /** Panel corners in % of the page, for desktop and (when different) phones. Arabic mirrors them, so it reads right to left. */
@@ -95,7 +96,7 @@ function Sheet({ layout, title, over, children }: { layout: Layout; title?: stri
   );
 }
 
-const CAFE = { src: '/manga/cover-back.webp', alt: '', width: 864, height: 616, loading: 'lazy' as const };
+const CAFE = { ...withPhone('/manga/cover-back.webp'), alt: '', width: 864, height: 616, loading: 'lazy' as const };
 const GIRL = { src: '/manga/cover-heroine.webp', alt: '', width: 580, height: 1112, loading: 'lazy' as const };
 const FILLS = ['fill-black', 'fill-white', 'fill-white', 'fill-red'];
 
@@ -112,16 +113,16 @@ function StoryPage() {
         <h2 className="narration top-0 start-0">{t('home.story.caption')}</h2>
       </div>
       <div className="fill-white">
-        <img src="/manga/cafe-empty.webp" alt="" width={1344} height={756} loading="lazy" className="panel-art panel-passers" />
+        <img {...withPhone('/manga/cafe-empty.webp')} alt="" width={1344} height={756} loading="lazy" className="panel-art panel-passers" />
         <p className="bubble bubble-low">{t('home.story.passer')}</p>
       </div>
       <div className="fill-dots">
-        <img src="/manga/owner-worried.webp" alt="" width={720} height={854} loading="lazy" className="panel-art panel-owner" />
+        <img {...withPhone('/manga/owner-worried.webp')} alt="" width={720} height={854} loading="lazy" className="panel-art panel-owner" />
         <p className="bubble bubble-small">{t('home.story.owner')}</p>
       </div>
       <div className="bg-white"><img {...GIRL} className="panel-art panel-eyes" /></div>
       <div className="fill-burst">
-        <img src="/manga/heroine-arrives.webp" alt={t('ui.mascotAlt')} width={760} height={932} loading="lazy" className="panel-girl" />
+        <img {...withPhone('/manga/heroine-arrives.webp')} alt={t('ui.mascotAlt')} width={760} height={932} loading="lazy" className="panel-girl" />
         <p className="bubble bubble-shout">{t('home.story.found')}</p>
         <p className="narration narration-small bottom-0 start-0">{t('home.desc')}</p>
       </div>
@@ -180,7 +181,7 @@ function ConceptsPage() {
           onClick={() => trackEvent('case_study_view', { case_study_slug: c.slug, source: 'home' })}
           className="concept"
         >
-          <img src={c.image} alt={t(`home.featured.${c.i18nKey}.alt`)} width={c.width} height={c.height} loading="lazy" className="panel-art" />
+          <img {...withPhone(c.image)} alt={t(`home.featured.${c.i18nKey}.alt`)} width={c.width} height={c.height} loading="lazy" className="panel-art" />
           <span className="concept-label">
             <small>{t('work.concept')}</small>
             <h3>{t(`home.featured.${c.i18nKey}.title`)}</h3>
@@ -236,7 +237,7 @@ function LastPage() {
   return (
     <Sheet layout={FULL}>
       <div className="fill-burst last-page">
-        <img src="/mascot-paperplane.png" alt="" width={520} height={576} loading="lazy" className="last-girl" />
+        <img src="/manga/mascot-paperplane.webp" alt="" width={520} height={576} loading="lazy" className="last-girl" />
         <div className="last-copy">
           <h2 className="panel-heading panel-heading-big">{t('home.end.title')}</h2>
           <p>{t('home.end.text')}</p>

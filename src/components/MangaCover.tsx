@@ -4,6 +4,7 @@ import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScrol
 import { useTranslation } from 'react-i18next';
 import { trackEvent } from '../lib/analytics';
 import { PAGES } from './MangaPages';
+import { withPhone } from '../lib/images';
 
 const BARS = [3, 1, 2, 1, 4, 2, 1, 3, 1, 1, 4, 2, 2, 1, 3, 1, 2, 4, 1, 2];
 
@@ -91,13 +92,13 @@ export default function MangaCover() {
           onPointerLeave={() => { px.set(0); py.set(0); }}
         >
           <div aria-hidden="true" className="absolute inset-0 rtl:-scale-x-100 pointer-events-none">
-            <img src="/manga/ink-swirl.svg" alt="" className="cover-swirl" />
-            <img src="/manga/cover-owner.webp" alt="" width={780} height={1090} className="cover-figure cover-owner" />
-            <img src="/manga/cover-girl.webp" alt="" width={820} height={1050} fetchPriority="high" className="cover-figure cover-girl" />
+            <img src="/manga/ink-swirl.svg" alt="" fetchPriority="high" className="cover-swirl" />
+            <img {...withPhone('/manga/cover-owner.webp')} alt="" width={780} height={1090} fetchPriority="high" className="cover-figure cover-owner" />
+            <img {...withPhone('/manga/cover-girl.webp')} alt="" width={820} height={1050} fetchPriority="high" className="cover-figure cover-girl" />
           </div>
 
           <p className="cover-badge">
-            <img src="/logo-lapainit.png" alt="" width={512} height={512} />
+            <img src="/manga/logo-small.webp" alt="" width={512} height={512} />
             <strong>AAPIT COMICS</strong>
             <span>{t('home.cover.chapter')}</span>
           </p>

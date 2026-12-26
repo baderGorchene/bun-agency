@@ -8,6 +8,7 @@ import SeoHead from '../components/SeoHead';
 import { RelatedCaseStudies, RelatedServices } from '../components/RelatedLinks';
 import NotFound from './NotFound';
 import { ArtPanel, Crumbs, MangaHead, ServiceArt, taglineKey } from '../components/MangaParts';
+import { withPhone } from '../lib/images';
 
 export default function CaseStudyDetail() {
   const { slug } = useParams();
@@ -57,7 +58,7 @@ export default function CaseStudyDetail() {
       <div className="max-w-7xl mx-auto px-6 py-16 md:py-24 md:px-12 relative z-10 space-y-16">
         <div className="card-elevation-md overflow-hidden bg-brand-ink">
           <img
-            src={study.image}
+            {...withPhone(study.image)}
             alt={t(`home.featured.${study.i18nKey}.alt`)}
             width={study.width}
             height={study.height}

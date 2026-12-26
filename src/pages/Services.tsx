@@ -8,6 +8,7 @@ import { MONTHLY, PRICES, formatPrice } from '../data/prices';
 import { buildBreadcrumbSchema, buildCollectionPageSchema } from '../lib/schema';
 import { ArtPanel, MangaCta, MangaHead, ServiceArt, taglineKey } from '../components/MangaParts';
 import { staggerContainer, fadeUpItem } from '../lib/motion';
+import { withPhone } from '../lib/images';
 
 export default function Services() {
   const { t, i18n } = useTranslation();
@@ -41,7 +42,7 @@ export default function Services() {
       />
       <MangaHead lines={[t('services.title1'), t('services.title2')]} desc={t('services.desc')} label={t('services.label')}>
         <div className="manga-head-figure">
-          <img src="/manga/heroine-arrives.webp" alt={t('ui.mascotAlt')} width={760} height={932} />
+          <img {...withPhone('/manga/heroine-arrives.webp')} alt={t('ui.mascotAlt')} width={760} height={932} />
         </div>
       </MangaHead>
 
@@ -107,7 +108,7 @@ export default function Services() {
         <MangaCta
           title={`${t('services.cta_title1')} ${t('services.cta_title2')}`}
           text={t('services.cta_desc')}
-          art={<img src="/mascot-paperplane.png" alt="" width={520} height={576} loading="lazy" className="manga-cta-art" />}
+          art={<img src="/manga/mascot-paperplane.webp" alt="" width={520} height={576} loading="lazy" className="manga-cta-art" />}
         >
           <Link to="/contact" className="btn-lime px-7 py-4 text-sm font-bold">{t('services.cta_btn')}</Link>
         </MangaCta>

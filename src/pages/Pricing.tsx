@@ -259,7 +259,7 @@ export default function Pricing() {
 
             <div className="lg:w-[390px] p-9 md:p-14 bg-brand-bg flex flex-col justify-between relative overflow-hidden">
               <motion.img
-                src="/mascot-peek-top.png"
+                src="/manga/mascot-peek-top.webp"
                 alt=""
                 aria-hidden="true"
                 width={400}

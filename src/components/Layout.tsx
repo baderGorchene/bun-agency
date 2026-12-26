@@ -7,8 +7,9 @@ import { EASE_EXPO, SPRING_TACTILE } from '../lib/motion';
 import { trackEvent } from '../lib/analytics';
 import { MARKETS, SOCIAL_URLS, SITE_EMAIL, WHATSAPP_NUMBER } from '../data/site';
 import { LANGS, localePath } from '../i18n';
+import { withPhone } from '../lib/images';
 
-const LOGO_URL = "/logo-lapainit.png";
+const LOGO_URL = "/manga/logo-small.webp";
 
 export default function Layout() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -225,7 +226,7 @@ export default function Layout() {
               </div>
             </div>
 
-            <img src="/manga/cover-girl.webp" alt="" width={820} height={1050} loading="lazy" className="manga-foot-girl" />
+            <img {...withPhone('/manga/cover-girl.webp')} alt="" width={820} height={1050} loading="lazy" className="manga-foot-girl" />
           </div>
 
           <div className="pt-7 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-[11px] font-accent uppercase tracking-[0.14em] text-white/80">

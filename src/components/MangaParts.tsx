@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import { withPhone } from '../lib/images';
 
 /** Which part of each drawing to keep when a panel crops it, as CSS object-position. */
 const FOCUS: Record<string, string> = {
@@ -10,7 +11,7 @@ const FOCUS: Record<string, string> = {
 };
 
 export function PanelArt({ name, focus = FOCUS[name], loading = 'lazy' }: { name: string; focus?: string; loading?: 'lazy' | 'eager' }) {
-  return <img src={`/manga/${name}.webp`} alt="" width={1152} height={864} loading={loading} className="panel-art" style={{ objectPosition: focus }} />;
+  return <img {...withPhone(`/manga/${name}.webp`)} alt="" width={1152} height={864} loading={loading} className="panel-art" style={{ objectPosition: focus }} />;
 }
 
 /** The heroine holding up a finished website. */
@@ -20,7 +21,7 @@ export function WebsiteBoard() {
       <img src="/manga/build-website.webp" alt="" width={900} height={900} loading="lazy" />
       <div className="browser">
         <span className="browser-bar"><i /><i /><i /></span>
-        <img src="/manga/cover-back.webp" alt="" width={864} height={616} loading="lazy" className="browser-photo" />
+        <img {...withPhone('/manga/cover-back.webp')} alt="" width={864} height={616} loading="lazy" className="browser-photo" />
         <span className="browser-lines"><b /><b /><em /></span>
       </div>
     </div>

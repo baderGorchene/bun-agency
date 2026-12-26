@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { SERVICES, CASE_STUDIES } from '../data/site';
 import { ArtPanel, ServiceArt } from './MangaParts';
 import { MONTHLY, PRICES, formatPrice } from '../data/prices';
+import { withPhone } from '../lib/images';
 
 export function RelatedServices({ slugs, heading }: { slugs: string[]; heading: string }) {
   const { t, i18n } = useTranslation();
@@ -77,7 +78,7 @@ export function RelatedCaseStudies({ slugs, heading }: { slugs: string[]; headin
           >
             <ArtPanel className="small-art">
               <img
-                src={cs.image}
+                {...withPhone(cs.image)}
                 alt={t(`home.featured.${cs.i18nKey}.alt`)}
                 width={cs.width}
                 height={cs.height}
