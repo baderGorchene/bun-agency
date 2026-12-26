@@ -1,9 +1,11 @@
 {
   "trailingSlash": false,
   "redirects": [
-    { "source": "/portfolio", "destination": "/work", "permanent": true },
-    { "source": "/projects", "destination": "/work", "permanent": true },
-    { "source": "/case-studies", "destination": "/work", "permanent": true },
+    { "source": "/work/:path*", "destination": "/services", "permanent": false },
+    { "source": "/:lang(en|ar)/work/:path*", "destination": "/:lang/services", "permanent": false },
+    { "source": "/portfolio", "destination": "/services", "permanent": true },
+    { "source": "/projects", "destination": "/services", "permanent": true },
+    { "source": "/case-studies", "destination": "/services", "permanent": true },
     { "source": "/quote", "destination": "/pricing", "permanent": true },
     { "source": "/book", "destination": "/contact", "permanent": true },
     { "source": "/services/video", "destination": "/services/video-creation", "permanent": true },

@@ -1,7 +1,10 @@
 # Clean 301 redirects for legacy paths
-/portfolio          /work                      301
-/projects           /work                      301
-/case-studies       /work                      301
+/portfolio          /services                  301
+/projects           /services                  301
+/case-studies       /services                  301
+/work/*             /services                  302
+/en/work/*          /en/services               302
+/ar/work/*          /ar/services               302
 /quote              /pricing                   301
 /book               /contact                   301
 /services/video     /services/video-creation   301

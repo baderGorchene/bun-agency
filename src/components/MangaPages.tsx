@@ -1,10 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { CASE_STUDIES, SERVICES, type ServiceDefinition } from '../data/site';
+import { SERVICES, type ServiceDefinition } from '../data/site';
 import { MONTHLY, PRICES, formatPrice } from '../data/prices';
 import { trackEvent } from '../lib/analytics';
-import { PanelArt, WebsiteBoard } from './MangaParts';
+import { PanelArt } from './MangaParts';
 import { withPhone } from '../lib/images';
 
 type Point = [x: number, y: number];
@@ -38,12 +38,23 @@ const FOUR: Layout = {
     [[0, 52.6], [47.8, 49.1], [44, 100], [0, 100]],
     [[49.2, 49], [100, 45.5], [100, 100], [45.4, 100]],
   ],
+  tall: [
+    [[0, 0], [100, 0], [100, 23], [0, 25]],
+    [[0, 26.5], [100, 24.5], [100, 50], [0, 48.5]],
+    [[0, 50], [100, 51.5], [100, 74], [0, 76]],
+    [[0, 77.5], [100, 75.5], [100, 100], [0, 100]],
+  ],
 };
 const THREE: Layout = {
   wide: [
     [[0, 0], [100, 0], [100, 41], [0, 47]],
     [[0, 49.2], [52, 46.1], [47, 100], [0, 100]],
     [[53.4, 46], [100, 43.2], [100, 100], [48.4, 100]],
+  ],
+  tall: [
+    [[0, 0], [100, 0], [100, 31.5], [0, 34]],
+    [[0, 35.5], [100, 33], [100, 67], [0, 65]],
+    [[0, 66.5], [100, 68.5], [100, 100], [0, 100]],
   ],
 };
 const PRICE: Layout = {
@@ -134,9 +145,7 @@ function WebsitePage() {
   const { t } = useTranslation();
   return (
     <Sheet layout={DUO} title={t('svc.websites.title')}>
-      <div className="fill-burst">
-        <WebsiteBoard />
-      </div>
+      <div className="fill-black"><PanelArt name="websites" /></div>
       <div className="fill-white panel-text">
         <h3 className="panel-heading">{t('home.site.title')}</h3>
         <p>{t('home.site.text')}</p>
@@ -166,28 +175,6 @@ function ServicesPage({ from, to, layout, title }: { from: number; to: number; l
   return (
     <Sheet layout={layout} title={title}>
       {SERVICES.slice(from, to).map((s, i) => <Technique key={s.slug} service={s} fill={FILLS[(i + from - 1) % 4]} />)}
-    </Sheet>
-  );
-}
-
-function ConceptsPage() {
-  const { t } = useTranslation();
-  return (
-    <Sheet layout={THREE} title={t('home.side.title')}>
-      {CASE_STUDIES.map((c) => (
-        <Link
-          key={c.slug}
-          to={`/work/${c.slug}`}
-          onClick={() => trackEvent('case_study_view', { case_study_slug: c.slug, source: 'home' })}
-          className="concept"
-        >
-          <img {...withPhone(c.image)} alt={t(`home.featured.${c.i18nKey}.alt`)} width={c.width} height={c.height} loading="lazy" className="panel-art" />
-          <span className="concept-label">
-            <small>{t('work.concept')}</small>
-            <h3>{t(`home.featured.${c.i18nKey}.title`)}</h3>
-          </span>
-        </Link>
-      ))}
     </Sheet>
   );
 }
@@ -256,7 +243,6 @@ export const PAGES: { name: string; Page: () => React.ReactElement }[] = [
   { name: 'svc.websites.title', Page: WebsitePage },
   { name: 'home.bento.servicesTitle', Page: () => <ServicesPage from={1} to={5} layout={FOUR} title={useTranslation().t('home.bento.servicesTitle')} /> },
   { name: 'home.bento.servicesTitle', Page: () => <ServicesPage from={5} to={8} layout={THREE} title={useTranslation().t('home.bento.servicesTitle')} /> },
-  { name: 'home.side.title', Page: ConceptsPage },
   { name: 'home.process.label', Page: MethodPage },
   { name: 'nav.pricing', Page: PricePage },
   { name: 'home.end.title', Page: LastPage },

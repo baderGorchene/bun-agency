@@ -51,12 +51,10 @@ The normal service name always sits beside the line, so visitors and Google know
 | Logo and identity | One look. It's you. | Un regard. C'est vous. | نظرة واحدة. هذا أنت. |
 | Print design | Put it in their hands. | À prendre en main. | ضعه بين أيديهم. |
 
-## Scene 5: concepts, method and price
+## Scene 5: method and price
 
 | Element | English | French | Arabic |
 |---|---|---|---|
-| Concept projects title | Side stories | Histoires parallèles | قصص جانبية |
-| Concept projects note | Fictional brands. Real craft. | Marques fictives. Vrai savoir-faire. | علامات خيالية. وعمل حقيقي. |
 | Discovery | You talk. We take notes. | Vous parlez. Nous notons. | أنت تتكلم ونحن ندوّن. |
 | Direction | We agree before we draw. | On s'accorde avant de dessiner. | نتفق قبل أن نرسم. |
 | Production | You watch it take shape. | Vous voyez le projet prendre forme. | ترى مشروعك يتشكّل. |
@@ -101,7 +99,6 @@ The homepage text as built on 26 December 2026. Where it differs from the scenes
 | `home.reader.next` | Next page | Page suivante | الصفحة التالية |
 | `home.reader.previous` | Previous page | Page précédente | الصفحة السابقة |
 | `home.reader.problem` | The problem | Le problème | المشكلة |
-| `home.side.title` | Side stories | Histoires parallèles | قصص جانبية |
 | `home.site.text` | A 5-page website people can find, understand and use to contact you. From {{p.websites}}, ready in 7 working days once we have your content. | Un site de 5 pages qu'on trouve, qu'on comprend et qui permet de vous contacter. Dès {{p.websites}}, prêt en 7 jours ouvrés après réception de vos contenus. | موقع من 5 صفحات يسهل إيجاده وفهمه والتواصل معك من خلاله. ابتداءً من {{q.websites}}، جاهز خلال 7 أيام عمل بعد استلام محتواك. |
 | `home.site.title` | Your new front door. | Votre nouvelle vitrine. | واجهتك الجديدة. |
 | `home.tech.ai-search-aeo` | Introduce yourself to AI. | Présentez-vous aux IA. | عرّف الذكاء الاصطناعي بنفسك. |

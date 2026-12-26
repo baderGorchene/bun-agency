@@ -5,32 +5,13 @@ import { withPhone } from '../lib/images';
 
 /** Which part of each drawing to keep when a panel crops it, as CSS object-position. */
 const FOCUS: Record<string, string> = {
-  'video-creation': '48% 0%', 'marketing-strategy': '48% 40%', automation: '30% 0%', seo: '45% 0%',
-  'ai-search-aeo': '50% 13%', 'graphic-design': '62% 0%', printing: '46% 8%',
+  websites: '45% 30%', 'video-creation': '88% 20%', 'marketing-strategy': '45% 15%', automation: '66% 20%', seo: '50% 45%',
+  'ai-search-aeo': '50% 25%', 'graphic-design': '22% 15%', printing: '88% 25%',
   'method-1': '4% 55%', 'method-2': '14% 40%', 'method-3': '55% 65%', 'method-4': '8% 15%',
 };
 
 export function PanelArt({ name, focus = FOCUS[name], loading = 'lazy' }: { name: string; focus?: string; loading?: 'lazy' | 'eager' }) {
-  return <img {...withPhone(`/manga/${name}.webp`)} alt="" width={1152} height={864} loading={loading} className="panel-art" style={{ objectPosition: focus }} />;
-}
-
-/** The heroine holding up a finished website. */
-export function WebsiteBoard() {
-  return (
-    <div aria-hidden="true" className="board">
-      <img src="/manga/build-website.webp" alt="" width={900} height={900} loading="lazy" />
-      <div className="browser">
-        <span className="browser-bar"><i /><i /><i /></span>
-        <img {...withPhone('/manga/cover-back.webp')} alt="" width={864} height={616} loading="lazy" className="browser-photo" />
-        <span className="browser-lines"><b /><b /><em /></span>
-      </div>
-    </div>
-  );
-}
-
-/** The drawing that stands for one service. */
-export function ServiceArt({ slug, loading }: { slug: string; loading?: 'lazy' | 'eager' }) {
-  return slug === 'websites' ? <div className="fill-burst absolute inset-0"><WebsiteBoard /></div> : <PanelArt name={slug} loading={loading} />;
+  return <img {...withPhone(`/manga/${name}.webp`)} alt="" width={1152} height={864} loading={loading} decoding="async" className="panel-art drift" style={{ objectPosition: focus }} />;
 }
 
 /** Locale key of a service's catchphrase. */
@@ -75,7 +56,6 @@ interface MangaHeadProps {
 export function MangaHead({ label, lines, desc, under, children }: MangaHeadProps) {
   return (
     <section className="manga-head">
-      <img src="/manga/ink-swirl.svg" alt="" className="reader-ink" />
       <div className="manga-head-grid">
         <div className="manga-head-copy">
           {label && <div className="manga-tag">{label}</div>}

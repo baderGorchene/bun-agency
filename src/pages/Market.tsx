@@ -2,8 +2,7 @@ import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import SeoHead from '../components/SeoHead';
 import FaqSection from '../components/FaqSection';
-import { RelatedCaseStudies } from '../components/RelatedLinks';
-import { CASE_STUDIES, MARKETS, SERVICES, type MarketId } from '../data/site';
+import { MARKETS, SERVICES, type MarketId } from '../data/site';
 import { MONTHLY, PRICES, formatPrice } from '../data/prices';
 import { buildBreadcrumbSchema, buildFaqSchema, buildServiceSchema } from '../lib/schema';
 import { trackEvent } from '../lib/analytics';
@@ -87,7 +86,6 @@ export default function Market({ id }: { id: MarketId }) {
       </section>
 
       <FaqSection items={faqItems} />
-      <RelatedCaseStudies slugs={CASE_STUDIES.map((c) => c.slug)} heading={t('ui.seeWork')} />
       </div>
     </div>
   );

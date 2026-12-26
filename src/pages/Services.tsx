@@ -2,11 +2,10 @@ import { motion } from 'motion/react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import SeoHead from '../components/SeoHead';
-import { RelatedCaseStudies } from '../components/RelatedLinks';
-import { CASE_STUDIES, SERVICES } from '../data/site';
+import { SERVICES } from '../data/site';
 import { MONTHLY, PRICES, formatPrice } from '../data/prices';
 import { buildBreadcrumbSchema, buildCollectionPageSchema } from '../lib/schema';
-import { ArtPanel, MangaCta, MangaHead, ServiceArt, taglineKey } from '../components/MangaParts';
+import { ArtPanel, MangaCta, MangaHead, PanelArt, taglineKey } from '../components/MangaParts';
 import { staggerContainer, fadeUpItem } from '../lib/motion';
 import { withPhone } from '../lib/images';
 
@@ -61,7 +60,7 @@ export default function Services() {
               className="manga-card group"
             >
               <ArtPanel caption={t(taglineKey(s.slug))}>
-                <ServiceArt slug={s.slug} />
+                <PanelArt name={s.slug} />
                 <span aria-hidden="true" className="step-number">{i + 1}</span>
               </ArtPanel>
 
@@ -112,10 +111,6 @@ export default function Services() {
         >
           <Link to="/contact" className="btn-lime px-7 py-4 text-sm font-bold">{t('services.cta_btn')}</Link>
         </MangaCta>
-
-        <div className="mt-20">
-          <RelatedCaseStudies slugs={CASE_STUDIES.map((c) => c.slug)} heading={t('ui.seeWork')} />
-        </div>
       </div>
     </div>
   );

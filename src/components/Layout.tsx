@@ -1,29 +1,21 @@
 import { Link, Outlet, useLocation } from 'react-router';
 import { motion, AnimatePresence, useScroll } from 'motion/react';
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import BunChatWidget from './BunChatWidget';
 import { useTranslation } from 'react-i18next';
-import { EASE_EXPO, SPRING_TACTILE } from '../lib/motion';
+import { EASE_EXPO } from '../lib/motion';
 import { trackEvent } from '../lib/analytics';
 import { MARKETS, SOCIAL_URLS, SITE_EMAIL, WHATSAPP_NUMBER } from '../data/site';
 import { LANGS, localePath } from '../i18n';
-import { withPhone } from '../lib/images';
 
 const LOGO_URL = "/manga/logo-small.webp";
 
 export default function Layout() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const [legalModal, setLegalModal] = useState<'privacy' | 'terms' | null>(null);
   const location = useLocation();
   const { scrollYProgress } = useScroll();
   const { t } = useTranslation();
-
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     setIsMenuOpen(false);
@@ -38,119 +30,53 @@ export default function Layout() {
       {/* Subtle architectural background grid */}
       <div className="fixed inset-0 bg-grid-subtle pointer-events-none z-0 opacity-65" />
 
-      <header
-        className={`w-full sticky top-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? 'bg-brand-bg/95 backdrop-blur-md border-b-2 border-brand-ink py-3'
-            : 'bg-brand-bg/85 backdrop-blur-sm border-b border-brand-ink/15 py-4'
-        }`}
-      >
-        <div className="flex justify-between items-center max-w-7xl mx-auto px-6 md:px-12 relative z-30">
-          <Link to="/" className="group flex items-center gap-3">
-            <motion.img
-              src={LOGO_URL}
-              alt=""
-              width={512}
-              height={512}
-              whileHover={{ rotate: -6, scale: 1.06 }}
-              transition={SPRING_TACTILE}
-              className="w-10 h-10 md:w-11 md:h-11 block object-contain shrink-0"
-            />
-            <span className="brand-font-lock text-sm md:text-base font-bold uppercase tracking-[0.22em] text-brand-ink">
-              Aapit
-            </span>
-          </Link>
+      {/* Fixed height (--bar in index.css): the homepage cover and sliding pages are sized around it. */}
+      <header className="bar">
+        <Link to="/" className="bar-logo">
+          <img src={LOGO_URL} alt="" width={512} height={512} />
+          <span>AAPIT</span>
+        </Link>
 
-          {/* Desktop Nav */}
-          <nav aria-label={t('nav.main')} className="hidden lg:flex items-center gap-8 font-accent text-xs font-semibold uppercase tracking-[0.16em] ms-auto">
-            <NavLink to="/" label={t('nav.home')} active={location.pathname === '/'} />
-            <NavLink to="/services" label={t('nav.services')} active={location.pathname.startsWith('/services')} />
-            <NavLink to="/work" label={t('nav.work')} active={location.pathname.startsWith('/work')} />
-            <NavLink to="/pricing" label={t('nav.pricing')} active={location.pathname === '/pricing'} />
-          </nav>
+        <nav aria-label={t('nav.main')} className="bar-links">
+          {NAV.map(([to, key]) => <NavLink key={to} to={to} label={t(key)} />)}
+        </nav>
 
-          {/* Actions */}
-          <div className="hidden lg:flex items-center gap-6 ms-10">
-            <LanguageLinks />
-            <Link
-              to="/contact"
-              onClick={() => trackEvent('booking_click', { source: 'header' })}
-              className="btn-lime px-6 py-2.5 text-xs font-accent font-semibold uppercase tracking-[0.14em]"
-            >
-              {t('nav.contact')}
-            </Link>
-          </div>
+        <LanguageMenu />
+        <Link to="/contact" onClick={() => trackEvent('booking_click', { source: 'header' })} className="bar-cta">
+          {t('nav.contact')}
+        </Link>
 
-          {/* Mobile Menu Button */}
-          <button
-            type="button"
-            aria-label={t('nav.toggle')}
-            aria-expanded={isMenuOpen}
-            className="lg:hidden text-brand-ink w-10 h-10 flex items-center justify-center border-2 border-brand-ink bg-brand-surface shadow-[2px_2px_0px_#0E0E11]"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            <motion.div
-              animate={isMenuOpen ? "open" : "closed"}
-              className="w-5 h-4 flex flex-col justify-between"
-            >
-              <motion.span variants={{ closed: { rotate: 0, y: 0 }, open: { rotate: 45, y: 7 } }} className="w-full h-0.5 bg-brand-ink origin-center" />
-              <motion.span variants={{ closed: { opacity: 1 }, open: { opacity: 0 } }} className="w-full h-0.5 bg-brand-ink" />
-              <motion.span variants={{ closed: { rotate: 0, y: 0 }, open: { rotate: -45, y: -7 } }} className="w-full h-0.5 bg-brand-ink origin-center" />
-            </motion.div>
-          </button>
-        </div>
+        <button
+          type="button"
+          aria-label={t('nav.toggle')}
+          aria-expanded={isMenuOpen}
+          className="bar-menu"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+        >
+          <span aria-hidden="true"><i /><i /></span>
+        </button>
 
         {/* Mobile Menu Overlay */}
         <AnimatePresence>
           {isMenuOpen && (
             <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
+              initial={{ height: 0 }}
+              animate={{ height: 'auto' }}
+              exit={{ height: 0 }}
               transition={{ duration: 0.25, ease: EASE_EXPO }}
-              className="manga absolute top-full start-0 w-full bg-brand-bg border-b-2 border-brand-ink overflow-hidden lg:hidden z-40 shadow-[0px_8px_0px_rgba(14,14,17,0.12)]"
+              className="bar-sheet"
             >
-              <div className="p-8 flex flex-col gap-5">
-                {[
-                  { to: '/', label: t('nav.home') },
-                  { to: '/services', label: t('nav.services') },
-                  { to: '/work', label: t('nav.work') },
-                  { to: '/pricing', label: t('nav.pricing') },
-                  { to: '/contact', label: t('nav.contact') }
-                ].map((item, i) => (
-                  <motion.div
-                    key={item.to}
-                    initial={{ x: -16, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    transition={{ delay: i * 0.05, ease: EASE_EXPO }}
-                  >
-                    <Link
-                      to={item.to}
-                      className="text-3xl font-display text-brand-ink hover:ps-3 transition-all duration-300 inline-block"
-                    >
-                      {item.label}
-                    </Link>
-                  </motion.div>
-                ))}
-
-                <div className="pt-4 border-t border-brand-ink/10 flex items-center justify-between">
-                  <LanguageLinks />
-                </div>
-
-                <Link
-                  to="/contact"
-                  className="btn-lime text-center py-4 text-xs font-accent font-semibold uppercase tracking-[0.16em] mt-2"
-                >
-                  {t('nav.startProject')}
-                </Link>
-              </div>
+              <nav aria-label={t('nav.main')}>
+                {NAV.map(([to, key]) => <NavLink key={to} to={to} label={t(key)} />)}
+              </nav>
+              <Link to="/contact" className="bar-cta">{t('nav.startProject')}</Link>
             </motion.div>
           )}
         </AnimatePresence>
 
-        {/* Scroll Progress Bar underneath Navbar */}
+        {/* Reading progress, drawn on the bar's bottom edge */}
         <motion.div
-          className="absolute bottom-[-2px] start-0 h-[3px] bg-brand-accent origin-left z-10 pointer-events-none w-full"
+          className="bar-progress"
           style={{ scaleX: scrollYProgress }}
         />
       </header>
@@ -172,7 +98,7 @@ export default function Layout() {
 
       {/* Poster-Inspired Dark CTA / Contact Footer */}
       <footer className="manga manga-foot w-full bg-brand-ink text-white border-t-2 border-brand-ink relative overflow-hidden paper-ink-grain">
-        <img src="/manga/ink-swirl.svg" alt="" loading="lazy" className="manga-foot-ink" />
+        <img src="/manga/footer-girl.webp" alt="" width={588} height={1098} loading="lazy" className="manga-foot-girl" />
         <div className="max-w-7xl mx-auto px-6 py-16 md:py-20 md:px-12 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start pb-14 border-b border-white/15">
             {/* Left Vertical Rail */}
@@ -207,7 +133,7 @@ export default function Layout() {
               </div>
             </div>
 
-            {/* Center-Right Contact & Links Stack */}
+            {/* Contact & Links Stack */}
             <div className="lg:col-span-3 space-y-4">
               <span className="font-accent text-xs font-semibold uppercase tracking-[0.22em] text-white block mb-4">
                 {t('footer.contactTitle')}
@@ -218,20 +144,17 @@ export default function Layout() {
                   <FooterBadgeRow icon="chat" label="WHATSAPP" href={`https://wa.me/${WHATSAPP_NUMBER}`} external />
                 )}
                 <FooterRouteBadgeRow icon="layers" label={t('nav.services').toUpperCase()} to="/services" />
-                <FooterRouteBadgeRow icon="grid_view" label={t('nav.work').toUpperCase()} to="/work" />
                 <FooterRouteBadgeRow icon="sell" label={t('nav.pricing').toUpperCase()} to="/pricing" />
                 <FooterRouteBadgeRow icon="location_on" label={t('market.france.nav').toUpperCase()} to={MARKETS.france.path} />
                 <FooterRouteBadgeRow icon="location_on" label={t('market.tunisie.nav').toUpperCase()} to={MARKETS.tunisie.path} />
                 <FooterBadgeRow icon="photo_camera" label="INSTAGRAM" href={SOCIAL_URLS.instagram} external />
               </div>
             </div>
-
-            <img {...withPhone('/manga/cover-girl.webp')} alt="" width={820} height={1050} loading="lazy" className="manga-foot-girl" />
           </div>
 
-          <div className="pt-7 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-[11px] font-accent uppercase tracking-[0.14em] text-white/80">
+          <div className="pt-7 max-sm:pe-[45%] flex flex-col xl:flex-row items-start xl:items-center gap-4 xl:gap-10 text-[11px] font-accent uppercase tracking-[0.14em] text-white/80">
             <p>{t('footer.copyright')}</p>
-            <div className="flex items-center gap-6">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
               <button
                 type="button"
                 onClick={() => setLegalModal('privacy')}
@@ -301,49 +224,58 @@ export default function Layout() {
 }
 
 /** Real links, not buttons: each language is a separate page that search engines can follow. */
-function LanguageLinks() {
+const LANG_NAMES = { fr: 'Français', en: 'English', ar: 'العربية' };
+
+/** Drop-down list of real links, so search engines can still follow every language. */
+function LanguageMenu() {
   const { t, i18n } = useTranslation();
   const { pathname } = useLocation();
+  const ref = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    const close = (e: Event) => {
+      const menu = ref.current!;
+      if (!menu.open) return;
+      if (e instanceof KeyboardEvent) {
+        if (e.key !== 'Escape') return;
+        menu.querySelector('summary')!.focus();
+      } else if (menu.contains(e.target as Node)) return;
+      menu.open = false;
+    };
+    const events = ['pointerdown', 'focusin', 'keydown'];
+    events.forEach((name) => document.addEventListener(name, close));
+    return () => events.forEach((name) => document.removeEventListener(name, close));
+  }, []);
+
   return (
-    <nav aria-label={t('nav.language')} className="flex items-center gap-3 font-accent text-xs font-semibold tracking-[0.1em]">
-      {LANGS.map((l) => (
-        <a
-          key={l}
-          href={localePath(l, pathname)}
-          hrefLang={l}
-          lang={l}
-          aria-label={{ fr: 'Français', en: 'English', ar: 'العربية' }[l]}
-          aria-current={l === i18n.language ? 'true' : undefined}
-          onClick={() => trackEvent('language_change', { language: l })}
-          className="py-2 text-brand-secondary hover:text-brand-ink aria-[current]:text-brand-ink aria-[current]:border-b-2 border-brand-accent transition-colors"
-        >
-          {{ fr: 'FR', en: 'EN', ar: 'عربي' }[l]}
-        </a>
-      ))}
-    </nav>
+    <details ref={ref} className="bar-lang">
+      <summary aria-label={`${t('nav.language')}: ${LANG_NAMES[i18n.language as keyof typeof LANG_NAMES]}`}>
+        {{ fr: 'FR', en: 'EN', ar: 'عربي' }[i18n.language]}
+      </summary>
+      <nav aria-label={t('nav.language')}>
+        {LANGS.map((l) => (
+          <a
+            key={l}
+            href={localePath(l, pathname)}
+            hrefLang={l}
+            lang={l}
+            aria-current={l === i18n.language ? 'true' : undefined}
+            onClick={() => trackEvent('language_change', { language: l })}
+          >
+            {LANG_NAMES[l]}
+          </a>
+        ))}
+      </nav>
+    </details>
   );
 }
 
-function NavLink({ to, label, active }: { to: string; label: string; active: boolean }) {
-  return (
-    <Link
-      to={to}
-      className={`relative py-2 transition-colors duration-200 group ${
-        active ? 'text-brand-ink' : 'text-brand-secondary hover:text-brand-ink'
-      }`}
-    >
-      <span className="relative z-10">{label}</span>
-      {active ? (
-        <motion.span
-          layoutId="nav-active-bar"
-          transition={SPRING_TACTILE}
-          className="absolute -bottom-1 start-0 h-[3px] w-full bg-brand-accent"
-        />
-      ) : (
-        <span className="absolute -bottom-1 start-0 h-[3px] w-0 bg-brand-ink/30 transition-all duration-200 group-hover:w-full" />
-      )}
-    </Link>
-  );
+const NAV = [['/', 'nav.home'], ['/services', 'nav.services'], ['/pricing', 'nav.pricing']] as const;
+
+function NavLink({ to, label }: { key?: React.Key; to: string; label: string }) {
+  const { pathname } = useLocation();
+  const active = to === '/' ? pathname === '/' : pathname.startsWith(to);
+  return <Link to={to} aria-current={active ? 'page' : undefined} className="bar-link">{label}</Link>;
 }
 
 function FooterBadgeRow({
@@ -365,9 +297,7 @@ function FooterBadgeRow({
       onClick={() => trackEvent('outbound_click', { destination: href, label })}
       className="flex items-center gap-3 group w-fit focus-visible:outline-brand-accent"
     >
-      <span className="w-7 h-7 rounded-full border border-white/30 flex items-center justify-center text-white/80 group-hover:bg-brand-accent group-hover:text-brand-ink group-hover:border-brand-accent transition-all duration-200 group-hover:scale-105">
-        <span className="material-symbols-outlined text-[14px]">{icon}</span>
-      </span>
+      <span className="material-symbols-outlined text-[18px] text-white/80 group-hover:text-brand-accent transition-colors duration-200">{icon}</span>
       <span className="font-accent text-xs font-medium tracking-[0.12em] text-white/80 group-hover:text-brand-accent group-hover:translate-x-0.5 transition-all duration-200">
         {label}
       </span>
@@ -381,9 +311,7 @@ function FooterRouteBadgeRow({ icon, label, to }: { icon: string; label: string;
       to={to}
       className="flex items-center gap-3 group w-fit focus-visible:outline-brand-accent"
     >
-      <span className="w-7 h-7 rounded-full border border-white/30 flex items-center justify-center text-white/80 group-hover:bg-brand-accent group-hover:text-brand-ink group-hover:border-brand-accent transition-all duration-200 group-hover:scale-105">
-        <span className="material-symbols-outlined text-[14px]">{icon}</span>
-      </span>
+      <span className="material-symbols-outlined text-[18px] text-white/80 group-hover:text-brand-accent transition-colors duration-200">{icon}</span>
       <span className="font-accent text-xs font-medium tracking-[0.12em] text-white/80 group-hover:text-brand-accent group-hover:translate-x-0.5 transition-all duration-200">
         {label}
       </span>

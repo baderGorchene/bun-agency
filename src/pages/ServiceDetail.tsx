@@ -7,9 +7,9 @@ import { buildBreadcrumbSchema, buildFaqSchema, buildServiceSchema } from '../li
 import { trackEvent } from '../lib/analytics';
 import SeoHead from '../components/SeoHead';
 import FaqSection from '../components/FaqSection';
-import { RelatedCaseStudies, RelatedServices } from '../components/RelatedLinks';
+import { RelatedServices } from '../components/RelatedLinks';
 import NotFound from './NotFound';
-import { ArtPanel, Crumbs, MangaHead, ServiceArt, taglineKey } from '../components/MangaParts';
+import { ArtPanel, Crumbs, MangaHead, PanelArt, taglineKey } from '../components/MangaParts';
 
 export default function ServiceDetail() {
   const { slug } = useParams();
@@ -79,7 +79,7 @@ export default function ServiceDetail() {
           </div>
         }
       >
-        <ArtPanel caption={t(taglineKey(service.slug))} className="manga-head-art"><ServiceArt slug={service.slug} loading="eager" /></ArtPanel>
+        <ArtPanel caption={t(taglineKey(service.slug))} className="manga-head-art"><PanelArt name={service.slug} loading="eager" /></ArtPanel>
       </MangaHead>
 
       <div className="max-w-7xl mx-auto px-6 py-16 md:py-24 md:px-12 relative z-10 space-y-16">
@@ -105,7 +105,6 @@ export default function ServiceDetail() {
 
         <FaqSection items={faqItems} title={t('ui.questions')} />
         <RelatedServices slugs={service.relatedServiceSlugs} heading={t('ui.pairWith')} />
-        <RelatedCaseStudies slugs={service.relatedWorkSlugs} heading={t('ui.seeWork')} />
       </div>
     </div>
   );

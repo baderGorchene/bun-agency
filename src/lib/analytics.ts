@@ -3,7 +3,6 @@ export type AnalyticsEventName =
   | 'quote_request'
   | 'booking_click'
   | 'outbound_click'
-  | 'case_study_view'
   | 'service_view'
   | 'chat_open'
   | 'chat_message'
