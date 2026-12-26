@@ -242,8 +242,6 @@ export default function Layout() {
                 <FooterRouteBadgeRow icon="location_on" label={t('market.france.nav').toUpperCase()} to={MARKETS.france.path} />
                 <FooterRouteBadgeRow icon="location_on" label={t('market.tunisie.nav').toUpperCase()} to={MARKETS.tunisie.path} />
                 <FooterBadgeRow icon="photo_camera" label="INSTAGRAM" href={SOCIAL_URLS.instagram} external />
-                <FooterBadgeRow icon="work" label="LINKEDIN" href={SOCIAL_URLS.linkedin} external />
-                <FooterBadgeRow icon="palette" label="BEHANCE" href={SOCIAL_URLS.behance} external />
               </div>
             </div>
 

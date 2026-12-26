@@ -9,9 +9,7 @@ export const SITE_LASTMOD = '2026-12-25';
 export const WHATSAPP_NUMBER: string = '21627152129';
 
 export const SOCIAL_URLS = {
-  instagram: 'https://instagram.com/aapit',
-  linkedin: 'https://linkedin.com/company/aapit',
-  behance: 'https://behance.net/aapit',
+  instagram: 'https://www.instagram.com/aapit.agency/',
 } as const;
 
 export interface ServiceDefinition {
