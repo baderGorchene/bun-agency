@@ -19,7 +19,7 @@ const OG_LOCALES: Record<string, string> = { fr: 'fr_FR', en: 'en_US', ar: 'ar_A
 export default function SeoHead({ title, description, path, ogImage, noindex = false, schema = [] }: SeoHeadProps) {
   const lang = useTranslation().i18n.language;
   const url = SITE_URL + localePath(lang, path);
-  const image = SITE_URL + (ogImage ?? `/og-${lang}.png`);
+  const image = SITE_URL + (ogImage ?? `/share-${lang}.jpg`);
 
   return (
     <>
