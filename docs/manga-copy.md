@@ -7,16 +7,16 @@ The words for every scene, in English, French and Arabic. Prices are written as 
 | Element | English | French | Arabic |
 |---|---|---|---|
 | Magazine name | AAPIT | AAPIT | AAPIT |
-| Chapter line | Chapter 1: The shop nobody could find | Chapitre 1 : La boutique introuvable | الفصل 1: المتجر الذي لم يجده أحد |
-| **Title, line 1** | **Too good** | **Trop bien** | **عملك أفضل** |
-| **Title, line 2** | **to stay** | **pour rester** | **من أن يبقى** |
-| **Title, line 3, highlighted** | **invisible.** | **invisible.** | **مخفيًا.** |
+| Chapter line | Chapter 1: The café on the corner | Chapitre 1 : Le café du coin | الفصل 1: مقهى الحي |
+| **Title, line 1** | **Your work** | **Votre travail** | **عملك** |
+| **Title, line 2** | **deserves the** | **mérite de** | **يستحق** |
+| **Title, line 3, highlighted** | **spotlight.** | **briller.** | **الأضواء.** |
 | Under the title | You do great work. We help people find it, with websites, videos, marketing and automation for small businesses. | Vous faites du bon travail. Nous aidons les gens à le trouver : sites web, vidéos, marketing et automatisations pour petites entreprises. | أنت تتقن عملك، ونحن نساعد الناس على إيجاده: مواقع ويب وفيديوهات وتسويق وأتمتة للمؤسسات الصغرى. |
 | Cover price sticker | Websites from {{p.websites}} | Sites web dès {{p.websites}} | مواقع ابتداءً من {{q.websites}} |
 | Main button | Make me visible | Rendez-moi visible | أريد أن يجدني الناس |
 | Second button | Read the chapter | Lire le chapitre | اقرأ الفصل |
 
-**Title approved on 26 December 2026.** Other titles considered:
+**Changed on 26 December 2026** from "Too good to stay invisible.", because the big word was negative. Keep the big word positive. Other titles considered:
 
 - "The best shop nobody knows." Clear, but it leaves the reader inside the problem.
 - "Best-kept secret? Not anymore." Catchy, but the joke gets weaker in Arabic.
@@ -76,14 +76,14 @@ The homepage text as built on 26 December 2026. Where it differs from the scenes
 
 | Key | English | French | Arabic |
 |---|---|---|---|
-| `home.cover.chapter` | Chapter 1: The shop nobody could find | Chapitre 1 : La boutique introuvable | الفصل 1: المتجر الذي لم يجده أحد |
+| `home.cover.chapter` | Chapter 1: The café on the corner | Chapitre 1 : Le café du coin | الفصل 1: مقهى الحي |
 | `home.cover.credit` | Story and art by | Scénario et dessin | قصة ورسوم |
 | `home.cover.cta` | Make me visible | Rendez-moi visible | أريد أن يجدني الناس |
 | `home.cover.price` | Websites from {{p.websites}} | Sites web dès {{p.websites}} | مواقع ابتداءً من {{q.websites}} |
 | `home.cover.read` | Read the chapter | Lire le chapitre | اقرأ الفصل |
-| `home.hero.line1` | Too good | Trop bien | عملك أفضل |
-| `home.hero.line2` | to stay | pour rester | من أن يبقى |
-| `home.hero.line3` | invisible. | invisible. | مخفيًا. |
+| `home.hero.line1` | Your work | Votre travail | عملك |
+| `home.hero.line2` | deserves the | mérite de | يستحق |
+| `home.hero.line3` | spotlight. | briller. | الأضواء. |
 | `home.hero.valueProp` | You do great work. We help people find it, with websites, videos, marketing and automation for small businesses. | Vous faites du bon travail. Nous aidons les gens à le trouver : sites web, vidéos, marketing et automatisations pour petites entreprises. | أنت تتقن عملك، ونحن نساعد الناس على إيجاده: مواقع ويب وفيديوهات وتسويق وأتمتة للمؤسسات الصغرى. |
 | `home.story.caption` | Best coffee on the street. Nowhere online. | Le meilleur café de la rue. Introuvable en ligne. | أفضل قهوة في الشارع. ولا أثر لها على الإنترنت. |
 | `home.story.found` | Found you. | Trouvé. | وجدتك. |
