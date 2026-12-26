@@ -81,7 +81,7 @@ export default function Pricing() {
         planDetails={activePlan}
       />
 
-      <MangaHead page="pricing" label={t('pricing.label')}>
+      <MangaHead lines={[t('pricing.title1'), t('pricing.title2')]} desc={t('pricing.desc')} label={t('pricing.label')}>
         <ArtPanel caption={t('home.method.2')} className="manga-head-art"><PanelArt name="method-2" focus="50% 20%" loading="eager" /></ArtPanel>
       </MangaHead>
 

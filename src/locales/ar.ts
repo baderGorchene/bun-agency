@@ -57,7 +57,6 @@ export default {
   "footer.ctaHeadline": "حريفك القادم يبحث عنك الآن.",
   "footer.ctaSub": "موقع ابتداءً من {{q.websites}} خلال 7 أيام عمل. قل لنا ماذا تفعل ونقول لك من أين تبدأ.",
   "footer.privacy": "الخصوصية",
-  "footer.seal": "WEB · VIDEO · MARKETING · AUTOMATION ·",
   "footer.terms": "الشروط",
   "footer.verticalLine1": "مؤسسات صغرى،",
   "footer.verticalLine2": "نتائج كبرى.",

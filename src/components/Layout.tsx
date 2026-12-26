@@ -107,7 +107,7 @@ export default function Layout() {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.25, ease: EASE_EXPO }}
-              className="absolute top-full start-0 w-full bg-brand-bg border-b-2 border-brand-ink overflow-hidden lg:hidden z-40 shadow-[0px_8px_0px_rgba(14,14,17,0.12)]"
+              className="manga absolute top-full start-0 w-full bg-brand-bg border-b-2 border-brand-ink overflow-hidden lg:hidden z-40 shadow-[0px_8px_0px_rgba(14,14,17,0.12)]"
             >
               <div className="p-8 flex flex-col gap-5">
                 {[
@@ -170,8 +170,8 @@ export default function Layout() {
       </main>
 
       {/* Poster-Inspired Dark CTA / Contact Footer */}
-      <footer className="w-full bg-brand-ink text-white border-t-2 border-brand-ink relative overflow-hidden paper-ink-grain">
-        <div className="bg-grid-dark absolute inset-0 pointer-events-none" />
+      <footer className="manga manga-foot w-full bg-brand-ink text-white border-t-2 border-brand-ink relative overflow-hidden paper-ink-grain">
+        <img src="/manga/ink-swirl.svg" alt="" loading="lazy" className="manga-foot-ink" />
         <div className="max-w-7xl mx-auto px-6 py-16 md:py-20 md:px-12 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start pb-14 border-b border-white/15">
             {/* Left Vertical Rail */}
@@ -188,31 +188,11 @@ export default function Layout() {
 
             {/* Center-Left CTA Headline + Brush Stroke */}
             <div className="lg:col-span-5 space-y-6">
-              <h2 className="text-4xl md:text-5xl xl:text-[3.4rem] font-display uppercase leading-[0.95] text-brand-accent tracking-tight">
-                {t('footer.ctaHeadline')}
+              <h2 className="cover-logo">
+                <span>{t('footer.ctaHeadline')}</span>
               </h2>
 
-              {/* Crisp organic white brush underline */}
-              <svg
-                viewBox="0 0 340 16"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="w-64 md:w-80 h-3 text-white"
-                aria-hidden="true"
-              >
-                <motion.path
-                  d="M2 10.5C74 4.5 198 2.5 338 8.5"
-                  stroke="currentColor"
-                  strokeWidth="3.5"
-                  strokeLinecap="round"
-                  initial={{ pathLength: 0 }}
-                  whileInView={{ pathLength: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.75, ease: EASE_EXPO }}
-                />
-              </svg>
-
-              <p className="font-sans text-sm md:text-base text-white/75 max-w-md leading-relaxed">
+              <p className="manga-head-desc text-brand-ink">
                 {t('footer.ctaSub')}
               </p>
 
@@ -227,7 +207,7 @@ export default function Layout() {
             </div>
 
             {/* Center-Right Contact & Links Stack */}
-            <div className="lg:col-span-4 space-y-4">
+            <div className="lg:col-span-3 space-y-4">
               <span className="font-accent text-xs font-semibold uppercase tracking-[0.22em] text-white block mb-4">
                 {t('footer.contactTitle')}
               </span>
@@ -245,78 +225,10 @@ export default function Layout() {
               </div>
             </div>
 
-            {/* Far-Right Circular Rotating Seal + Barcode */}
-            <div className="lg:col-span-2 flex flex-col items-start lg:items-end justify-between gap-6">
-              <div className="relative w-28 h-28 flex items-center justify-center">
-                <motion.svg
-                  viewBox="0 0 120 120"
-                  className="w-full h-full text-white"
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
-                  aria-hidden="true"
-                >
-                  <defs>
-                    <path
-                      id="aapit-seal-path"
-                      d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"
-                    />
-                  </defs>
-                  <circle cx="60" cy="60" r="56" fill="none" stroke="rgba(255,255,255,0.22)" strokeWidth="1" />
-                  <text
-                    fill="currentColor"
-                    fontSize="8.2"
-                    fontWeight="600"
-                    letterSpacing="2.4"
-                    className="font-accent uppercase"
-                  >
-                    <textPath href="#aapit-seal-path" startOffset="0%">
-                      {t('footer.seal')}
-                    </textPath>
-                  </text>
-                </motion.svg>
-                <div className="absolute w-14 h-14 bg-brand-accent rounded-full p-1.5 flex items-center justify-center border border-brand-ink">
-                  <img
-                    src={LOGO_URL}
-                    alt=""
-                    width={512}
-                    height={512}
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-              </div>
-
-              {/* Crisp White Barcode Graphic */}
-              <svg
-                viewBox="0 0 120 34"
-                className="w-28 h-8 text-white/90"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <rect x="0" y="0" width="3" height="34" />
-                <rect x="6" y="0" width="2" height="34" />
-                <rect x="11" y="0" width="5" height="34" />
-                <rect x="19" y="0" width="2" height="34" />
-                <rect x="24" y="0" width="4" height="34" />
-                <rect x="31" y="0" width="1.5" height="34" />
-                <rect x="36" y="0" width="6" height="34" />
-                <rect x="45" y="0" width="2" height="34" />
-                <rect x="50" y="0" width="3.5" height="34" />
-                <rect x="57" y="0" width="2" height="34" />
-                <rect x="62" y="0" width="5" height="34" />
-                <rect x="70" y="0" width="1.5" height="34" />
-                <rect x="74" y="0" width="4" height="34" />
-                <rect x="81" y="0" width="2" height="34" />
-                <rect x="86" y="0" width="6" height="34" />
-                <rect x="95" y="0" width="2" height="34" />
-                <rect x="100" y="0" width="4" height="34" />
-                <rect x="107" y="0" width="2" height="34" />
-                <rect x="112" y="0" width="4" height="34" />
-                <rect x="118" y="0" width="2" height="34" />
-              </svg>
-            </div>
+            <img src="/manga/cover-girl.webp" alt="" width={820} height={1050} loading="lazy" className="manga-foot-girl" />
           </div>
 
-          <div className="pt-7 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-[11px] font-accent uppercase tracking-[0.14em] text-white/55">
+          <div className="pt-7 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-[11px] font-accent uppercase tracking-[0.14em] text-white/80">
             <p>{t('footer.copyright')}</p>
             <div className="flex items-center gap-6">
               <button
@@ -358,12 +270,12 @@ export default function Layout() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.94, y: 12 }}
                 transition={{ duration: 0.22, ease: EASE_EXPO }}
-                className="bg-brand-bg w-full max-w-lg card-elevation-lg p-8 md:p-10 pointer-events-auto relative"
+                className="manga bg-brand-bg w-full max-w-lg card-elevation-lg p-8 md:p-10 pointer-events-auto relative"
               >
                 <span className="inline-block px-3 py-1 bg-brand-accent text-brand-ink border border-brand-ink font-accent text-[10px] font-bold uppercase tracking-[0.2em] mb-4">
                   AAPIT
                 </span>
-                <h2 id="legal-modal-title" className="text-3xl font-display uppercase text-brand-ink mb-4">
+                <h2 id="legal-modal-title" className="text-xl sm:text-3xl font-display uppercase text-brand-ink mb-4">
                   {legalModal === 'privacy' ? t('legal.privacyTitle') : t('legal.termsTitle')}
                 </h2>
                 <p className="font-sans text-sm text-brand-secondary leading-relaxed mb-8">

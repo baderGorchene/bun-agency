@@ -57,7 +57,6 @@ export default {
   "footer.ctaHeadline": "Votre prochain client vous cherche déjà.",
   "footer.ctaSub": "Un site dès {{p.websites}}, livré en 7 jours ouvrés. Dites-nous ce que vous faites, nous vous disons par où commencer.",
   "footer.privacy": "Confidentialité",
-  "footer.seal": "SITES · VIDÉO · MARKETING · AUTOMATISATION ·",
   "footer.terms": "Conditions",
   "footer.verticalLine1": "Petites entreprises,",
   "footer.verticalLine2": "grands résultats.",

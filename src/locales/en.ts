@@ -57,7 +57,6 @@ export default {
   "footer.ctaHeadline": "Your next customer is already looking for you.",
   "footer.ctaSub": "A website from {{p.websites}}, delivered in 7 working days. Tell us what you do and we'll tell you where to start.",
   "footer.privacy": "Privacy",
-  "footer.seal": "WEBSITES · VIDEO · MARKETING · AUTOMATION ·",
   "footer.terms": "Terms",
   "footer.verticalLine1": "Small businesses,",
   "footer.verticalLine2": "big results.",

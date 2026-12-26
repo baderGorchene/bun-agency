@@ -31,7 +31,7 @@ export default function Work() {
         ]}
       />
 
-      <MangaHead page="work" label={t('home.featured.label')}>
+      <MangaHead lines={[t('work.title1'), t('work.title2')]} desc={t('work.desc')} label={t('home.featured.label')}>
         <ArtPanel caption={t('home.method.3')} className="manga-head-art"><PanelArt name="method-3" loading="eager" /></ArtPanel>
       </MangaHead>
 

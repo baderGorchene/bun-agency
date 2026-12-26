@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router';
-import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { CASE_STUDIES } from '../data/site';
 import { buildBreadcrumbSchema } from '../lib/schema';
@@ -8,7 +7,7 @@ import { trackEvent } from '../lib/analytics';
 import SeoHead from '../components/SeoHead';
 import { RelatedCaseStudies, RelatedServices } from '../components/RelatedLinks';
 import NotFound from './NotFound';
-import { EASE_EXPO } from '../lib/motion';
+import { ArtPanel, Crumbs, MangaHead, ServiceArt, taglineKey } from '../components/MangaParts';
 
 export default function CaseStudyDetail() {
   const { slug } = useParams();
@@ -32,7 +31,7 @@ export default function CaseStudyDetail() {
   const otherStudies = CASE_STUDIES.filter((c) => c.slug !== study.slug).map((c) => c.slug);
 
   return (
-    <article className="relative min-h-screen overflow-hidden">
+    <article className="manga relative min-h-screen overflow-hidden">
       <SeoHead
         title={t(`home.featured.${study.i18nKey}.seoTitle`)}
         description={t(`home.featured.${study.i18nKey}.seoDesc`)}
@@ -47,42 +46,15 @@ export default function CaseStudyDetail() {
         ]}
       />
 
+      <MangaHead
+        label={<Crumbs section={t('nav.work')} to="/work" title={title} />}
+        lines={[title]}
+        desc={<><strong className="block">{t('work.concept')} · {category}</strong>{t('work.conceptNote')}</>}
+      >
+        <ArtPanel caption={t(taglineKey(study.serviceSlug))} className="manga-head-art"><ServiceArt slug={study.serviceSlug} loading="eager" /></ArtPanel>
+      </MangaHead>
+
       <div className="max-w-7xl mx-auto px-6 py-16 md:py-24 md:px-12 relative z-10 space-y-16">
-        <nav aria-label={t('ui.breadcrumb')} className="font-accent text-xs font-semibold uppercase tracking-[0.16em] text-brand-secondary flex items-center gap-2">
-          <Link to="/" className="hover:text-brand-ink transition-colors">{t('nav.home')}</Link>
-          <span aria-hidden="true">/</span>
-          <Link to="/work" className="hover:text-brand-ink transition-colors">{t('nav.work')}</Link>
-          <span aria-hidden="true">/</span>
-          <span className="text-brand-ink">{title}</span>
-        </nav>
-
-        <header className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b-2 border-brand-ink items-end">
-          <motion.div
-            className="lg:col-span-8"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: EASE_EXPO }}
-          >
-            <div className="flex flex-wrap items-center gap-3 mb-6">
-              <span className="px-2.5 py-1 bg-brand-accent text-brand-ink border border-brand-ink font-accent text-xs font-bold tracking-[0.16em]">
-                {study.num}
-              </span>
-              <span className="font-accent text-xs font-bold uppercase tracking-[0.18em] text-brand-secondary">
-                {category}
-              </span>
-            </div>
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-display uppercase text-brand-ink leading-[0.94] tracking-tight">
-              {title}
-            </h1>
-          </motion.div>
-          <div className="lg:col-span-4 bg-brand-ink text-white p-6 card-elevation-accent paper-ink-grain">
-            <span className="font-accent text-[10px] font-bold uppercase tracking-[0.2em] text-brand-accent block mb-1">
-              {t('work.concept')}
-            </span>
-            <p className="font-sans text-sm leading-relaxed">{t('work.conceptNote')}</p>
-          </div>
-        </header>
-
         <div className="card-elevation-md overflow-hidden bg-brand-ink">
           <img
             src={study.image}

@@ -66,7 +66,8 @@ export default function Contact() {
         ]}
       />
       <MangaHead
-        page="contact"
+        lines={[t('contact.title1'), t('contact.title2')]}
+        desc={t('contact.desc')}
         label={t('contact.label')}
         under={
               <div className="manga-infos">

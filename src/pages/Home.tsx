@@ -21,7 +21,7 @@ export default function Home() {
       <MangaCover />
 
       {/* Direct answers for visitors, search engines and AI assistants */}
-      <section className="py-20 md:py-28 bg-brand-bg">
+      <section className="manga py-20 md:py-28 bg-brand-bg">
         <div className="max-w-4xl mx-auto px-6 md:px-12">
           <FaqSection items={faqItems} />
         </div>

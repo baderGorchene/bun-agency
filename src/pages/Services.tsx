@@ -6,7 +6,7 @@ import { RelatedCaseStudies } from '../components/RelatedLinks';
 import { CASE_STUDIES, SERVICES } from '../data/site';
 import { MONTHLY, PRICES, formatPrice } from '../data/prices';
 import { buildBreadcrumbSchema, buildCollectionPageSchema } from '../lib/schema';
-import { ArtPanel, MangaCta, MangaHead, PanelArt, WebsiteBoard } from '../components/MangaParts';
+import { ArtPanel, MangaCta, MangaHead, ServiceArt, taglineKey } from '../components/MangaParts';
 import { staggerContainer, fadeUpItem } from '../lib/motion';
 
 export default function Services() {
@@ -39,7 +39,7 @@ export default function Services() {
           ]),
         ]}
       />
-      <MangaHead page="services" label={t('services.label')}>
+      <MangaHead lines={[t('services.title1'), t('services.title2')]} desc={t('services.desc')} label={t('services.label')}>
         <div className="manga-head-figure">
           <img src="/manga/heroine-arrives.webp" alt={t('ui.mascotAlt')} width={760} height={932} />
         </div>
@@ -59,8 +59,8 @@ export default function Services() {
               variants={fadeUpItem}
               className="manga-card group"
             >
-              <ArtPanel caption={t(s.slug === 'websites' ? 'home.site.title' : `home.tech.${s.slug}`)}>
-                {s.slug === 'websites' ? <div className="fill-burst absolute inset-0"><WebsiteBoard /></div> : <PanelArt name={s.slug} />}
+              <ArtPanel caption={t(taglineKey(s.slug))}>
+                <ServiceArt slug={s.slug} />
                 <span aria-hidden="true" className="step-number">{i + 1}</span>
               </ArtPanel>
 
