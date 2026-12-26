@@ -1,6 +1,6 @@
 export default {
   "chat.closeLabel": "Fermer le chat",
-  "chat.greeting": "Bonjour ! Je réponds aux questions simples sur nos prix, délais et services.",
+  "chat.greeting": "Bonjour ! Je suis un assistant IA. Posez-moi vos questions sur nos prix, délais et services, sans donner d'informations personnelles.",
   "chat.openLabel": "Ouvrir le chat",
   "chat.placeholder": "Prix, délais, services...",
   "chat.replies.auto": "Nous automatisons les réponses, rappels, relances et devis à partir de {{p.automation}}.",
@@ -134,7 +134,7 @@ export default {
   "lead.plan": "Pack",
   "lead.service": "Service",
   "legal.close": "Fermer",
-  "legal.privacyBody": "Le message que vous préparez sur ce site est envoyé depuis votre propre messagerie ou WhatsApp. Nous l'utilisons uniquement pour vous répondre et préparer votre devis. Nous ne le vendons pas.",
+  "legal.privacyBody": "Le message que vous préparez sur ce site est envoyé depuis votre propre messagerie ou WhatsApp. Nous l'utilisons uniquement pour vous répondre et préparer votre devis. Nous ne le vendons pas. Les questions posées dans le chat sont traitées par une IA hébergée chez Cloudflare : n'y mettez pas d'informations personnelles.",
   "legal.privacyTitle": "Politique de confidentialité",
   "legal.termsBody": "Les tarifs, délais et estimations affichés servent de base transparente. Le périmètre exact et la propriété intégrale des livrables sont confirmés dans votre devis signé.",
   "legal.termsTitle": "Conditions d'utilisation",

@@ -4,12 +4,13 @@ import { useTranslation } from 'react-i18next';
 import { trackEvent } from '../lib/analytics';
 
 export default function ChatWidget() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<{ role: 'user' | 'assistant'; content: string }[]>([
     { role: 'assistant', content: t('chat.greeting') }
   ]);
   const [input, setInput] = useState('');
+  const [isWaiting, setIsWaiting] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const suggestions = [
@@ -25,32 +26,54 @@ export default function ChatWidget() {
 
   useEffect(() => {
     scrollToBottom();
-  }, [messages]);
+  }, [messages, isWaiting]);
 
-  const handleSend = (text: string) => {
-    if (!text.trim()) return;
+  /** Written replies: used for the suggested questions, and whenever the assistant is unavailable. */
+  const writtenReply = (text: string) => {
+    const lower = text.toLowerCase();
+    // First match wins.
+    const topics: Array<[string, RegExp]> = [
+      ['auto', /automat|أتمت/],
+      ['seo', /\bseo\b|\baeo\b|\bgeo\b|\bia\b|\bai\b|google|chatgpt|جوجل|ذكاء/],
+      ['time', /how long|when|time|délai|quand|combien de temps|مدة|متى|آجال/],
+      ['pricing', /price|cost|how much|prix|tarif|combien|coût|سعر|أسعار|(^|\s)كم\s|تكلف/],
+      ['start', /start|begin|démarr|commenc|أبدأ|البدء/],
+      ['services', /service|offer|propos|خدم/],
+    ];
+    return t(`chat.replies.${topics.find(([, words]) => words.test(lower))?.[0] ?? 'default'}`);
+  };
+
+  const askAssistant = async (conversation: typeof messages) => {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      // The greeting is ours, not part of the conversation.
+      body: JSON.stringify({ lang: i18n.language, messages: conversation.slice(1).slice(-8) }),
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!res.ok) throw new Error(`Chat replied ${res.status}`);
+    const { reply } = await res.json();
+    if (typeof reply !== 'string' || !reply) throw new Error('Chat sent no reply');
+    return reply;
+  };
+
+  const handleSend = async (text: string) => {
+    if (!text.trim() || isWaiting) return;
 
     const newMessages = [...messages, { role: 'user' as const, content: text }];
     setMessages(newMessages);
     setInput('');
     trackEvent('chat_message', { length: text.trim().length });
 
-    setTimeout(() => {
-      const lower = text.toLowerCase();
-      // First match wins. ponytail: keyword matching, swap for a real assistant if visitors ask harder questions.
-      const topics: Array<[string, RegExp]> = [
-        ['auto', /automat|أتمت/],
-        ['seo', /\bseo\b|\baeo\b|\bgeo\b|\bia\b|\bai\b|google|chatgpt|جوجل|ذكاء/],
-        ['time', /how long|when|time|délai|quand|combien de temps|مدة|متى|آجال/],
-        ['pricing', /price|cost|how much|prix|tarif|combien|coût|سعر|أسعار|(^|\s)كم\s|تكلف/],
-        ['start', /start|begin|démarr|commenc|أبدأ|البدء/],
-        ['services', /service|offer|propos|خدم/],
-      ];
-      const topic = topics.find(([, words]) => words.test(lower))?.[0] ?? 'default';
-      const reply = t(`chat.replies.${topic}`);
-
-      setMessages((prev) => [...prev, { role: 'assistant' as const, content: reply }]);
-    }, 500);
+    let reply: string;
+    if (suggestions.includes(text)) {
+      reply = writtenReply(text);
+    } else {
+      setIsWaiting(true);
+      reply = await askAssistant(newMessages).catch(() => writtenReply(text));
+      setIsWaiting(false);
+    }
+    setMessages([...newMessages, { role: 'assistant' as const, content: reply }]);
   };
 
   return (
@@ -97,7 +120,7 @@ export default function ChatWidget() {
             </div>
 
             {/* Messages */}
-            <div className="flex-grow overflow-y-auto p-5 space-y-4 bg-brand-bg">
+            <div role="log" aria-busy={isWaiting} className="flex-grow overflow-y-auto p-5 space-y-4 bg-brand-bg">
               {messages.map((m, i) => (
                 <motion.div
                   key={i}
@@ -106,7 +129,8 @@ export default function ChatWidget() {
                   className={`flex ${m.role === 'assistant' ? 'justify-start' : 'justify-end'}`}
                 >
                   <div
-                    className={`max-w-[82%] p-3.5 text-sm leading-relaxed font-sans ${
+                    dir="auto"
+                    className={`max-w-[82%] break-words whitespace-pre-line p-3.5 text-sm leading-relaxed font-sans ${
                       m.role === 'assistant'
                         ? 'bg-brand-surface border border-brand-ink/12 text-brand-ink'
                         : 'bg-brand-ink text-white'
@@ -116,6 +140,19 @@ export default function ChatWidget() {
                   </div>
                 </motion.div>
               ))}
+              {isWaiting && (
+                <div aria-hidden="true" className="flex justify-start">
+                  <div className="p-3.5 bg-brand-surface border border-brand-ink/12 flex gap-1.5">
+                    {[0, 1, 2].map((i) => (
+                      <span
+                        key={i}
+                        className="w-1.5 h-1.5 rounded-full bg-brand-ink motion-safe:animate-pulse"
+                        style={{ animationDelay: `${i * 200}ms` }}
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
               <div ref={messagesEndRef} />
             </div>
 
@@ -144,13 +181,16 @@ export default function ChatWidget() {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
+                maxLength={500}
+                aria-label={t('chat.placeholder')}
                 placeholder={t('chat.placeholder')}
                 className="flex-grow bg-transparent border-none focus:outline-none text-sm py-2 px-1 font-sans text-brand-ink placeholder:text-brand-secondary/60"
               />
               <button
                 type="submit"
                 aria-label={t('chat.sendLabel')}
-                className="w-10 h-10 bg-brand-accent text-brand-ink border border-brand-ink flex items-center justify-center hover:bg-[#FF5733] transition-colors shrink-0"
+                disabled={isWaiting}
+                className="disabled:opacity-50 w-10 h-10 bg-brand-accent text-brand-ink border border-brand-ink flex items-center justify-center hover:bg-[#FF5733] transition-colors shrink-0"
               >
                 <span className="material-symbols-outlined text-base">send</span>
               </button>

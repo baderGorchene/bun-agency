@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
+    "test": "tsx --test worker/index.test.ts",
     "seo:generate": "node scripts/generate-seo-assets.mjs",
     "seo:check": "node scripts/seo-check.mjs"
   },

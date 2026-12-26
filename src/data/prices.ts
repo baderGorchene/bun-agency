@@ -30,3 +30,16 @@ export function formatPrice([eur, tnd]: readonly number[], lang: string) {
     ? { euros, dinars, main: dinars, other: euros }
     : { euros, dinars, main: euros, other: dinars };
 }
+
+/** Fills the {{p.<id>}} and {{q.<id>}} placeholders. Shared by the site and the chat Worker. */
+export function withPrices(lang: string, strings: Record<string, string>) {
+  return Object.fromEntries(
+    Object.entries(strings).map(([key, text]) => [
+      key,
+      text.replace(/\{\{([pq])\.([\w-]+)\}\}/g, (_, currency, id) => {
+        const { euros, dinars } = formatPrice(PRICES[id as PriceId], lang);
+        return currency === 'p' ? euros : dinars;
+      }),
+    ])
+  );
+}

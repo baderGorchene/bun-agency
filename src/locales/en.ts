@@ -1,6 +1,6 @@
 export default {
   "chat.closeLabel": "Close chat",
-  "chat.greeting": "Hi! I answer simple questions about our prices, timelines and services.",
+  "chat.greeting": "Hi! I'm an AI assistant. Ask me about our prices, timelines and services, and please don't share personal details here.",
   "chat.openLabel": "Open chat",
   "chat.placeholder": "Prices, timelines, services...",
   "chat.replies.auto": "We automate replies, reminders, follow-ups and quotes from {{p.automation}}.",
@@ -134,7 +134,7 @@ export default {
   "lead.plan": "Pack",
   "lead.service": "Service",
   "legal.close": "Close",
-  "legal.privacyBody": "The message you prepare on this site is sent from your own email or WhatsApp. We only use it to reply to you and prepare your quote. We never sell it.",
+  "legal.privacyBody": "The message you prepare on this site is sent from your own email or WhatsApp. We only use it to reply to you and prepare your quote. We never sell it. Chat questions are answered by an AI running on Cloudflare; please don't include personal details.",
   "legal.privacyTitle": "Privacy Policy",
   "legal.termsBody": "All project timelines, deliverables, and pricing estimates shown on this site serve as transparent baselines. Final scope, milestones, and full asset ownership are confirmed in your written project agreement.",
   "legal.termsTitle": "Terms of Service",
