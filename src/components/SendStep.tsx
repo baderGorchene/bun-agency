@@ -21,7 +21,7 @@ export default function SendStep({ name, subject, fields, onEdit }: SendStepProp
       <div className="relative mb-6 flex items-end justify-center">
         <div aria-hidden="true" className="absolute bottom-1 w-32 h-32 rounded-full bg-brand-accent border-2 border-brand-ink" />
         <img
-          src="/mascot-paperplane.png"
+          src="/manga/mascot-paperplane.webp"
           alt=""
           width={520}
           height={576}

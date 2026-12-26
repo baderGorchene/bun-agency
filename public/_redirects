@@ -1,10 +1,17 @@
 # Clean 301 redirects for legacy paths
-/portfolio          /work                      301
-/projects           /work                      301
-/case-studies       /work                      301
+/portfolio          /services                  301
+/projects           /services                  301
+/case-studies       /services                  301
+/work               /services                  302
+/en/work            /en/services               302
+/ar/work            /ar/services               302
 /quote              /pricing                   301
 /book               /contact                   301
 /services/video     /services/video-creation   301
 /services/aeo       /services/ai-search-aeo    301
 /fr                 /                          301
+# Cloudflare: /work/* does not match /work itself, and exact rules go before the * ones
+/work/*             /services                  302
+/en/work/*          /en/services               302
+/ar/work/*          /ar/services               302
 /fr/*               /:splat                    301

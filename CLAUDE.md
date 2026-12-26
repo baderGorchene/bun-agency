@@ -1,0 +1,6 @@
+- Change prices only in `src/data/prices.ts`; locale files reference them as {{p.<id>}}.
+- Build with `npm run build`, which runs `vite build` and then the SEO asset script.
+- Add new icon names to index.html's list in alphabetical order, then run `npm run seo:check`.
+- Type-check with `npm run lint`, which runs `tsc --noEmit`.
+- Write internal links without a language prefix; the router adds it as the basename.
+- Keep Arabic prices as plain digits without separators, as `formatPrice` does.

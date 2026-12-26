@@ -69,7 +69,7 @@ export default function ChatWidget() {
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 bg-brand-accent rounded-full p-0.5 flex items-center justify-center shrink-0 border border-brand-ink">
                   <img
-                    src="/logo-lapainit.png"
+                    src="/manga/logo-small.webp"
                     alt=""
                     width={512}
                     height={512}

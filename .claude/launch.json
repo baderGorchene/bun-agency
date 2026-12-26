@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "aapit", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "--port=3100", "--strictPort"], "port": 3100 },
+    { "name": "aapit-built", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "preview", "--port=3101", "--strictPort"], "port": 3101 }
+  ]
+}

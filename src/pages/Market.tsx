@@ -2,11 +2,14 @@ import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import SeoHead from '../components/SeoHead';
 import FaqSection from '../components/FaqSection';
-import { RelatedCaseStudies } from '../components/RelatedLinks';
-import { CASE_STUDIES, MARKETS, SERVICES, type MarketId } from '../data/site';
+import { MARKETS, SERVICES, type MarketId } from '../data/site';
 import { MONTHLY, PRICES, formatPrice } from '../data/prices';
 import { buildBreadcrumbSchema, buildFaqSchema, buildServiceSchema } from '../lib/schema';
 import { trackEvent } from '../lib/analytics';
+import { ArtPanel, MangaHead, PanelArt } from '../components/MangaParts';
+
+/** Scene at the top of each country page: a remote conversation, and an opening day. */
+const SCENES = { france: { art: 'method-1', caption: 'home.method.1' }, tunisie: { art: 'method-4', caption: 'home.method.4' } } as const;
 
 /** Landing page for one country, with prices in its own currency. */
 export default function Market({ id }: { id: MarketId }) {
@@ -15,10 +18,10 @@ export default function Market({ id }: { id: MarketId }) {
   const key = `market.${id}`;
   const name = t(`${key}.nav`);
   const faqItems = [0, 1, 2].map((i) => ({ q: t(`${key}.q${i}`), a: t(`${key}.a${i}`) }));
-  const cta = 'px-8 py-4 text-xs font-accent font-semibold uppercase tracking-[0.18em]';
+  const { art, caption } = SCENES[id];
 
   return (
-    <div className="max-w-7xl mx-auto px-6 py-16 md:py-24 md:px-12 space-y-20">
+    <div className="manga relative overflow-hidden">
       <SeoHead
         title={t(`seo.${id}.title`)}
         description={t(`seo.${id}.desc`)}
@@ -33,22 +36,22 @@ export default function Market({ id }: { id: MarketId }) {
         ]}
       />
 
-      <section className="pb-14 border-b-2 border-brand-ink">
-        <h1 className="text-5xl md:text-7xl lg:text-[6rem] font-display uppercase text-brand-ink leading-[0.95] tracking-tight mb-8">
-          <span className="block">{t(`${key}.t1`)}</span>{' '}
-          <span className="bg-brand-accent px-4 py-0.5 border-2 border-brand-ink inline-block mt-2">{t(`${key}.t2`)}</span>
-        </h1>
-        <p className="font-sans text-lg md:text-xl text-brand-ink leading-relaxed max-w-3xl border-s-4 border-brand-accent ps-5 py-1 mb-8">
-          {t(`${key}.answer`)}
-        </p>
-        <div className="flex flex-wrap gap-4">
-          <Link to="/contact" onClick={() => trackEvent('booking_click', { source: `market_${id}` })} className={`btn-lime ${cta}`}>
-            {t('home.cta1')}
-          </Link>
-          <Link to="/pricing" className={`btn-outline ${cta}`}>{t('home.cta2')}</Link>
-        </div>
-      </section>
+      <MangaHead
+        lines={[t(`${key}.t1`), t(`${key}.t2`)]}
+        desc={t(`${key}.answer`)}
+        under={
+          <div className="flex flex-wrap gap-3">
+            <Link to="/contact" onClick={() => trackEvent('booking_click', { source: `market_${id}` })} className="btn-invert px-7 py-4 text-sm font-bold">
+              {t('home.cta1')}
+            </Link>
+            <Link to="/pricing" className="btn-outline not-hover:bg-white px-7 py-4 text-sm font-bold">{t('home.cta2')}</Link>
+          </div>
+        }
+      >
+        <ArtPanel caption={t(caption)} className="manga-head-art"><PanelArt name={art} focus="50% 30%" loading="eager" /></ArtPanel>
+      </MangaHead>
 
+      <div className="max-w-7xl mx-auto px-6 py-16 md:py-24 md:px-12 space-y-20">
       <section>
         <h2 className="text-3xl md:text-5xl font-display uppercase text-brand-ink mb-10 max-w-3xl">{t(`${key}.h`)}</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -83,7 +86,7 @@ export default function Market({ id }: { id: MarketId }) {
       </section>
 
       <FaqSection items={faqItems} />
-      <RelatedCaseStudies slugs={CASE_STUDIES.map((c) => c.slug)} heading={t('ui.seeWork')} />
+      </div>
     </div>
   );
 }

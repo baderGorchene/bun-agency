@@ -4,8 +4,6 @@ import Layout from './components/Layout';
 import Home from './pages/Home';
 import Services from './pages/Services';
 import ServiceDetail from './pages/ServiceDetail';
-import Work from './pages/Work';
-import CaseStudyDetail from './pages/CaseStudyDetail';
 import Pricing from './pages/Pricing';
 import Contact from './pages/Contact';
 import Market from './pages/Market';
@@ -21,8 +19,6 @@ export default function App() {
           <Route index element={<Home />} />
           <Route path="services" element={<Services />} />
           <Route path="services/:slug" element={<ServiceDetail />} />
-          <Route path="work" element={<Work />} />
-          <Route path="work/:slug" element={<CaseStudyDetail />} />
           <Route path="pricing" element={<Pricing />} />
           <Route path="contact" element={<Contact />} />
           <Route path={MARKETS.france.path} element={<Market id="france" />} />
