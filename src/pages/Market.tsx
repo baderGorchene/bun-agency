@@ -53,11 +53,11 @@ export default function Market({ id }: { id: MarketId }) {
 
       <div className="max-w-7xl mx-auto px-6 py-16 md:py-24 md:px-12 space-y-20">
       <section>
-        <h2 className="text-3xl md:text-5xl font-display uppercase text-brand-ink mb-10 max-w-3xl">{t(`${key}.h`)}</h2>
+        <h2 className="text-3xl md:text-5xl font-display text-brand-ink mb-10 max-w-3xl">{t(`${key}.h`)}</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {[0, 1, 2, 3].map((i) => (
             <div key={i} className="bg-brand-surface card-elevation-sm p-7">
-              <h3 className="text-2xl font-display uppercase text-brand-ink mb-2">{t(`${key}.p${i}t`)}</h3>
+              <h3 className="text-2xl font-display text-brand-ink mb-2">{t(`${key}.p${i}t`)}</h3>
               <p className="font-sans text-brand-secondary leading-relaxed">{t(`${key}.p${i}d`)}</p>
             </div>
           ))}
@@ -65,7 +65,7 @@ export default function Market({ id }: { id: MarketId }) {
       </section>
 
       <section>
-        <h2 className="text-3xl md:text-5xl font-display uppercase text-brand-ink mb-8">{t('pricing.tableTitle')}</h2>
+        <h2 className="text-3xl md:text-5xl font-display text-brand-ink mb-8">{t('pricing.tableTitle')}</h2>
         <ul className="bg-brand-surface card-elevation-sm divide-y divide-brand-ink/15">
           {SERVICES.map((s) => (
             <li key={s.slug}>

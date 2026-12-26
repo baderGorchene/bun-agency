@@ -77,7 +77,7 @@ export default function ChatWidget() {
                   />
                 </div>
                 <div>
-                  <p className="font-accent text-xs font-semibold uppercase tracking-[0.14em] text-white leading-tight">
+                  <p className="font-accent text-sm font-semibold text-white leading-tight">
                     {t('chat.title')}
                   </p>
                   <p className="font-accent text-[10px] text-white/70 tracking-wider flex items-center gap-1.5 mt-0.5">

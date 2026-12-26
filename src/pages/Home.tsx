@@ -6,7 +6,7 @@ import { buildFaqSchema, buildOrganizationSchema, buildWebSiteSchema } from '../
 
 export default function Home() {
   const { t } = useTranslation();
-  const faqItems = [0, 1, 2, 3].map((i) => ({ q: t(`homeFaq.${i}.q`), a: t(`homeFaq.${i}.a`), img: `/manga/reaction-${[1, 2, 4, 3][i]}.webp` }));
+  const faqItems = [0, 1, 2, 3].map((i) => ({ q: t(`homeFaq.${i}.q`), a: t(`homeFaq.${i}.a`) }));
 
   return (
     <div className="relative overflow-x-clip">
@@ -21,8 +21,8 @@ export default function Home() {
       <MangaCover />
 
       {/* Direct answers for visitors, search engines and AI assistants */}
-      <section className="manga py-20 md:py-28 bg-brand-bg">
-        <div className="max-w-4xl mx-auto px-6 md:px-12">
+      <section className="manga py-16 md:py-24">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
           <FaqSection items={faqItems} />
         </div>
       </section>

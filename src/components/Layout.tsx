@@ -23,12 +23,9 @@ export default function Layout() {
   }, [location]);
 
   return (
-    <div className="min-h-screen flex flex-col relative bg-brand-bg text-brand-ink selection:bg-brand-accent selection:text-brand-ink">
+    <div className="min-h-screen flex flex-col relative text-brand-ink selection:bg-brand-accent selection:text-brand-ink">
       {/* Global tactile cotton/risograph paper tooth */}
       <div aria-hidden="true" className="paper-texture-overlay" />
-
-      {/* Subtle architectural background grid */}
-      <div className="fixed inset-0 bg-grid-subtle pointer-events-none z-0 opacity-65" />
 
       {/* Fixed height (--bar in index.css): the homepage cover and sliding pages are sized around it. */}
       <header className="bar">
@@ -43,7 +40,7 @@ export default function Layout() {
 
         <LanguageMenu />
         <Link to="/contact" onClick={() => trackEvent('booking_click', { source: 'header' })} className="bar-cta">
-          {t('nav.contact')}
+          {t('nav.startProject')}
         </Link>
 
         <button
@@ -96,81 +93,45 @@ export default function Layout() {
         </AnimatePresence>
       </main>
 
-      {/* Poster-Inspired Dark CTA / Contact Footer */}
-      <footer className="manga manga-foot w-full bg-brand-ink text-white border-t-2 border-brand-ink relative overflow-hidden paper-ink-grain">
-        <img src="/manga/footer-girl.webp" alt="" width={588} height={1098} loading="lazy" className="manga-foot-girl" />
-        <div className="max-w-7xl mx-auto px-6 py-16 md:py-20 md:px-12 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start pb-14 border-b border-white/15">
-            {/* Left Vertical Rail */}
-            <div className="lg:col-span-1 flex lg:flex-col items-center lg:items-start justify-between lg:justify-start gap-4">
-              <div className="lg:hidden flex items-center gap-2.5 font-accent text-xs font-semibold uppercase tracking-[0.2em] text-white">
-                <span className="w-2.5 h-2.5 bg-brand-accent inline-block shrink-0" />
-                <span>{t('footer.verticalLine1')} {t('footer.verticalLine2')}</span>
+      <footer className="manga manga-foot w-full bg-brand-ink text-white relative overflow-hidden">
+        <div className="foot-copy">
+          <div className="foot-main">
+            <h2 className="cover-logo"><span>{t('footer.ctaHeadline')}</span></h2>
+            <p className="max-w-xl mt-7 mb-6 text-lg leading-relaxed">{t('footer.ctaSub')}</p>
+            <Link to="/contact" onClick={() => trackEvent('booking_click', { source: 'footer' })} className="btn-lime-dark gap-2.5 px-7 py-3.5 font-bold">
+              {t('nav.startProject')}
+              <span className="material-symbols-outlined rtl:-scale-x-100 text-xl" aria-hidden="true">arrow_forward</span>
+            </Link>
+
+            <div className="foot-links">
+              <div>
+                <h3>{t('footer.explore')}</h3>
+                <Link to="/services">{t('nav.services')}</Link>
+                <Link to="/pricing">{t('nav.pricing')}</Link>
+                <Link to="/contact">{t('nav.contact')}</Link>
               </div>
-              <div className="hidden lg:flex items-center gap-3 writing-vertical font-accent text-xs font-semibold uppercase tracking-[0.22em] text-white/90 select-none">
-                <span className="w-2.5 h-2.5 bg-brand-accent inline-block shrink-0" />
-                <span>{t('footer.verticalLine1')} {t('footer.verticalLine2')}</span>
+              <div>
+                <h3>{t('footer.markets')}</h3>
+                <Link to={MARKETS.france.path}>{t('market.france.nav')}</Link>
+                <Link to={MARKETS.tunisie.path}>{t('market.tunisie.nav')}</Link>
               </div>
-            </div>
-
-            {/* Center-Left CTA Headline + Brush Stroke */}
-            <div className="lg:col-span-5 space-y-6">
-              <h2 className="cover-logo">
-                <span>{t('footer.ctaHeadline')}</span>
-              </h2>
-
-              <p className="manga-head-desc text-brand-ink">
-                {t('footer.ctaSub')}
-              </p>
-
-              <div className="pt-2">
-                <Link
-                  to="/contact"
-                  className="btn-lime-dark px-8 py-3.5 text-xs font-accent font-semibold uppercase tracking-[0.18em]"
-                >
-                  {t('nav.startProject')}
-                </Link>
+              <div>
+                <h3>{t('footer.contactTitle')}</h3>
+                <OutLink label={SITE_EMAIL} href={`mailto:${SITE_EMAIL}`} />
+                {WHATSAPP_NUMBER && <OutLink label="WhatsApp" href={`https://wa.me/${WHATSAPP_NUMBER}`} external />}
+                <OutLink label="Instagram" href={SOCIAL_URLS.instagram} external />
               </div>
             </div>
 
-            {/* Contact & Links Stack */}
-            <div className="lg:col-span-3 space-y-4">
-              <span className="font-accent text-xs font-semibold uppercase tracking-[0.22em] text-white block mb-4">
-                {t('footer.contactTitle')}
-              </span>
-              <div className="flex flex-col gap-3">
-                <FooterBadgeRow icon="mail" label={SITE_EMAIL.toUpperCase()} href={`mailto:${SITE_EMAIL}`} />
-                {WHATSAPP_NUMBER && (
-                  <FooterBadgeRow icon="chat" label="WHATSAPP" href={`https://wa.me/${WHATSAPP_NUMBER}`} external />
-                )}
-                <FooterRouteBadgeRow icon="layers" label={t('nav.services').toUpperCase()} to="/services" />
-                <FooterRouteBadgeRow icon="sell" label={t('nav.pricing').toUpperCase()} to="/pricing" />
-                <FooterRouteBadgeRow icon="location_on" label={t('market.france.nav').toUpperCase()} to={MARKETS.france.path} />
-                <FooterRouteBadgeRow icon="location_on" label={t('market.tunisie.nav').toUpperCase()} to={MARKETS.tunisie.path} />
-                <FooterBadgeRow icon="photo_camera" label="INSTAGRAM" href={SOCIAL_URLS.instagram} external />
-              </div>
+            <div className="foot-legal">
+              <p>{t('footer.copyright')}</p>
+              <button type="button" onClick={() => setLegalModal('privacy')}>{t('footer.privacy')}</button>
+              <button type="button" onClick={() => setLegalModal('terms')}>{t('footer.terms')}</button>
             </div>
           </div>
-
-          <div className="pt-7 max-sm:pe-[45%] flex flex-col xl:flex-row items-start xl:items-center gap-4 xl:gap-10 text-[11px] font-accent uppercase tracking-[0.14em] text-white/80">
-            <p>{t('footer.copyright')}</p>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              <button
-                type="button"
-                onClick={() => setLegalModal('privacy')}
-                className="hover:text-brand-accent transition-colors uppercase"
-              >
-                {t('footer.privacy')}
-              </button>
-              <button
-                type="button"
-                onClick={() => setLegalModal('terms')}
-                className="hover:text-brand-accent transition-colors uppercase"
-              >
-                {t('footer.terms')}
-              </button>
-            </div>
-          </div>
+        </div>
+        <div aria-hidden="true" className="foot-art">
+          <img src="/manga/footer-girl.webp" alt="" width={588} height={1098} loading="lazy" className="manga-foot-girl" />
         </div>
       </footer>
 
@@ -196,10 +157,10 @@ export default function Layout() {
                 transition={{ duration: 0.22, ease: EASE_EXPO }}
                 className="manga bg-brand-bg w-full max-w-lg card-elevation-lg p-8 md:p-10 pointer-events-auto relative"
               >
-                <span className="inline-block px-3 py-1 bg-brand-accent text-brand-ink border border-brand-ink font-accent text-[10px] font-bold uppercase tracking-[0.2em] mb-4">
+                <span className="inline-block px-3 py-1 bg-brand-accent text-brand-ink border border-brand-ink font-accent text-sm font-bold mb-4">
                   AAPIT
                 </span>
-                <h2 id="legal-modal-title" className="text-xl sm:text-3xl font-display uppercase text-brand-ink mb-4">
+                <h2 id="legal-modal-title" className="text-xl sm:text-3xl font-display text-brand-ink mb-4">
                   {legalModal === 'privacy' ? t('legal.privacyTitle') : t('legal.termsTitle')}
                 </h2>
                 <p className="font-sans text-sm text-brand-secondary leading-relaxed mb-8">
@@ -208,7 +169,7 @@ export default function Layout() {
                 <button
                   type="button"
                   onClick={() => setLegalModal(null)}
-                  className="btn-lime px-6 py-3 text-xs font-accent font-semibold uppercase tracking-[0.16em]"
+                  className="btn-lime px-6 py-3 text-sm font-accent font-semibold"
                 >
                   {t('legal.close')}
                 </button>
@@ -278,43 +239,16 @@ function NavLink({ to, label }: { key?: React.Key; to: string; label: string }) 
   return <Link to={to} aria-current={active ? 'page' : undefined} className="bar-link">{label}</Link>;
 }
 
-function FooterBadgeRow({
-  icon,
-  label,
-  href,
-  external = false
-}: {
-  icon: string;
-  label: string;
-  href: string;
-  external?: boolean;
-}) {
+function OutLink({ label, href, external = false }: { label: string; href: string; external?: boolean }) {
   return (
     <a
       href={href}
+      dir="ltr"
       target={external ? '_blank' : undefined}
       rel={external ? 'noopener noreferrer' : undefined}
       onClick={() => trackEvent('outbound_click', { destination: href, label })}
-      className="flex items-center gap-3 group w-fit focus-visible:outline-brand-accent"
     >
-      <span className="material-symbols-outlined text-[18px] text-white/80 group-hover:text-brand-accent transition-colors duration-200">{icon}</span>
-      <span className="font-accent text-xs font-medium tracking-[0.12em] text-white/80 group-hover:text-brand-accent group-hover:translate-x-0.5 transition-all duration-200">
-        {label}
-      </span>
+      {label}
     </a>
-  );
-}
-
-function FooterRouteBadgeRow({ icon, label, to }: { icon: string; label: string; to: string }) {
-  return (
-    <Link
-      to={to}
-      className="flex items-center gap-3 group w-fit focus-visible:outline-brand-accent"
-    >
-      <span className="material-symbols-outlined text-[18px] text-white/80 group-hover:text-brand-accent transition-colors duration-200">{icon}</span>
-      <span className="font-accent text-xs font-medium tracking-[0.12em] text-white/80 group-hover:text-brand-accent group-hover:translate-x-0.5 transition-all duration-200">
-        {label}
-      </span>
-    </Link>
   );
 }

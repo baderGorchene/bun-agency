@@ -5,8 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { trackEvent } from '../lib/analytics';
 import { PAGES } from './MangaPages';
 import { withPhone } from '../lib/images';
-
-const BARS = [3, 1, 2, 1, 4, 2, 1, 3, 1, 1, 4, 2, 2, 1, 3, 1, 2, 4, 1, 2];
+import { PRICES, formatPrice } from '../data/prices';
 
 const LAST = PAGES.length - 1;
 /** Scroll distance for sliding one page, in % of the screen height. */
@@ -105,49 +104,44 @@ export default function MangaCover() {
         onPointerMove={move}
         onPointerLeave={() => { px.set(0); py.set(0); }}
       >
-        <div aria-hidden="true" className="absolute inset-0 rtl:-scale-x-100 pointer-events-none">
-          <img {...withPhone('/manga/cover-girl.webp')} alt="" width={820} height={1050} fetchPriority="high" className="cover-figure cover-girl" />
+        <div aria-hidden="true" className="cover-art">
+          <div className="cover-panel" />
+          <img {...withPhone('/manga/cover-girl.webp')} alt="" width={820} height={1050} fetchPriority="high" className="cover-girl" />
         </div>
 
-        <p className="cover-badge">
-          <img src="/manga/logo-small.webp" alt="" width={512} height={512} />
-          <strong>AAPIT COMICS</strong>
-          <span>{t('home.cover.chapter')}</span>
-        </p>
-
         <div className="cover-copy">
+          <p className="manga-tag">{t('home.cover.chapter')}</p>
           <h1 className="cover-logo">
-            <span className="cover-logo-top">
-              <span className="block md:inline">{t('home.hero.line1')}</span>{' '}
-              <span className="block md:inline">{t('home.hero.line2')}</span>
-            </span>{' '}
-            <span className="cover-logo-main">{t('home.hero.line3')}</span>
+            <span className="cover-logo-top">{t('home.hero.line1')}</span>{' '}
+            <span className="cover-logo-main">{t('home.hero.line2')}</span>{' '}
+            <span className="cover-logo-top">{t('home.hero.line3')}</span>
           </h1>
           <p className="cover-sub">{t('home.hero.valueProp')}</p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className="cover-actions">
             <Link
               to="/contact"
               onClick={() => trackEvent('booking_click', { source: 'hero' })}
-              className="btn-lime px-5 md:px-7 py-3 text-sm font-bold"
+              className="btn-lime px-7 py-3.5 font-bold"
             >
               {t('home.cover.cta')}
             </Link>
-            <a href="#chapter-1" onClick={readChapter} className="btn-invert px-5 md:px-7 py-3 text-sm font-bold">
+            <a href="#chapter-1" onClick={readChapter} className="btn-invert cover-read px-7 py-3.5 font-bold">
               {t('home.cover.read')}
+              <span aria-hidden="true" className="material-symbols-outlined rtl:-scale-x-100 text-xl">arrow_forward</span>
             </a>
+            <Link to="/pricing" className="cover-price">{t('home.cover.price')}</Link>
           </div>
         </div>
 
-        <Link to="/pricing" className="cover-price">
-          <span aria-hidden="true" className="flex h-8 mb-1 gap-[2px]">
-            {BARS.map((w, i) => <span key={i} className="bg-brand-ink" style={{ width: w * 1.5 }} />)}
-          </span>
-          {t('home.cover.price')}
-        </Link>
-        <p className="cover-credit">
-          <span>{t('home.cover.credit')}</span>
-          AAPIT
-        </p>
+        <dl className="cover-facts">
+          {[
+            [t('home.cover.from'), formatPrice(PRICES.websites, i18n.language).main],
+            [t('home.cover.time'), t('svc.websites.time')],
+            [t('home.cover.langs'), t('home.cover.langsCount')],
+          ].map(([label, value]) => (
+            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+          ))}
+        </dl>
       </motion.div>
 
       <div ref={trackRef} className="reader-track" style={{ '--scroll': SLIDE * LAST } as React.CSSProperties}>

@@ -8,8 +8,8 @@ import SeoHead from '../components/SeoHead';
 import { PLANS, SERVICES } from '../data/site';
 import { MONTHLY, PRICES, formatPrice, type PriceId } from '../data/prices';
 import { buildBreadcrumbSchema, buildFaqSchema } from '../lib/schema';
-import { ArtPanel, MangaHead, PanelArt } from '../components/MangaParts';
-import { EASE_EXPO, SPRING_PARALLAX, staggerContainer, fadeUpItem } from '../lib/motion';
+import { MangaHead, PanelArt } from '../components/MangaParts';
+import { EASE_EXPO, SPRING_PARALLAX } from '../lib/motion';
 
 /** Drawing on each pack. */
 const PLAN_ART = { launch: 'method-4', growth: 'video-creation', autopilot: 'automation' } as const;
@@ -81,115 +81,61 @@ export default function Pricing() {
         planDetails={activePlan}
       />
 
-      <MangaHead lines={[t('pricing.title1'), t('pricing.title2')]} desc={t('pricing.desc')} label={t('pricing.label')}>
-        <ArtPanel caption={t('home.method.2')} className="manga-head-art"><PanelArt name="method-2" focus="50% 20%" loading="eager" /></ArtPanel>
-      </MangaHead>
+      <MangaHead lines={[t('pricing.title1'), t('pricing.title2')]} desc={t('pricing.desc')} />
 
-      <div className="max-w-7xl mx-auto px-6 py-16 md:py-24 md:px-12 relative z-10">
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-8%' }}
-          className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-24"
-        >
+      <div className="max-w-7xl mx-auto px-6 pb-16 md:pb-24 md:px-12 relative z-10">
+        <div className="plans mb-24">
           {plans.map((p) => (
-            <motion.div
-              key={p.id}
-              variants={fadeUpItem}
-              className={`px-7 pb-8 flex flex-col group transition-transform duration-200 hover:-translate-y-1 relative overflow-hidden ${
-                p.highlight
-                  ? 'bg-brand-ink text-white card-elevation-accent paper-ink-grain'
-                  : 'bg-brand-surface text-brand-ink card-elevation-md'
-              }`}
-            >
-              <ArtPanel className="plan-art"><PanelArt name={PLAN_ART[p.id]} /></ArtPanel>
-              <div className="relative z-10 flex-1 flex flex-col">
-                <div className={`mb-8 border-b pb-8 ${p.highlight ? 'border-white/15' : 'border-brand-ink/15'}`}>
-                  <div className="flex justify-between items-center mb-6 gap-2">
-                    <span
-                      className={`font-accent text-[10px] uppercase tracking-[0.18em] font-bold border px-3 py-1.5 inline-block ${
-                        p.highlight
-                          ? 'border-brand-accent bg-brand-accent text-brand-ink'
-                          : 'border-brand-ink text-brand-ink bg-brand-bg'
-                      }`}
-                    >
-                      {t(`plan.${p.id}.tier`)}
-                    </span>
-                    <span className={`font-accent text-[11px] font-bold uppercase tracking-[0.12em] px-2.5 py-1 border ${
-                      p.highlight ? 'border-white/25 text-brand-accent' : 'border-brand-ink/25 text-brand-ink bg-brand-bg'
-                    }`}>
-                      {t(`plan.${p.id}.time`)}
-                    </span>
-                  </div>
-
-                  <h2 className="text-2xl lg:text-3xl mb-4 font-display uppercase break-words">{p.title}</h2>
-
-                  <div className="mb-4">
-                    <span className={`font-accent text-[10px] uppercase tracking-[0.16em] block mb-1 ${p.highlight ? 'text-white/60' : 'text-brand-secondary'}`}>
-                      {t('ui.startingAt')}
-                    </span>
-                    <div className={`text-3xl font-display ${p.highlight ? 'text-brand-accent' : 'text-brand-ink'}`}>
-                      {p.price.main}
-                    </div>
-                    <span className={`font-sans text-sm ${p.highlight ? 'text-white/75' : 'text-brand-secondary'}`}>
-                      {p.price.other}
-                    </span>
-                  </div>
-
-                  <p className={`font-sans text-sm ${p.highlight ? 'text-white/75' : 'text-brand-secondary'}`}>
-                    {t(`plan.${p.id}.subtitle`)}
-                  </p>
+            <article key={p.id} className={`plan ${p.highlight ? 'plan-hot' : ''}`}>
+              <div className="plan-art"><PanelArt name={PLAN_ART[p.id]} loading="eager" /></div>
+              <div className="plan-copy">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                  <h2>{p.title}</h2>
+                  <span className="font-accent text-base font-bold">{t(`plan.${p.id}.time`)}</span>
                 </div>
-
-                <ul className="flex-grow flex flex-col gap-3.5 mb-10">
-                  {p.features.map((f, fi) => (
-                    <li key={fi} className="flex items-start gap-3 font-sans text-sm font-medium leading-relaxed">
-                      <span
-                        className={`w-2 h-2 mt-1.5 shrink-0 ${
-                          p.highlight ? 'bg-brand-accent' : 'bg-brand-accent border border-brand-ink'
-                        }`}
-                      />
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-
+                <p className="plan-sub">{t(`plan.${p.id}.subtitle`)}</p>
+                <p>
+                  <span className="block">{t('ui.startingAt')}</span>
+                  <span className="big-price">{formatPrice(PRICES[p.id], i18n.language).main}</span>
+                  {MONTHLY.includes(p.id) && <span className="font-bold"> {t('ui.perMonth')}</span>}
+                  <span className="block font-medium">{p.price.other}</span>
+                </p>
                 <button
                   type="button"
                   onClick={() => openModal({ title: p.title, price: `${t('ui.startingAt')} ${p.price.main}`, features: p.features })}
-                  className={`w-full py-4 text-xs font-accent font-semibold uppercase tracking-[0.2em] text-center ${
-                    p.highlight ? 'btn-lime-dark' : 'btn-invert'
-                  }`}
+                  className={`w-full py-3.5 text-base font-bold ${p.highlight ? 'btn-lime-dark' : 'btn-invert'}`}
                 >
                   {t('pricing.startProject')}
                 </button>
+                <ul className="ticks mt-2">
+                  {p.features.map((feature) => <li key={feature}>{feature}</li>)}
+                </ul>
               </div>
-            </motion.div>
+            </article>
           ))}
-        </motion.div>
+        </div>
 
         {/* One table with every price: easy to compare, and easy for search and AI tools to quote */}
         <section className="mb-24">
-          <h2 className="text-3xl md:text-5xl font-display uppercase text-brand-ink mb-8">{t('pricing.tableTitle')}</h2>
-          <div className="overflow-x-auto bg-brand-surface card-elevation-sm">
+          <h2 className="text-3xl md:text-5xl font-display text-brand-ink mb-8">{t('pricing.tableTitle')}</h2>
+          <div className="overflow-x-auto bg-white border-4 border-brand-ink">
             <table className="w-full text-start font-sans text-sm md:text-base">
-              <thead className="bg-brand-ink text-white font-accent text-xs uppercase tracking-[0.14em]">
+              <thead className="bg-brand-ink text-white font-accent text-base">
                 <tr>
                   {[t('ui.service'), t('pricing.tablePrice'), t('ui.timeline')].map((label) => (
                     <th key={label} scope="col" className="text-start p-4 md:px-6">{label}</th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-brand-ink/15">
+              <tbody className="divide-y-2 divide-brand-ink">
                 {SERVICES.map((s) => (
                   <tr key={s.slug}>
                     <th scope="row" className="text-start p-4 md:px-6 font-bold">
                       <Link to={`/services/${s.slug}`} className="hover:underline">{t(`svc.${s.slug}.title`)}</Link>
                     </th>
                     <td className="p-4 md:px-6">
-                      <span className="whitespace-nowrap font-bold">{priceOf(s.slug).main}</span>{' '}
-                      <span className="whitespace-nowrap text-brand-secondary">({priceOf(s.slug).other})</span>
+                      <span className="whitespace-nowrap font-display text-2xl me-1">{priceOf(s.slug).main}</span>{' '}
+                      <span className="whitespace-nowrap text-brand-secondary">{priceOf(s.slug).other}</span>
                     </td>
                     <td className="p-4 md:px-6 text-brand-secondary">{t(`svc.${s.slug}.time`)}</td>
                   </tr>
@@ -204,10 +150,10 @@ export default function Pricing() {
         <section ref={customRef} className="mb-24 bg-brand-surface overflow-hidden relative card-elevation-md">
           <div className="relative z-10 flex flex-col lg:flex-row">
             <div className="flex-1 p-9 md:p-14 border-b-2 lg:border-b-0 lg:border-e-2 border-brand-ink">
-              <span className="inline-block px-3 py-1 bg-brand-accent text-brand-ink border border-brand-ink font-accent text-[10px] font-bold uppercase tracking-[0.2em] mb-4">
+              <span className="inline-block px-3 py-1 bg-brand-accent text-brand-ink border border-brand-ink font-accent text-sm font-bold mb-4">
                 {t('pricing.custom.eyebrow')}
               </span>
-              <h2 className="text-3xl md:text-5xl font-display uppercase text-brand-ink mb-4">
+              <h2 className="text-3xl md:text-5xl font-display text-brand-ink mb-4">
                 {t('pricing.custom.title')}
               </h2>
               <p className="font-sans text-brand-secondary text-base mb-9">
@@ -231,7 +177,7 @@ export default function Pricing() {
                       }`}
                     >
                       <div>
-                        <span className="font-accent text-xs font-bold uppercase tracking-wider block">
+                        <span className="font-accent text-sm font-bold block">
                           {t(`svc.${slug}.title`)}
                         </span>
                         <span className={`font-sans text-xs mt-1 block ${selected ? 'text-brand-accent font-semibold' : 'text-brand-secondary'}`}>
@@ -268,7 +214,7 @@ export default function Pricing() {
                 className="absolute top-0 end-4 w-28 md:w-32 h-auto object-contain pointer-events-none select-none z-10 will-change-transform"
               />
               <div className="relative z-20">
-                <span className="font-accent text-xs font-bold uppercase tracking-[0.2em] text-brand-secondary block mb-7 pe-28 max-w-[220px]">
+                <span className="font-accent text-sm font-bold text-brand-secondary block mb-7 pe-28 max-w-[220px]">
                   {t('pricing.custom.total')}
                 </span>
                 <AnimatePresence mode="wait">
@@ -299,7 +245,7 @@ export default function Pricing() {
                     features: selectedFeatures.map((id) => t(`svc.${id}.title`)),
                   })
                 }
-                className={`btn-lime w-full py-5 text-xs font-accent font-semibold uppercase tracking-[0.18em] text-center relative z-20 ${
+                className={`btn-lime w-full py-5 text-sm font-accent font-semibold text-center relative z-20 ${
                   selectedFeatures.length === 0 ? 'opacity-45 pointer-events-none' : ''
                 }`}
               >
@@ -318,10 +264,10 @@ export default function Pricing() {
         <section className="flex flex-col lg:flex-row bg-brand-surface overflow-hidden card-elevation-md">
           <div className="flex-[1.5] p-10 md:p-16 relative">
             <div className="relative z-10">
-              <span className="inline-block px-3 py-1 bg-brand-accent text-brand-ink border border-brand-ink font-accent text-[10px] font-bold uppercase tracking-[0.2em] mb-6">
+              <span className="inline-block px-3 py-1 bg-brand-accent text-brand-ink border border-brand-ink font-accent text-sm font-bold mb-6">
                 {t('pricing.tailored.label')}
               </span>
-              <h2 className="text-4xl md:text-6xl mb-6 font-display uppercase text-brand-ink">
+              <h2 className="text-4xl md:text-6xl mb-6 font-display text-brand-ink">
                 {t('pricing.tailored.title')}
               </h2>
               <p className="font-sans text-brand-secondary text-lg mb-10 max-w-xl leading-relaxed">
@@ -329,7 +275,7 @@ export default function Pricing() {
               </p>
               <Link
                 to="/contact?service=full-package"
-                className="btn-lime px-10 py-5 text-xs font-accent font-semibold uppercase tracking-[0.18em]"
+                className="btn-lime px-10 py-5 text-sm font-accent font-semibold"
               >
                 {t('pricing.tailored.btn')}
               </Link>
@@ -338,7 +284,7 @@ export default function Pricing() {
           <div className="flex-1 p-10 md:p-16 bg-brand-ink text-white relative overflow-hidden paper-ink-grain">
             <div className="bg-grid-dark absolute inset-0 pointer-events-none" />
             <div className="relative z-10">
-              <h3 className="text-sm mb-8 font-accent font-bold uppercase tracking-[0.2em] text-brand-accent border-b border-white/15 pb-4">
+              <h3 className="text-sm mb-8 font-accent font-bold text-brand-accent border-b border-white/15 pb-4">
                 {t('pricing.advanced.title')}
               </h3>
               <ul className="flex flex-col gap-5">
