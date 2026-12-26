@@ -61,7 +61,6 @@ export default function Services() {
             >
               <ArtPanel caption={t(taglineKey(s.slug))}>
                 <PanelArt name={s.slug} />
-                <span aria-hidden="true" className="step-number">{i + 1}</span>
               </ArtPanel>
 
               <div>
@@ -100,6 +99,9 @@ export default function Services() {
                   </Link>
                 </div>
               </div>
+
+              {/* Page number, as at the foot of a manga page */}
+              <p aria-hidden="true" className="pt-5 pb-3 text-center font-display text-lg leading-none text-brand-ink">{i + 1}</p>
             </motion.article>
           ))}
         </motion.div>

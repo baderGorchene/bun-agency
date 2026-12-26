@@ -588,7 +588,6 @@
   .art-clip { background: var(--color-ink); }
   .art-inner { bottom: 4px; }
   .manga-card:nth-child(even) :is(.art-clip, .art-inner) { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 86%); }
-  .art-panel .step-number { top: 0.8rem; inset-inline-end: 1rem; font-size: 3.4rem; }
   .art-caption { bottom: -0.3rem; inset-inline-start: 1rem; margin: 0; max-width: calc(100% - 2rem); font-size: 1.05rem; }
   .manga-head-art :is(.art-clip, .art-inner) { clip-path: polygon(6% 0, 100% 4%, 95% 100%, 0 95%); }
   .manga-head-art .art-inner { inset: 4px; }
