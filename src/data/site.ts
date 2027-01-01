@@ -3,7 +3,6 @@ import type { PriceId } from './prices';
 export const SITE_URL = 'https://www.aapit.com';
 export const SITE_NAME = 'Aapit';
 export const SITE_EMAIL = 'hello@aapit.com';
-export const SITE_LASTMOD = '2026-12-25';
 
 /** International format, digits only, e.g. '21612345678'. WhatsApp stays hidden while this is empty. */
 export const WHATSAPP_NUMBER: string = '21627152129';

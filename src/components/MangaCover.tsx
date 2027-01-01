@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { Link } from 'react-router';
-import { motion, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
+import { useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
+import * as m from 'motion/react-m';
 import { useTranslation } from 'react-i18next';
 import { trackEvent } from '../lib/analytics';
 import { PAGES } from './MangaPages';
@@ -99,31 +100,34 @@ export default function MangaCover() {
 
   return (
     <section>
-      <motion.div
+      <m.div
         className="cover-page"
         style={{ '--px': px, '--py': py } as React.CSSProperties}
         onPointerMove={move}
         onPointerLeave={() => { px.set(0); py.set(0); }}
       >
         <div aria-hidden="true" className="absolute inset-0 rtl:-scale-x-100 pointer-events-none">
-          <img {...withPhone('/manga/cover-girl.webp')} alt="" width={820} height={1050} fetchPriority="high" className="cover-figure cover-girl" />
+          <img {...withPhone('cover-girl')} alt="" fetchPriority="high" className="cover-figure cover-girl" />
         </div>
 
         <p className="cover-badge">
-          <img src="/manga/logo-small.webp" alt="" width={512} height={512} />
+          <img src="/manga/logo-small.webp" alt="" width={288} height={288} />
           <strong>AAPIT COMICS</strong>
           <span>{t('home.cover.chapter')}</span>
         </p>
 
         <div className="cover-copy">
-          <h1 className="cover-logo">
+          <p className="cover-logo">
             <span className="cover-logo-top">
               <span className="block md:inline">{t('home.hero.line1')}</span>{' '}
               <span className="block md:inline">{t('home.hero.line2')}</span>
             </span>{' '}
             <span className="cover-logo-main">{t('home.hero.line3')}</span>
-          </h1>
-          <p className="cover-sub">{t('home.hero.valueProp')}</p>
+          </p>
+          <div className="cover-sub">
+            <h1>{t('home.h1')}</h1>
+            <p>{t('home.hero.valueProp')}</p>
+          </div>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
               to="/contact"
@@ -148,7 +152,9 @@ export default function MangaCover() {
           <span>{t('home.cover.credit')}</span>
           AAPIT
         </p>
-      </motion.div>
+      </m.div>
+
+      <p className="cover-answer"><span>{t('home.answer')}</span></p>
 
       <div ref={trackRef} className="reader-track" style={{ '--scroll': SLIDE * LAST } as React.CSSProperties}>
         <div
@@ -157,7 +163,7 @@ export default function MangaCover() {
           onTouchEnd={swipeEnd}
         >
           <div className="reader">
-            <motion.div ref={stripRef} id="chapter-1" className="strip" style={{ '--slide': slide } as React.CSSProperties}>
+            <m.div ref={stripRef} id="chapter-1" className="strip" style={{ '--slide': slide } as React.CSSProperties}>
               {SHEETS.map((sheet, i) => (
                 <div
                   key={i}
@@ -168,7 +174,7 @@ export default function MangaCover() {
                   {sheet}
                 </div>
               ))}
-            </motion.div>
+            </m.div>
           </div>
 
           <nav aria-label={t('home.cover.chapter')} className="reader-bar">
@@ -177,7 +183,7 @@ export default function MangaCover() {
             </button>
             <div className="reader-progress">
               <p><b>{t(PAGES[current].name)}</b> <span dir="ltr">{current + 1}/{PAGES.length}</span></p>
-              <span aria-hidden="true"><motion.i style={{ scaleX: progress }} /></span>
+              <span aria-hidden="true"><m.i style={{ scaleX: progress }} /></span>
             </div>
             <button type="button" aria-label={t('home.reader.next')} disabled={current === LAST} onClick={() => goTo(current + 1)}>
               <span aria-hidden="true" className="material-symbols-outlined rtl:-scale-x-100">arrow_forward</span>

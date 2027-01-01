@@ -4,7 +4,7 @@ import SeoHead from '../components/SeoHead';
 import FaqSection from '../components/FaqSection';
 import { MARKETS, SERVICES, type MarketId } from '../data/site';
 import { MONTHLY, PRICES, formatPrice } from '../data/prices';
-import { buildBreadcrumbSchema, buildFaqSchema, buildServiceSchema } from '../lib/schema';
+import { buildBreadcrumbSchema, buildFaqSchema, buildOfferCatalogSchema } from '../lib/schema';
 import { trackEvent } from '../lib/analytics';
 import { ArtPanel, MangaHead, PanelArt } from '../components/MangaParts';
 
@@ -27,7 +27,7 @@ export default function Market({ id }: { id: MarketId }) {
         description={t(`seo.${id}.desc`)}
         path={path}
         schema={[
-          buildServiceSchema('websites', name, t(`seo.${id}.desc`), path),
+          buildOfferCatalogSchema(name, path, id),
           buildFaqSchema(faqItems),
           buildBreadcrumbSchema([
             { name: t('nav.home'), path: '/' },

@@ -10,8 +10,17 @@ const FOCUS: Record<string, string> = {
   'method-1': '4% 55%', 'method-2': '14% 40%', 'method-3': '55% 65%', 'method-4': '8% 15%',
 };
 
-export function PanelArt({ name, focus = FOCUS[name], loading = 'lazy' }: { name: string; focus?: string; loading?: 'lazy' | 'eager' }) {
-  return <img {...withPhone(`/manga/${name}.webp`)} alt="" width={1152} height={864} loading={loading} decoding="async" className="panel-art drift" style={{ objectPosition: focus }} />;
+interface PanelArtProps {
+  name: string;
+  /** Describes the drawing by default. Pass "" where the text beside it already says the same. */
+  alt?: string;
+  focus?: string;
+  loading?: 'lazy' | 'eager';
+}
+
+export function PanelArt({ name, alt, focus = FOCUS[name], loading = 'lazy' }: PanelArtProps) {
+  const { t } = useTranslation();
+  return <img {...withPhone(name)} alt={alt ?? t(`alt.${name}`)} loading={loading} decoding="async" className="panel-art drift" style={{ objectPosition: focus }} />;
 }
 
 /** Locale key of a service's catchphrase. */
@@ -59,7 +68,7 @@ export function MangaHead({ label, lines, desc, under, children }: MangaHeadProp
       <div className="manga-head-grid">
         <div className="manga-head-copy">
           {label && <div className="manga-tag">{label}</div>}
-          <h1 className="cover-logo">
+          <h1 className={`cover-logo ${lines.join(' ').length > 30 ? 'is-long' : ''}`}>
             {lines.map((line, i) => <React.Fragment key={line}>{i > 0 && ' '}<span>{line}</span></React.Fragment>)}
           </h1>
           <p className="manga-head-desc">{desc}</p>

@@ -107,8 +107,6 @@ function Sheet({ layout, title, over, children }: { layout: Layout; title?: stri
   );
 }
 
-const CAFE = { ...withPhone('/manga/cover-back.webp'), alt: '', width: 864, height: 616, loading: 'lazy' as const };
-const GIRL = { src: '/manga/cover-heroine.webp', alt: '', width: 580, height: 1112, loading: 'lazy' as const };
 const FILLS = ['fill-black', 'fill-white', 'fill-white', 'fill-red'];
 
 function StoryPage() {
@@ -120,20 +118,20 @@ function StoryPage() {
       over={<span aria-hidden="true" className="sfx">カッ</span>}
     >
       <div className="fill-black">
-        <img {...CAFE} className="panel-art panel-street" />
+        <img {...withPhone('cover-back')} alt={t('alt.cover-back')} loading="lazy" className="panel-art panel-street" />
         <h2 className="narration top-0 start-0">{t('home.story.caption')}</h2>
       </div>
       <div className="fill-white">
-        <img {...withPhone('/manga/cafe-empty.webp')} alt="" width={1344} height={756} loading="lazy" className="panel-art panel-passers" />
+        <img {...withPhone('cafe-empty')} alt={t('alt.cafe-empty')} loading="lazy" className="panel-art panel-passers" />
         <p className="bubble bubble-low">{t('home.story.passer')}</p>
       </div>
       <div className="fill-dots">
-        <img {...withPhone('/manga/owner-worried.webp')} alt="" width={720} height={854} loading="lazy" className="panel-art panel-owner" />
+        <img {...withPhone('owner-worried')} alt={t('alt.owner-worried')} loading="lazy" className="panel-art panel-owner" />
         <p className="bubble bubble-small">{t('home.story.owner')}</p>
       </div>
-      <div className="bg-white"><img {...GIRL} className="panel-art panel-eyes" /></div>
+      <div className="bg-white"><img src="/manga/cover-heroine.webp" alt={t('alt.cover-heroine')} width={580} height={1112} loading="lazy" className="panel-art panel-eyes" /></div>
       <div className="fill-burst">
-        <img {...withPhone('/manga/heroine-arrives.webp')} alt={t('ui.mascotAlt')} width={760} height={932} loading="lazy" className="panel-girl" />
+        <img {...withPhone('heroine-arrives')} alt={t('ui.mascotAlt')} loading="lazy" className="panel-girl" />
         <p className="bubble bubble-shout">{t('home.story.found')}</p>
         <p className="narration narration-small bottom-0 start-0">{t('home.desc')}</p>
       </div>
@@ -160,7 +158,7 @@ function Technique({ service, fill }: { key?: React.Key; service: ServiceDefinit
   const price = formatPrice(PRICES[service.slug], i18n.language).main + (MONTHLY.includes(service.slug) ? t('ui.perMonth') : '');
   return (
     <Link to={`/services/${service.slug}`} className="technique">
-      <PanelArt name={service.slug} />
+      <PanelArt name={service.slug} alt="" />
       <div className={`technique-box ${fill}`}>
         <span className="technique-name">{t(`svc.${service.slug}.title`)}</span>
         <h3 className="panel-heading">{t(`home.tech.${service.slug}`)}</h3>
@@ -241,8 +239,8 @@ function LastPage() {
 export const PAGES: { name: string; Page: () => React.ReactElement }[] = [
   { name: 'home.reader.problem', Page: StoryPage },
   { name: 'svc.websites.title', Page: WebsitePage },
-  { name: 'home.bento.servicesTitle', Page: () => <ServicesPage from={1} to={5} layout={FOUR} title={useTranslation().t('home.bento.servicesTitle')} /> },
-  { name: 'home.bento.servicesTitle', Page: () => <ServicesPage from={5} to={8} layout={THREE} title={useTranslation().t('home.bento.servicesTitle')} /> },
+  { name: 'home.services.growth', Page: () => <ServicesPage from={1} to={5} layout={FOUR} title={useTranslation().t('home.services.growth')} /> },
+  { name: 'home.services.brand', Page: () => <ServicesPage from={5} to={8} layout={THREE} title={useTranslation().t('home.services.brand')} /> },
   { name: 'home.process.label', Page: MethodPage },
   { name: 'nav.pricing', Page: PricePage },
   { name: 'home.end.title', Page: LastPage },

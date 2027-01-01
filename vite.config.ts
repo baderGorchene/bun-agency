@@ -6,6 +6,8 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   return {
     plugins: [react(), tailwindcss()],
+    // Tells scripts/generate-seo-assets.mjs which files each page needs; the script then deletes it.
+    build: { manifest: true },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

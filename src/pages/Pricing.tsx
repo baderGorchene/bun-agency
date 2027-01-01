@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform, useSpring, useReducedMotion } from 'motion/react';
+import { AnimatePresence, useScroll, useTransform, useSpring, useReducedMotion } from 'motion/react';
+import * as m from 'motion/react-m';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import QuoteModal from '../components/QuoteModal';
@@ -7,7 +8,7 @@ import FaqSection from '../components/FaqSection';
 import SeoHead from '../components/SeoHead';
 import { PLANS, SERVICES } from '../data/site';
 import { MONTHLY, PRICES, formatPrice, type PriceId } from '../data/prices';
-import { buildBreadcrumbSchema, buildFaqSchema } from '../lib/schema';
+import { buildBreadcrumbSchema, buildFaqSchema, buildOfferCatalogSchema } from '../lib/schema';
 import { ArtPanel, MangaHead, PanelArt } from '../components/MangaParts';
 import { EASE_EXPO, SPRING_PARALLAX, staggerContainer, fadeUpItem } from '../lib/motion';
 
@@ -68,6 +69,7 @@ export default function Pricing() {
         description={t('seo.pricing.desc')}
         path="/pricing"
         schema={[
+          buildOfferCatalogSchema(t('pricing.h1'), '/pricing'),
           buildFaqSchema(faqItems),
           buildBreadcrumbSchema([
             { name: t('nav.home'), path: '/' },
@@ -81,12 +83,12 @@ export default function Pricing() {
         planDetails={activePlan}
       />
 
-      <MangaHead lines={[t('pricing.title1'), t('pricing.title2')]} desc={t('pricing.desc')} label={t('pricing.label')}>
+      <MangaHead lines={[t('pricing.h1')]} desc={t('pricing.desc')} label={`${t('pricing.title1')} ${t('pricing.title2')}`}>
         <ArtPanel caption={t('home.method.2')} className="manga-head-art"><PanelArt name="method-2" focus="50% 20%" loading="eager" /></ArtPanel>
       </MangaHead>
 
       <div className="max-w-7xl mx-auto px-6 py-16 md:py-24 md:px-12 relative z-10">
-        <motion.div
+        <m.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
@@ -94,7 +96,7 @@ export default function Pricing() {
           className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-24"
         >
           {plans.map((p) => (
-            <motion.div
+            <m.div
               key={p.id}
               variants={fadeUpItem}
               className={`px-7 pb-8 flex flex-col group transition-transform duration-200 hover:-translate-y-1 relative overflow-hidden ${
@@ -103,7 +105,7 @@ export default function Pricing() {
                   : 'bg-brand-surface text-brand-ink card-elevation-md'
               }`}
             >
-              <ArtPanel className="plan-art"><PanelArt name={PLAN_ART[p.id]} /></ArtPanel>
+              <ArtPanel className="plan-art"><PanelArt name={PLAN_ART[p.id]} alt="" /></ArtPanel>
               <div className="relative z-10 flex-1 flex flex-col">
                 <div className={`mb-8 border-b pb-8 ${p.highlight ? 'border-white/15' : 'border-brand-ink/15'}`}>
                   <div className="flex justify-between items-center mb-6 gap-2">
@@ -165,9 +167,9 @@ export default function Pricing() {
                   {t('pricing.startProject')}
                 </button>
               </div>
-            </motion.div>
+            </m.div>
           ))}
-        </motion.div>
+        </m.div>
 
         {/* One table with every price: easy to compare, and easy for search and AI tools to quote */}
         <section className="mb-24">
@@ -218,7 +220,7 @@ export default function Pricing() {
                 {SERVICES.map(({ slug }) => {
                   const selected = selectedFeatures.includes(slug);
                   return (
-                    <motion.button
+                    <m.button
                       type="button"
                       key={slug}
                       aria-pressed={selected}
@@ -246,19 +248,19 @@ export default function Pricing() {
                         }`}
                       >
                         {selected && (
-                          <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} className="text-xs font-bold">
+                          <m.span initial={{ scale: 0 }} animate={{ scale: 1 }} className="text-xs font-bold">
                             ✓
-                          </motion.span>
+                          </m.span>
                         )}
                       </div>
-                    </motion.button>
+                    </m.button>
                   );
                 })}
               </div>
             </div>
 
             <div className="lg:w-[390px] p-9 md:p-14 bg-brand-bg flex flex-col justify-between relative overflow-hidden">
-              <motion.img
+              <m.img
                 src="/manga/mascot-peek-top.webp"
                 alt=""
                 aria-hidden="true"
@@ -272,7 +274,7 @@ export default function Pricing() {
                   {t('pricing.custom.total')}
                 </span>
                 <AnimatePresence mode="wait">
-                  <motion.div
+                  <m.div
                     key={total.main}
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -282,7 +284,7 @@ export default function Pricing() {
                   >
                     {total.main}
                     <span className="block font-sans text-base text-brand-secondary mt-2">{total.other}</span>
-                  </motion.div>
+                  </m.div>
                 </AnimatePresence>
                 <p className="font-sans text-brand-secondary text-sm mb-10">
                   {t('pricing.custom.disclaimer')}
@@ -328,7 +330,7 @@ export default function Pricing() {
                 {t('pricing.tailored.desc')}
               </p>
               <Link
-                to="/contact?service=full-package"
+                to="/contact#service=full-package"
                 className="btn-lime px-6 sm:px-10 py-5 text-xs font-accent font-semibold uppercase tracking-[0.18em]"
               >
                 {t('pricing.tailored.btn')}

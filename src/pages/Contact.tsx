@@ -1,11 +1,12 @@
 import React, { useEffect, useId, useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { AnimatePresence } from 'motion/react';
+import * as m from 'motion/react-m';
 import { useTranslation } from 'react-i18next';
-import { useSearchParams } from 'react-router';
+import { useLocation } from 'react-router';
 import SeoHead from '../components/SeoHead';
 import SendStep from '../components/SendStep';
 import { SERVICES, SITE_EMAIL, WHATSAPP_NUMBER } from '../data/site';
-import { buildBreadcrumbSchema } from '../lib/schema';
+import { buildBreadcrumbSchema, buildContactPageSchema } from '../lib/schema';
 import { trackEvent } from '../lib/analytics';
 import { ArtPanel, MangaHead, PanelArt } from '../components/MangaParts';
 
@@ -30,8 +31,9 @@ interface ContactInfoProps {
 
 export default function Contact() {
   const { t } = useTranslation();
-  const [searchParams] = useSearchParams();
-  const serviceParam = searchParams.get('service');
+  const { state, hash, search } = useLocation();
+  // Our own links use #service=, which search engines do not crawl as extra pages. Older outside links use ?service=.
+  const wanted = state?.service ?? new URLSearchParams(hash.slice(1)).get('service') ?? new URLSearchParams(search).get('service');
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -39,10 +41,10 @@ export default function Contact() {
   const [details, setDetails] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  // After load, not as the first value: the prerendered page cannot know the ?service= in the address.
+  // After load, not as the first value: the prerendered page cannot know the service in the address.
   useEffect(() => {
-    if (serviceParam && SERVICE_KEYS.includes(serviceParam)) setService(serviceParam);
-  }, [serviceParam]);
+    if (SERVICE_KEYS.includes(wanted)) setService(wanted);
+  }, [wanted]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -59,6 +61,7 @@ export default function Contact() {
         description={t('seo.contact.desc')}
         path="/contact"
         schema={[
+          buildContactPageSchema(t('seo.contact.title'), t('seo.contact.desc')),
           buildBreadcrumbSchema([
             { name: t('nav.home'), path: '/' },
             { name: t('nav.contact'), path: '/contact' },
@@ -106,7 +109,7 @@ export default function Contact() {
               <ArtPanel caption={t('home.method.1')} className="form-art"><PanelArt name="method-1" focus="50% 30%" loading="eager" /></ArtPanel>
               <AnimatePresence mode="wait" initial={false}>
                 {!submitted ? (
-                  <motion.form
+                  <m.form
                     key="form"
                     exit={{ opacity: 0, scale: 0.98 }}
                     transition={{ duration: 0.25 }}
@@ -178,9 +181,9 @@ export default function Contact() {
                         </span>
                       </span>
                     </button>
-                  </motion.form>
+                  </m.form>
                 ) : (
-                  <motion.div key="send" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+                  <m.div key="send" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
                     <SendStep
                       name={name}
                       subject={`Aapit: ${serviceLabel(service)}`}
@@ -192,7 +195,7 @@ export default function Contact() {
                       ]}
                       onEdit={() => setSubmitted(false)}
                     />
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
             </div>
@@ -204,7 +207,7 @@ export default function Contact() {
 function InputField({ label, placeholder, type = "text", value, onChange, index = 0 }: InputFieldProps) {
   const id = useId();
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.15 + index * 0.06, duration: 0.4 }}
@@ -222,7 +225,7 @@ function InputField({ label, placeholder, type = "text", value, onChange, index 
         placeholder={placeholder}
         required
       />
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -244,7 +247,7 @@ function ContactInfo({ icon, label, value, href, index }: ContactInfoProps) {
   );
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, x: -12 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ delay: 0.2 + index * 0.06, duration: 0.45 }}
@@ -258,6 +261,6 @@ function ContactInfo({ icon, label, value, href, index }: ContactInfoProps) {
           {content}
         </div>
       )}
-    </motion.div>
+    </m.div>
   );
 }

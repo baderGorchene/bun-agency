@@ -1,12 +1,14 @@
 import { Link, Outlet, useLocation } from 'react-router';
-import { motion, AnimatePresence, useScroll } from 'motion/react';
-import React, { useState, useEffect, useRef } from 'react';
-import BunChatWidget from './BunChatWidget';
+import { AnimatePresence, useScroll } from 'motion/react';
+import * as m from 'motion/react-m';
+import React, { Suspense, lazy, useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { EASE_EXPO } from '../lib/motion';
 import { trackEvent } from '../lib/analytics';
 import { MARKETS, SOCIAL_URLS, SITE_EMAIL, WHATSAPP_NUMBER } from '../data/site';
 import { LANGS, localePath } from '../i18n';
+
+const BunChatWidget = lazy(() => import('./BunChatWidget'));
 
 const LOGO_URL = "/manga/logo-small.webp";
 
@@ -33,7 +35,7 @@ export default function Layout() {
       {/* Fixed height (--bar in index.css): the homepage cover and sliding pages are sized around it. */}
       <header className="bar">
         <Link to="/" className="bar-logo">
-          <img src={LOGO_URL} alt="" width={512} height={512} />
+          <img src={LOGO_URL} alt="" width={288} height={288} />
           <span>AAPIT</span>
         </Link>
 
@@ -59,7 +61,7 @@ export default function Layout() {
         {/* Mobile Menu Overlay */}
         <AnimatePresence>
           {isMenuOpen && (
-            <motion.div
+            <m.div
               initial={{ height: 0 }}
               animate={{ height: 'auto' }}
               exit={{ height: 0 }}
@@ -70,12 +72,12 @@ export default function Layout() {
                 {NAV.map(([to, key]) => <NavLink key={to} to={to} label={t(key)} />)}
               </nav>
               <Link to="/contact" className="bar-cta">{t('nav.startProject')}</Link>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
 
         {/* Reading progress, drawn on the bar's bottom edge */}
-        <motion.div
+        <m.div
           className="bar-progress"
           style={{ scaleX: scrollYProgress }}
         />
@@ -84,15 +86,16 @@ export default function Layout() {
       <main className="flex-grow flex flex-col relative z-10">
         {/* initial={false}: built pages show their content at once, without waiting for JavaScript */}
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div
+          <m.div
             key={location.pathname}
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35, ease: EASE_EXPO }}
           >
-            <Outlet />
-          </motion.div>
+            {/* Keeps the footer out of view while the next page's code loads. */}
+            <Suspense fallback={<div className="min-h-screen" />}><Outlet /></Suspense>
+          </m.div>
         </AnimatePresence>
       </main>
 
@@ -115,9 +118,9 @@ export default function Layout() {
 
             {/* Center-Left CTA Headline + Brush Stroke */}
             <div className="lg:col-span-5 space-y-6">
-              <h2 className="cover-logo">
+              <p className="cover-logo">
                 <span>{t('footer.ctaHeadline')}</span>
-              </h2>
+              </p>
 
               <p className="manga-head-desc text-brand-ink">
                 {t('footer.ctaSub')}
@@ -178,7 +181,7 @@ export default function Layout() {
       <AnimatePresence>
         {legalModal && (
           <>
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -186,7 +189,7 @@ export default function Layout() {
               className="fixed inset-0 bg-brand-ink/45 backdrop-blur-sm z-[120] cursor-pointer"
             />
             <div className="fixed inset-0 flex items-center justify-center pointer-events-none z-[121] p-6">
-              <motion.div
+              <m.div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="legal-modal-title"
@@ -212,13 +215,13 @@ export default function Layout() {
                 >
                   {t('legal.close')}
                 </button>
-              </motion.div>
+              </m.div>
             </div>
           </>
         )}
       </AnimatePresence>
 
-      <BunChatWidget />
+      <Suspense><BunChatWidget /></Suspense>
     </div>
   );
 }

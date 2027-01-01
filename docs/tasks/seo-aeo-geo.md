@@ -27,7 +27,7 @@ To resume with Claude, say: "Read docs/tasks/seo-aeo-geo.md and do task G2" (or 
 - [ ] **G1. Put the social link fix online.** LinkedIn (another company's page) and Behance (page not found) are removed, and Instagram now points to @aapit.agency. This is committed on the `fix/seo-profiles` branch but was not merged or deployed on 26 December 2026.
   - Done when: the footer on www.aapit.com shows only the right Instagram.
 - [ ] **G2. Legal notice, privacy and terms as real pages.** Today privacy and terms are pop-ups without an address, and there is no legal notice.
-  - You provide: legal name, status, registration number, address, phone, publication director. The live site is served by Vercel, so list its details as host.
+  - You provide: legal name, status, registration number, address, phone, publication director. The live site is served by Cloudflare, so list its details as host.
   - Needs R5 first. Claude can build the pages.
 - [ ] **G3. About page.**
   - You provide: who runs Aapit, a real photo, experience, city, when it started, languages spoken.

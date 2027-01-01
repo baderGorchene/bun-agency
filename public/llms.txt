@@ -1,0 +1,31 @@
+# Aapit
+
+> Creative and digital agency for small businesses in France and Tunisia, working remotely in French, Arabic, and English with fixed public pricing (EUR and TND) and fast turnarounds.
+
+Contact: hello@aapit.com | WhatsApp: +216 27 152 129 | Instagram: https://www.instagram.com/aapit.agency/
+
+## Core Pages (French default, English /en, Arabic /ar)
+- [Homepage (FR)](https://www.aapit.com/): Overview of Aapit's 8 services, manga-style story, FAQ, and starting prices.
+- [Homepage (EN)](https://www.aapit.com/en): English overview for small businesses in France and Tunisia.
+- [Homepage (AR)](https://www.aapit.com/ar): Arabic (RTL) overview with TND-first pricing.
+- [All Services](https://www.aapit.com/services): All 8 digital and creative services with timelines and starting prices.
+- [Pricing & Packs](https://www.aapit.com/pricing): Public fixed EUR and TND prices for all services and 3 packs (Launch €590 / 1,790 TND, Growth €790 / 2,390 TND, Autopilot €349/mo / 1,090 TND/mo).
+- [Contact & Free Quote](https://www.aapit.com/contact): Project brief form with 24-hour response in FR, AR, or EN.
+
+## Regional Landing Pages
+- [Agence web France](https://www.aapit.com/agence-web-france): Remote digital agency serving French small businesses, tradespeople, and shops in EUR.
+- [Agence digitale Tunisie](https://www.aapit.com/agence-digitale-tunisie): Digital agency serving Tunisian businesses in TND.
+
+## Services & Starting Prices
+- [Websites](https://www.aapit.com/services/websites): From €490 / 1,490 TND (typically 7 working days).
+- [Short-form Video Creation](https://www.aapit.com/services/video-creation): From €190 / 590 TND.
+- [Marketing Strategy](https://www.aapit.com/services/marketing-strategy): 90-day plan from €190 / 590 TND.
+- [Workflow Automation](https://www.aapit.com/services/automation): From €290 / 890 TND.
+- [SEO](https://www.aapit.com/services/seo): Monthly local and technical SEO from €190/mo / 590 TND/mo.
+- [AI Visibility (AEO & GEO)](https://www.aapit.com/services/ai-search-aeo): From €240 / 740 TND.
+- [Brand Identity & Graphic Design](https://www.aapit.com/services/graphic-design): From €190 / 590 TND.
+- [Print Design](https://www.aapit.com/services/printing): From €90 / 290 TND.
+
+## Notes
+- No guaranteed #1 Google rankings or guaranteed AI citations; honest expectation-setting on SEO and AEO/GEO.
+- Full client ownership of domain and source files.

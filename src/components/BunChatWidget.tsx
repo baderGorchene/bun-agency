@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { AnimatePresence } from 'motion/react';
+import * as m from 'motion/react-m';
 import { useTranslation } from 'react-i18next';
 import { trackEvent } from '../lib/analytics';
 
@@ -80,7 +81,7 @@ export default function ChatWidget() {
     <div className="fixed bottom-6 end-6 md:bottom-8 md:end-8 z-[200]">
       <AnimatePresence>
         {isOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 16, scale: 0.94, transformOrigin: 'bottom right' }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.94 }}
@@ -94,8 +95,8 @@ export default function ChatWidget() {
                   <img
                     src="/manga/logo-small.webp"
                     alt=""
-                    width={512}
-                    height={512}
+                    width={288}
+                    height={288}
                     className="w-full h-full object-contain"
                   />
                 </div>
@@ -121,24 +122,24 @@ export default function ChatWidget() {
 
             {/* Messages */}
             <div role="log" aria-busy={isWaiting} className="flex-grow overflow-y-auto p-5 space-y-4 bg-brand-bg">
-              {messages.map((m, i) => (
-                <motion.div
+              {messages.map((message, i) => (
+                <m.div
                   key={i}
-                  initial={{ opacity: 0, x: m.role === 'assistant' ? -8 : 8 }}
+                  initial={{ opacity: 0, x: message.role === 'assistant' ? -8 : 8 }}
                   animate={{ opacity: 1, x: 0 }}
-                  className={`flex ${m.role === 'assistant' ? 'justify-start' : 'justify-end'}`}
+                  className={`flex ${message.role === 'assistant' ? 'justify-start' : 'justify-end'}`}
                 >
                   <div
                     dir="auto"
                     className={`max-w-[82%] break-words whitespace-pre-line p-3.5 text-sm leading-relaxed font-sans ${
-                      m.role === 'assistant'
+                      message.role === 'assistant'
                         ? 'bg-brand-surface border border-brand-ink/12 text-brand-ink'
                         : 'bg-brand-ink text-white'
                     }`}
                   >
-                    {m.content}
+                    {message.content}
                   </div>
-                </motion.div>
+                </m.div>
               ))}
               {isWaiting && (
                 <div aria-hidden="true" className="flex justify-start">
@@ -195,11 +196,11 @@ export default function ChatWidget() {
                 <span className="material-symbols-outlined text-base">send</span>
               </button>
             </form>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
-      <motion.button
+      <m.button
         type="button"
         aria-label={isOpen ? t('chat.closeLabel') : t('chat.openLabel')}
         onClick={() => {
@@ -213,7 +214,7 @@ export default function ChatWidget() {
       >
         <AnimatePresence mode="wait">
           {isOpen ? (
-            <motion.span
+            <m.span
               key="close"
               initial={{ rotate: -90, opacity: 0 }}
               animate={{ rotate: 0, opacity: 1 }}
@@ -221,9 +222,9 @@ export default function ChatWidget() {
               className="material-symbols-outlined text-2xl"
             >
               close
-            </motion.span>
+            </m.span>
           ) : (
-            <motion.span
+            <m.span
               key="chat"
               initial={{ rotate: 90, opacity: 0 }}
               animate={{ rotate: 0, opacity: 1 }}
@@ -231,10 +232,10 @@ export default function ChatWidget() {
               className="material-symbols-outlined text-2xl"
             >
               chat_bubble
-            </motion.span>
+            </m.span>
           )}
         </AnimatePresence>
-      </motion.button>
+      </m.button>
     </div>
   );
 }

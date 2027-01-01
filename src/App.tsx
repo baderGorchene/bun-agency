@@ -1,31 +1,38 @@
+import { lazy } from 'react';
 import { Routes, Route } from 'react-router';
-import { MotionConfig } from 'motion/react';
+import { LazyMotion, MotionConfig, domAnimation } from 'motion/react';
 import Layout from './components/Layout';
-import Home from './pages/Home';
-import Services from './pages/Services';
-import ServiceDetail from './pages/ServiceDetail';
-import Pricing from './pages/Pricing';
-import Contact from './pages/Contact';
-import Market from './pages/Market';
-import NotFound from './pages/NotFound';
 import { MARKETS } from './data/site';
 
-/** The router around this sets the language prefix as its basename, so links stay prefix-free. */
+const Home = lazy(() => import('./pages/Home'));
+const Services = lazy(() => import('./pages/Services'));
+const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
+const Pricing = lazy(() => import('./pages/Pricing'));
+const Contact = lazy(() => import('./pages/Contact'));
+const Market = lazy(() => import('./pages/Market'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+
+/**
+ * The router around this sets the language prefix as its basename, so links stay prefix-free.
+ * `strict` makes a full `motion.*` component throw: use `m.*`, which keeps the download small.
+ */
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <Routes>
-        <Route path="/" element={<Layout />}>
-          <Route index element={<Home />} />
-          <Route path="services" element={<Services />} />
-          <Route path="services/:slug" element={<ServiceDetail />} />
-          <Route path="pricing" element={<Pricing />} />
-          <Route path="contact" element={<Contact />} />
-          <Route path={MARKETS.france.path} element={<Market id="france" />} />
-          <Route path={MARKETS.tunisie.path} element={<Market id="tunisie" />} />
-          <Route path="*" element={<NotFound />} />
-        </Route>
-      </Routes>
-    </MotionConfig>
+    <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">
+        <Routes>
+          <Route path="/" element={<Layout />}>
+            <Route index element={<Home />} />
+            <Route path="services" element={<Services />} />
+            <Route path="services/:slug" element={<ServiceDetail />} />
+            <Route path="pricing" element={<Pricing />} />
+            <Route path="contact" element={<Contact />} />
+            <Route path={MARKETS.france.path} element={<Market id="france" />} />
+            <Route path={MARKETS.tunisie.path} element={<Market id="tunisie" />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+      </MotionConfig>
+    </LazyMotion>
   );
 }

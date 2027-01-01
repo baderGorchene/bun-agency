@@ -39,13 +39,16 @@ for (const [url, html] of pages) {
     title: html.match(/<title>([^<]*)<\/title>/)?.[1].replace(/&amp;/g, '&') ?? '',
     description: html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '',
   };
-  for (const [kind, max] of [['title', 65], ['description', 165]]) {
+  for (const [kind, min, max] of [['title', 0, 60], ['description', 120, 165]]) {
     const value = values[kind];
     if (!value) fail(path, `no ${kind}`);
     else if (seen[kind].has(value)) fail(path, `same ${kind} as ${seen[kind].get(value)}`);
     seen[kind].set(value, path);
-    if (value.length > max) warnings.push(`${path}: ${kind} has ${value.length} characters`);
+    if (value.length < min || value.length > max) warnings.push(`${path}: ${kind} has ${value.length} characters`);
   }
+
+  if (/href="[^"]*\?service=/.test(html)) fail(path, 'links to ?service=, which search engines crawl as an extra page; use #service=');
+  if (html.includes('family=El+Messiri') !== (lang === 'ar')) fail(path, 'the Arabic font belongs on Arabic pages only');
 
   const alternates = alternatesOf(html);
   for (const l of ['fr', 'en', 'ar', 'x-default']) {
@@ -70,7 +73,7 @@ for (const [url, html] of pages) {
   for (const [, icon] of html.matchAll(/material-symbols-outlined[^>]*>([a-z_]+)</g))
     if (!icons.has(icon)) fail(path, `icon ${icon} is not in the index.html font link`);
 
-  const rawKey = text.match(/\b(nav|ui|seo|home|svc|plan|market|faq|homeFaq|work|send|contact|pricing|footer|chat)\.[a-z0-9]+(\.[\w-]+)*\b/i);
+  const rawKey = text.match(/\b(nav|ui|seo|home|svc|plan|market|faq|homeFaq|work|send|contact|pricing|footer|chat|alt)\.[a-z0-9]+(\.[\w-]+)*\b/i);
   if (rawKey && !/\.(com|tn|fr)$/.test(rawKey[0])) fail(path, `untranslated key ${rawKey[0]}`);
   if (/\{\{|undefined|NaN/.test(text)) fail(path, 'unfilled value in the text');
 }

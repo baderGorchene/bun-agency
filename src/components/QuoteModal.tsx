@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { AnimatePresence } from 'motion/react';
+import * as m from 'motion/react-m';
 import { useTranslation } from 'react-i18next';
 import { trackEvent } from '../lib/analytics';
 import SendStep from './SendStep';
@@ -42,7 +43,7 @@ export default function QuoteModal({ isOpen, onClose, planDetails }: QuoteModalP
       {isOpen && (
         <>
           {/* Backdrop */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -52,7 +53,7 @@ export default function QuoteModal({ isOpen, onClose, planDetails }: QuoteModalP
 
           {/* Modal Container */}
           <div className="fixed inset-0 flex items-center justify-center pointer-events-none z-[101] p-6">
-            <motion.div
+            <m.div
               role="dialog"
               aria-modal="true"
               aria-labelledby="quote-modal-title"
@@ -114,7 +115,7 @@ export default function QuoteModal({ isOpen, onClose, planDetails }: QuoteModalP
                 <div className="flex-[1.2] p-10 md:p-12 bg-brand-bg">
                   <AnimatePresence mode="wait">
                     {!submitted ? (
-                      <motion.div
+                      <m.div
                         key="quote-form"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
@@ -190,9 +191,9 @@ export default function QuoteModal({ isOpen, onClose, planDetails }: QuoteModalP
                             {t('quoteModal.submit')}
                           </button>
                         </form>
-                      </motion.div>
+                      </m.div>
                     ) : (
-                      <motion.div key="quote-send" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+                      <m.div key="quote-send" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
                         <SendStep
                           name={name}
                           subject={`Aapit: ${planDetails.title}`}
@@ -206,12 +207,12 @@ export default function QuoteModal({ isOpen, onClose, planDetails }: QuoteModalP
                           ]}
                           onEdit={() => setSubmitted(false)}
                         />
-                      </motion.div>
+                      </m.div>
                     )}
                   </AnimatePresence>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </>
       )}

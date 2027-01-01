@@ -1,8 +1,5 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import fr from './locales/fr';
-import en from './locales/en';
-import ar from './locales/ar';
 import { withPrices } from './data/prices';
 
 export const LANGS = ['fr', 'en', 'ar'] as const;
@@ -19,11 +16,7 @@ export const langFromPath = (path: string): Lang => {
 export const localePath = (lang: string, path: string) => langBase(lang) + (path === '/' ? '' : path) || '/';
 
 i18n.use(initReactI18next).init({
-  resources: {
-    fr: { translation: withPrices('fr', fr) },
-    en: { translation: withPrices('en', en) },
-    ar: { translation: withPrices('ar', ar) },
-  },
+  resources: {},
   lng: 'fr',
   fallbackLng: false,
   keySeparator: false,
@@ -31,5 +24,19 @@ i18n.use(initReactI18next).init({
   initAsync: false,
   interpolation: { escapeValue: false },
 });
+
+const LOCALES: Record<string, () => Promise<{ default: Record<string, string> }>> = {
+  fr: () => import('./locales/fr'),
+  en: () => import('./locales/en'),
+  ar: () => import('./locales/ar'),
+};
+
+/** Visitors download only the language they read; changing it is a full page load. */
+export async function setLang(lang: string) {
+  if (!i18n.hasResourceBundle(lang, 'translation')) {
+    i18n.addResourceBundle(lang, 'translation', withPrices(lang, (await LOCALES[lang]()).default));
+  }
+  await i18n.changeLanguage(lang);
+}
 
 export default i18n;

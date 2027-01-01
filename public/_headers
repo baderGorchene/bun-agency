@@ -1,0 +1,16 @@
+# HTML keeps Cloudflare's default: max-age=0, must-revalidate
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/manga/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+/share-*.jpg
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+# style-src needs 'unsafe-inline': React and Motion write style="" attributes into the built pages.
+# JSON-LD is data, not script, so it needs no exception.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'inline-speculation-rules' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'

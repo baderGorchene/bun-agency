@@ -2,11 +2,18 @@ import { useTranslation } from 'react-i18next';
 import SeoHead from '../components/SeoHead';
 import MangaCover from '../components/MangaCover';
 import FaqSection from '../components/FaqSection';
-import { buildFaqSchema, buildOrganizationSchema, buildWebSiteSchema } from '../lib/schema';
+import { buildFaqSchema, buildOrganizationSchema } from '../lib/schema';
+
+/** The heroine's face beside each answer: drawing number and height; all are 200px wide. */
+const REACTIONS = [[1, 260], [2, 200], [4, 186], [3, 258]];
 
 export default function Home() {
   const { t } = useTranslation();
-  const faqItems = [0, 1, 2, 3].map((i) => ({ q: t(`homeFaq.${i}.q`), a: t(`homeFaq.${i}.a`), img: `/manga/reaction-${[1, 2, 4, 3][i]}.webp` }));
+  const faqItems = REACTIONS.map(([reaction, height], i) => ({
+    q: t(`homeFaq.${i}.q`),
+    a: t(`homeFaq.${i}.a`),
+    img: { src: `/manga/reaction-${reaction}.webp`, height },
+  }));
 
   return (
     <div className="relative overflow-x-clip">
@@ -14,7 +21,7 @@ export default function Home() {
         title={t('seo.home.title')}
         description={t('seo.home.desc')}
         path="/"
-        schema={[buildOrganizationSchema(), buildWebSiteSchema(), buildFaqSchema(faqItems)]}
+        schema={[buildOrganizationSchema(), buildFaqSchema(faqItems)]}
       />
 
       {/* The chapter: cover, then eight pages that slide sideways */}

@@ -22,7 +22,7 @@ export function RelatedServices({ slugs, heading }: { slugs: string[]; heading: 
             to={`/services/${s.slug}`}
             className="manga-card group"
           >
-            <ArtPanel className="small-art"><PanelArt name={s.slug} /></ArtPanel>
+            <ArtPanel className="small-art"><PanelArt name={s.slug} alt="" /></ArtPanel>
             <div>
               <h3 className="text-xl font-display uppercase text-brand-ink mb-2">
                 {t(`svc.${s.slug}.title`)}

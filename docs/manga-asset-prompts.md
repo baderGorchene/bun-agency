@@ -29,7 +29,7 @@ Make these two first. They are not shown on the site; they keep the faces the sa
 
 ### 01-ref-heroine.png
 
-16:9 · cut-out on green · Attach `public/hero-lapainit.png` and `public/mascot-paperplane.png`
+16:9 · cut-out on green · Attach `public/manga/heroine-arrives.webp` and `public/manga/mascot-paperplane.webp`
 
 ```text
 Character reference sheet of the heroine: four full-body standing views in a row, evenly spaced and not overlapping: front, three-quarter, side and back. Same height, same outfit and same proportions in all four, neutral relaxed pose.

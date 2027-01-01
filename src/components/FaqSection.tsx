@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
 /** Native <details>, so every answer is in the HTML that search engines and AI tools read. */
-export default function FaqSection({ items, title }: { items: Array<{ q: string; a: string; img?: string }>; title?: string }) {
+export default function FaqSection({ items, title }: { items: Array<{ q: string; a: string; img?: { src: string; height: number } }>; title?: string }) {
   const { t } = useTranslation();
 
   return (
@@ -29,7 +29,7 @@ export default function FaqSection({ items, title }: { items: Array<{ q: string;
             </summary>
             <div className="flex items-end justify-between gap-4 px-6 md:px-8">
               <p className="font-sans text-sm md:text-base text-brand-secondary leading-relaxed pb-7 max-w-3xl">{a}</p>
-              {img && <img src={img} alt="" width={200} height={258} loading="lazy" className="w-20 md:w-28 h-auto shrink-0" />}
+              {img && <img {...img} alt="" width={200} loading="lazy" className="w-20 md:w-28 h-auto shrink-0" />}
             </div>
           </details>
         ))}

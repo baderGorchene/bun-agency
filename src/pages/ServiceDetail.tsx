@@ -40,7 +40,7 @@ export default function ServiceDetail() {
         description={t(`${key}.seoDesc`)}
         path={path}
         schema={[
-          buildServiceSchema(service.slug, title, t(`${key}.seoDesc`), path),
+          buildServiceSchema(service.slug),
           buildFaqSchema(faqItems),
           buildBreadcrumbSchema([
             { name: t('nav.home'), path: '/' },
@@ -52,7 +52,7 @@ export default function ServiceDetail() {
 
       <MangaHead
         label={<Crumbs section={t('nav.services')} to="/services" title={title} />}
-        lines={[title]}
+        lines={[t([`${key}.h1`, `${key}.title`])]}
         desc={t(`${key}.answer`)}
         under={
           <div className="manga-offer">
@@ -68,7 +68,7 @@ export default function ServiceDetail() {
             </dl>
             <div className="flex flex-wrap gap-3">
               <Link
-                to={`/contact?service=${service.slug}`}
+                to={`/contact#service=${service.slug}`}
                 onClick={() => trackEvent('booking_click', { source: 'service_detail', service: service.slug })}
                 className="btn-lime px-6 py-3.5 text-sm font-bold"
               >
@@ -97,6 +97,7 @@ export default function ServiceDetail() {
                 </span>
                 <div>
                   <h3 className="font-sans text-base font-bold text-brand-ink">{t(`${key}.f${i}`)}</h3>
+                  <p className="font-sans text-sm text-brand-secondary leading-relaxed mt-2">{t(`${key}.d${i}`)}</p>
                 </div>
               </div>
             ))}

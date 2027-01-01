@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import * as m from 'motion/react-m';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import SeoHead from '../components/SeoHead';
@@ -39,14 +39,14 @@ export default function Services() {
           ]),
         ]}
       />
-      <MangaHead lines={[t('services.title1'), t('services.title2')]} desc={t('services.desc')} label={t('services.label')}>
+      <MangaHead lines={[t('services.h1')]} desc={t('services.desc')} label={`${t('services.title1')} ${t('services.title2')}`}>
         <div className="manga-head-figure">
-          <img {...withPhone('/manga/heroine-arrives.webp')} alt={t('ui.mascotAlt')} width={760} height={932} />
+          <img {...withPhone('heroine-arrives')} alt={t('ui.mascotAlt')} />
         </div>
       </MangaHead>
 
       <div className="max-w-7xl mx-auto px-6 py-16 md:py-24 md:px-12 relative z-10">
-        <motion.div
+        <m.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
@@ -54,7 +54,7 @@ export default function Services() {
           className="manga-grid mb-24"
         >
           {services.map((s, i) => (
-            <motion.article
+            <m.article
               key={s.slug}
               variants={fadeUpItem}
               className="manga-card group"
@@ -92,7 +92,7 @@ export default function Services() {
                     </span>
                   </Link>
                   <Link
-                    to={`/contact?service=${s.slug}`}
+                    to={`/contact#service=${s.slug}`}
                     className="font-accent text-xs font-semibold uppercase tracking-[0.14em] text-brand-secondary hover:text-brand-ink transition-colors"
                   >
                     {t('services.requestService')}
@@ -102,9 +102,9 @@ export default function Services() {
 
               {/* Page number, as at the foot of a manga page */}
               <p aria-hidden="true" className="pt-5 pb-3 text-center font-display text-lg leading-none text-brand-ink">{i + 1}</p>
-            </motion.article>
+            </m.article>
           ))}
-        </motion.div>
+        </m.div>
 
         <MangaCta
           title={`${t('services.cta_title1')} ${t('services.cta_title2')}`}
