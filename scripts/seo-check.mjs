@@ -73,7 +73,7 @@ for (const [url, html] of pages) {
   for (const [, icon] of html.matchAll(/material-symbols-outlined[^>]*>([a-z_]+)</g))
     if (!icons.has(icon)) fail(path, `icon ${icon} is not in the index.html font link`);
 
-  const rawKey = text.match(/\b(nav|ui|seo|home|svc|plan|market|faq|homeFaq|work|send|contact|pricing|footer|chat|alt)\.[a-z0-9]+(\.[\w-]+)*\b/i);
+  const rawKey = text.match(/\b(nav|ui|seo|home|svc|plan|market|faq|homeFaq|work|send|contact|pricing|footer|chat|alt|guide)\.[a-z0-9]+(\.[\w-]+)*\b/i);
   if (rawKey && !/\.(com|tn|fr)$/.test(rawKey[0])) fail(path, `untranslated key ${rawKey[0]}`);
   if (/\{\{|undefined|NaN/.test(text)) fail(path, 'unfilled value in the text');
 }

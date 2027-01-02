@@ -232,7 +232,7 @@ function InputField({ label, placeholder, type = "text", value, onChange, index 
 function ContactInfo({ icon, label, value, href, index }: ContactInfoProps) {
   const content = (
     <>
-      <div className="w-12 h-12 border-2 border-brand-ink bg-brand-surface flex items-center justify-center group-hover:bg-brand-accent group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:shadow-[3px_3px_0px_#0E0E11] transition-all duration-200 shrink-0">
+      <div className="w-12 h-12 border-2 border-brand-ink bg-brand-surface flex items-center justify-center group-hover:bg-brand-accent group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:shadow-[3px_3px_0px_#111111] transition-all duration-200 shrink-0">
         <span className="material-symbols-outlined text-xl text-brand-ink">{icon}</span>
       </div>
       <div>

@@ -20,7 +20,7 @@ Page 6 (prices) needs no new image.
 
 ## What you don't need to make
 
-- The cover's title logo, badge, credit, barcode, plus all speech bubbles, sound effects, panel borders, speed lines, dots, ink wipes and the vermilion colour: I'll draw these in code so they can animate and be translated.
+- The cover's title logo, badge, credit, barcode, plus all speech bubbles, sound effects, panel borders, speed lines, dots, ink wipes and the electric lime colour: I'll draw these in code so they can animate and be translated.
 - Your logo, the paper plane pose and the peeking pose: they are already in the project and will be reused.
 
 ## Step 1: character references
@@ -86,7 +86,7 @@ Aspect ratio 3:4.
 3:4 · cut-out on green · Attach `ref-heroine`
 
 ```text
-Explosive manga volume cover figure in full colour: the heroine lunges straight out of the picture toward the viewer, extreme foreshortening, one huge open hand reaching to grab the viewer in the foreground, fingers spread, her face behind it wide-eyed and determined, hood ears whipping back, hoodie torn into ragged brush-like ends by the wind. Upper body only, filling the frame, seen slightly from above. Painted colour: natural skin, black clothes with deep blue-grey highlights, vermilion (#F04422) light along the edges.
+Explosive manga volume cover figure in full colour: the heroine lunges straight out of the picture toward the viewer, extreme foreshortening, one huge open hand reaching to grab the viewer in the foreground, fingers spread, her face behind it wide-eyed and determined, hood ears whipping back, hoodie torn into ragged brush-like ends by the wind. Upper body only, filling the frame, seen slightly from above. Painted colour: natural skin, black clothes with deep blue-grey highlights, electric lime (#C6FF00) light along the edges.
 
 The heroine is the same character as in the attached reference: a woman in her early twenties wearing an oversized black hoodie whose fitted hood has two long rounded rabbit ears, black hair with short blunt bangs and long side locks, very large black eyes with a white jagged starburst highlight that extends past the outer corners, a tiny four-point star on the bridge of her nose, a calm confident half-smile, wide black knee-length shorts and simple black ankle shoes.
 

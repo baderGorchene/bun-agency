@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { SERVICES } from '../data/site';
+import { PRICE_GUIDE, SERVICES } from '../data/site';
 import { ArtPanel, PanelArt } from './MangaParts';
 import { MONTHLY, PRICES, formatPrice } from '../data/prices';
 
@@ -45,5 +45,15 @@ export function RelatedServices({ slugs, heading }: { slugs: string[]; heading: 
         ))}
       </div>
     </section>
+  );
+}
+
+/** Link to the guide from the pages where people compare prices. */
+export function PriceGuideLink() {
+  const { t } = useTranslation();
+  return (
+    <p className="font-sans text-base mt-4">
+      <Link to={PRICE_GUIDE.path} className="font-bold text-brand-ink underline underline-offset-4">{t('guide.h1')}</Link>
+    </p>
   );
 }

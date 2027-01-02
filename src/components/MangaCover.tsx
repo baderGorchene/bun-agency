@@ -107,6 +107,7 @@ export default function MangaCover() {
         onPointerLeave={() => { px.set(0); py.set(0); }}
       >
         <div aria-hidden="true" className="absolute inset-0 rtl:-scale-x-100 pointer-events-none">
+          <span className="spotlight" />
           <img {...withPhone('cover-girl')} alt="" fetchPriority="high" className="cover-figure cover-girl" />
         </div>
 

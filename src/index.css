@@ -1,16 +1,22 @@
 @import "tailwindcss";
 
+/*
+  Lime is the spotlight, the rest is the stage: black behind covers and page heads, charcoal behind the
+  comic pages, off-white for reading. On light surfaces lime is only ever a fill under black text or
+  inside a black outline: as text on white it cannot be read (1.2:1).
+*/
 :root {
-  --color-ink: #0E0E11;
-  --color-offwhite: #F4F1EA;
-  --color-slate: #5C5E66;
-  --color-lime: #F04422;
-  --color-lime-hover: #FF5733;
-  --color-accent: #F04422;
-  --color-accent-hover: #FF5733;
-  --color-surface: #FCFBF8;
-  --color-surface-muted: #E8E4DA;
-  --color-border: rgba(14, 14, 17, 0.14);
+  --color-ink: #111111;
+  --color-charcoal: #2B2B2B;
+  --color-offwhite: #F2F2F2;
+  --color-slate: #5A5A5A;
+  --color-lime: #C6FF00;
+  --color-lime-hover: #D9FF4D;
+  --color-accent: #C6FF00;
+  --color-accent-hover: #D9FF4D;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #DEDEDE;
+  --color-border: rgba(17, 17, 17, 0.14);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -20,16 +26,16 @@
   --font-sans: "Space Grotesk", sans-serif;
   --font-accent: "Plus Jakarta Sans", sans-serif;
 
-  --color-brand-primary: #0E0E11;
-  --color-brand-ink: #0E0E11;
-  --color-brand-bg: #F4F1EA;
-  --color-brand-paper: #F4F1EA;
-  --color-brand-secondary: #5C5E66;
-  --color-brand-slate: #5C5E66;
-  --color-brand-accent: #F04422;
-  --color-brand-lime: #F04422;
-  --color-brand-surface: #FCFBF8;
-  --color-brand-muted: #E8E4DA;
+  --color-brand-primary: #111111;
+  --color-brand-ink: #111111;
+  --color-brand-bg: #F2F2F2;
+  --color-brand-paper: #F2F2F2;
+  --color-brand-secondary: #5A5A5A;
+  --color-brand-slate: #5A5A5A;
+  --color-brand-accent: #C6FF00;
+  --color-brand-lime: #C6FF00;
+  --color-brand-surface: #FFFFFF;
+  --color-brand-muted: #DEDEDE;
 
   --breakpoint-container-max: 1280px;
 }
@@ -38,10 +44,10 @@
   body {
     @apply bg-brand-bg text-brand-ink font-sans font-normal antialiased;
     background-image:
-      radial-gradient(ellipse at 50% 0%, rgba(252, 251, 248, 0.55) 0%, transparent 70%),
-      radial-gradient(ellipse at 50% 100%, rgba(232, 228, 218, 0.45) 0%, transparent 70%),
-      repeating-linear-gradient(0deg, rgba(14, 14, 17, 0.012) 0px, rgba(14, 14, 17, 0.012) 1px, transparent 1px, transparent 3px),
-      repeating-linear-gradient(90deg, rgba(14, 14, 17, 0.01) 0px, rgba(14, 14, 17, 0.01) 1px, transparent 1px, transparent 4px);
+      radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.55) 0%, transparent 70%),
+      radial-gradient(ellipse at 50% 100%, rgba(222, 222, 222, 0.45) 0%, transparent 70%),
+      repeating-linear-gradient(0deg, rgba(17, 17, 17, 0.012) 0px, rgba(17, 17, 17, 0.012) 1px, transparent 1px, transparent 3px),
+      repeating-linear-gradient(90deg, rgba(17, 17, 17, 0.01) 0px, rgba(17, 17, 17, 0.01) 1px, transparent 1px, transparent 4px);
   }
 
   html[lang="ar"] body {
@@ -103,8 +109,10 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid #0E0E11;
-    outline-offset: 2px;
+    /* Black then lime, so one of the two shows on any background. */
+    outline: 2px solid #111111;
+    outline-offset: 0;
+    box-shadow: 0 0 0 5px #C6FF00;
   }
 }
 
@@ -121,7 +129,7 @@
     background-size: 220px 220px;
   }
 
-  /* Subtle matte ink grain on dark #0E0E11 surfaces */
+  /* Subtle matte ink grain on dark #111111 surfaces */
   .paper-ink-grain::after {
     content: "";
     position: absolute;
@@ -136,8 +144,8 @@
 
   .bg-grid-subtle {
     background-image:
-      linear-gradient(to right, rgba(14, 14, 17, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(14, 14, 17, 0.04) 1px, transparent 1px);
+      linear-gradient(to right, rgba(17, 17, 17, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(17, 17, 17, 0.04) 1px, transparent 1px);
     background-size: 48px 48px;
   }
 
@@ -150,37 +158,40 @@
 
   /* Standardized brutalist card elevations */
   .card-elevation-sm {
-    @apply border-2 border-brand-ink shadow-[4px_4px_0px_#0E0E11];
+    @apply border-2 border-brand-ink shadow-[4px_4px_0px_#111111];
   }
 
   .card-elevation-md {
-    @apply border-2 border-brand-ink shadow-[6px_6px_0px_#0E0E11];
+    @apply border-2 border-brand-ink shadow-[6px_6px_0px_#111111];
   }
 
   .card-elevation-lg {
-    @apply border-2 border-brand-ink shadow-[10px_10px_0px_#0E0E11];
+    @apply border-2 border-brand-ink shadow-[10px_10px_0px_#111111];
   }
 
   .card-elevation-accent {
-    @apply border-2 border-brand-ink shadow-[6px_6px_0px_#F04422];
+    @apply border-2 border-brand-ink shadow-[6px_6px_0px_#C6FF00];
   }
 
   /* Unified tactile button grammar */
   .btn-lime {
-    @apply relative inline-flex items-center justify-center font-accent border-2 border-brand-ink bg-brand-accent text-brand-ink transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#FF5733] hover:shadow-[4px_4px_0px_#0E0E11] active:translate-x-0 active:translate-y-0 active:shadow-none;
+    @apply relative inline-flex items-center justify-center font-accent border-2 border-brand-ink bg-brand-accent text-brand-ink transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#D9FF4D] hover:shadow-[4px_4px_0px_#111111] active:translate-x-0 active:translate-y-0 active:shadow-none;
   }
 
   .btn-lime-dark {
-    @apply relative inline-flex items-center justify-center font-accent border-2 border-brand-accent bg-brand-accent text-brand-ink transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-brand-surface hover:border-brand-surface hover:shadow-[4px_4px_0px_#F04422] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-brand-accent;
+    @apply relative inline-flex items-center justify-center font-accent border-2 border-brand-accent bg-brand-accent text-brand-ink transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-brand-surface hover:border-brand-surface hover:shadow-[4px_4px_0px_#C6FF00] active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:outline-brand-accent;
   }
 
   .btn-invert {
-    @apply relative inline-flex items-center justify-center font-accent border-2 border-brand-ink bg-brand-ink text-white transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-brand-accent hover:text-brand-ink hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#0E0E11] active:translate-x-0 active:translate-y-0 active:shadow-none;
+    @apply relative inline-flex items-center justify-center font-accent border-2 border-brand-ink bg-brand-ink text-white transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-brand-accent hover:text-brand-ink hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#111111] active:translate-x-0 active:translate-y-0 active:shadow-none;
   }
 
   .btn-outline {
-    @apply relative inline-flex items-center justify-center font-accent border-2 border-brand-ink bg-transparent text-brand-ink transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-brand-ink hover:text-white hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#F04422] active:translate-x-0 active:translate-y-0 active:shadow-none;
+    @apply relative inline-flex items-center justify-center font-accent border-2 border-brand-ink bg-transparent text-brand-ink transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-brand-ink hover:text-white hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#C6FF00] active:translate-x-0 active:translate-y-0 active:shadow-none;
   }
+
+  /* A black button needs an edge on the black cover. */
+  .cover-page .btn-invert { border-color: var(--color-offwhite); }
 
   .input-editorial {
     @apply border-none border-b-2 border-brand-ink/25 bg-transparent rounded-none px-0 py-3 font-sans transition-colors duration-200 focus:ring-0 focus:border-brand-ink;
@@ -256,8 +267,13 @@
 
 /* ─── Manga cover (homepage hero) ─── */
 @layer components {
-  .cover-page { position: relative; overflow: hidden; height: calc(100svh - var(--bar)); min-height: 600px; background: #fff radial-gradient(rgb(14 14 17 / 0.2) 1px, transparent 1.4px) 0 0 / 9px 9px; color: var(--color-ink); border-bottom: 4px solid var(--color-ink); }
-  .reader { position: relative; overflow: clip; background: var(--color-accent); }
+  .cover-page { position: relative; overflow: hidden; height: calc(100svh - var(--bar)); min-height: 600px; background: var(--color-ink) radial-gradient(var(--color-charcoal) 1px, transparent 1.4px) 0 0 / 9px 9px; color: var(--color-ink); }
+  /* The spotlight: a lime disc whose edge breaks into printed dots. */
+  .spotlight { position: absolute; left: 50%; top: var(--at, 50%); width: var(--d); aspect-ratio: 1; translate: -50% -50%; pointer-events: none; }
+  .spotlight::before { content: ""; position: absolute; inset: 0; background: radial-gradient(var(--color-accent) 32%, transparent 35%) 50% 50% / 11px 11px; mask-image: radial-gradient(closest-side, #000 70%, transparent); }
+  .spotlight::after { content: ""; position: absolute; inset: 14%; border-radius: 50%; background: var(--color-accent); }
+  .cover-page .spotlight { --d: min(104vw, 58svh); --at: 31%; }
+  .reader { position: relative; overflow: clip; background: var(--color-charcoal); }
   .reader-bar { display: none; }
   .strip-page { height: 600px; margin: 1.25rem 0.75rem; }
   @media (min-width: 768px) { .strip-page { height: 720px; margin: 2rem auto; width: min(92vw, 1180px); } }
@@ -319,7 +335,7 @@
   /* Very narrow phones: wrap, so the page counter keeps its place. */
   @media (max-width: 359px) { .reader-cta { max-width: 5.6rem; white-space: normal; text-align: center; } }
 
-  .cover-figure { position: absolute; width: auto; max-width: none; filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff); }
+  .cover-figure { position: absolute; width: auto; max-width: none; filter: drop-shadow(3px 0 0 #F2F2F2) drop-shadow(-3px 0 0 #F2F2F2) drop-shadow(0 -3px 0 #F2F2F2); }
   .cover-girl { left: 50%; top: 0.4rem; height: min(56%, 110vw); translate: calc(-50% + var(--px, 0) * -30px) calc(var(--py, 0) * -18px); }
 
   .cover-badge {
@@ -342,12 +358,12 @@
   .cover-logo > span {
     display: block; paint-order: stroke fill; -webkit-text-stroke: 0.075em var(--color-ink);
     /* Every step is drawn: the font's thin serifs leave stripes otherwise. */
-    text-shadow: 0 calc(var(--e) * 1) 0 #8f1d0e, 0 calc(var(--e) * 2) 0 #8f1d0e, 0 calc(var(--e) * 3) 0 #8f1d0e,
-      0 calc(var(--e) * 4) 0 #8f1d0e, 0 calc(var(--e) * 5) 0 #8f1d0e, 0 calc(var(--e) * 6) 0 #8f1d0e,
-      0 calc(var(--e) * 7) 0 #8f1d0e, 0 calc(var(--e) * 8) 0 #8f1d0e, 0 calc(var(--e) * 9) 0 #0e0e11,
-      0 calc(var(--e) * 10) 0 #0e0e11, 0 calc(var(--e) * 11) 0 #0e0e11, 0 calc(var(--e) * 12) 0 #0e0e11;
+    text-shadow: 0 calc(var(--e) * 1) 0 var(--side, #6E8F00), 0 calc(var(--e) * 2) 0 var(--side, #6E8F00), 0 calc(var(--e) * 3) 0 var(--side, #6E8F00),
+      0 calc(var(--e) * 4) 0 var(--side, #6E8F00), 0 calc(var(--e) * 5) 0 var(--side, #6E8F00), 0 calc(var(--e) * 6) 0 var(--side, #6E8F00),
+      0 calc(var(--e) * 7) 0 var(--side, #6E8F00), 0 calc(var(--e) * 8) 0 var(--side, #6E8F00), 0 calc(var(--e) * 9) 0 #111111,
+      0 calc(var(--e) * 10) 0 #111111, 0 calc(var(--e) * 11) 0 #111111, 0 calc(var(--e) * 12) 0 #111111;
   }
-  .cover-logo-top { font-size: min(11.8vw, 6.6svh); color: #fff; position: relative; z-index: 1; }
+  .cover-logo-top { font-size: min(11.8vw, 6.6svh); color: var(--color-offwhite); position: relative; z-index: 1; }
   .cover-logo-main { font-size: min(15.6vw, 21svh); color: var(--color-accent); }
   [dir="rtl"] .cover-logo, [dir="rtl"] .cover-logo > span { font-family: "El Messiri", sans-serif !important; line-height: 1.15 !important; }
   [dir="rtl"] .cover-logo-top { font-size: min(12.5vw, 6.2svh); }
@@ -358,7 +374,7 @@
   }
   .cover-sub h1 { margin-bottom: 0.15em; font: 700 1.15em/1.25 var(--font-sans); letter-spacing: 0; text-wrap: balance; }
   /* The short answer to "who are they and what does it cost?", between the cover and the first page. */
-  .cover-answer { padding: 1.5rem 1rem; background: #fff; border-bottom: 4px solid var(--color-ink); font: 500 1rem/1.55 var(--font-sans); }
+  .cover-answer { padding: 1.5rem 1rem; background: var(--color-offwhite); font: 500 1rem/1.55 var(--font-sans); }
   .cover-answer span { display: block; max-width: 56rem; margin-inline: auto; }
   .cover-price, .cover-credit { position: absolute; z-index: 3; bottom: 0.75rem; }
   .cover-price { inset-inline-start: 0.75rem; padding: 0.35rem 0.5rem; background: #fff; border: 2px solid var(--color-ink); font: 700 0.75rem/1.2 var(--font-accent); }
@@ -366,12 +382,14 @@
   .cover-credit span { display: block; margin-bottom: 0.2rem; font: 700 0.75rem/1.2 var(--font-accent); }
 
   @media (prefers-reduced-motion: no-preference) {
+    .cover-page .spotlight { animation: pop-in 0.5s var(--ease-out-expo) backwards; }
     .cover-girl { animation: pop-in 0.7s 0.1s var(--ease-out-expo) backwards; }
     .cover-logo { animation: logo-slam 0.45s 0.35s var(--ease-out-expo) backwards; }
     .cover-logo-main { animation: ink-in 0.6s 1s ease-out backwards; }
   }
 
   @media (min-width: 768px) {
+    .cover-page .spotlight { --d: min(92svh, 80vw); --at: 42%; }
     .cover-girl { top: 1%; height: 90%; }
     .cover-badge { top: 1.75rem; inset-inline-start: 2.5rem; width: 7.5rem; }
     .cover-badge strong { font-size: 1.05rem; }
@@ -407,7 +425,7 @@
 
   /* ─── Manga pages ─── */
   .sheet { position: relative; height: 100%; color: var(--color-ink); }
-  .sheet-paper { position: absolute; inset: 0; background: #fffdf8; clip-path: polygon(1.9% 0.00%, 5.8% 0.75%, 9.6% 0.23%, 13.5% 0.17%, 17.3% 0.59%, 21.2% 0.43%, 25.0% 0.27%, 28.8% 0.61%, 32.7% 0.61%, 36.5% 0.44%, 40.4% 0.55%, 44.2% 0.52%, 48.1% 0.66%, 51.9% 0.20%, 55.8% 0.30%, 59.6% 0.57%, 63.5% 0.57%, 67.3% 0.04%, 71.2% 0.55%, 75.0% 0.38%, 78.8% 0.75%, 82.7% 0.65%, 86.5% 0.10%, 90.4% 0.42%, 94.2% 0.75%, 98.1% 0.56%, 99.65% 2.8%, 99.69% 8.3%, 99.51% 13.9%, 99.51% 19.4%, 99.80% 25.0%, 99.82% 30.6%, 99.55% 36.1%, 99.82% 41.7%, 99.92% 47.2%, 99.84% 52.8%, 99.77% 58.3%, 99.84% 63.9%, 99.49% 69.4%, 99.70% 75.0%, 99.61% 80.6%, 99.53% 86.1%, 99.97% 91.7%, 99.85% 97.2%, 98.1% 99.55%, 94.2% 99.59%, 90.4% 99.66%, 86.5% 99.84%, 82.7% 99.26%, 78.8% 99.96%, 75.0% 99.70%, 71.2% 99.72%, 67.3% 99.46%, 63.5% 99.25%, 59.6% 99.58%, 55.8% 99.87%, 51.9% 99.67%, 48.1% 99.77%, 44.2% 99.70%, 40.4% 99.66%, 36.5% 99.73%, 32.7% 99.57%, 28.8% 99.50%, 25.0% 99.81%, 21.2% 99.27%, 17.3% 99.63%, 13.5% 99.30%, 9.6% 99.49%, 5.8% 99.49%, 1.9% 99.58%, 0.27% 97.2%, 0.37% 91.7%, 0.51% 86.1%, 0.21% 80.6%, 0.38% 75.0%, 0.14% 69.4%, 0.32% 63.9%, 0.19% 58.3%, 0.18% 52.8%, 0.21% 47.2%, 0.43% 41.7%, 0.47% 36.1%, 0.06% 30.6%, 0.44% 25.0%, 0.04% 19.4%, 0.22% 13.9%, 0.08% 8.3%, 0.04% 2.8%); }
+  .sheet-paper { position: absolute; inset: 0; background: #F2F2F2; clip-path: polygon(1.9% 0.00%, 5.8% 0.75%, 9.6% 0.23%, 13.5% 0.17%, 17.3% 0.59%, 21.2% 0.43%, 25.0% 0.27%, 28.8% 0.61%, 32.7% 0.61%, 36.5% 0.44%, 40.4% 0.55%, 44.2% 0.52%, 48.1% 0.66%, 51.9% 0.20%, 55.8% 0.30%, 59.6% 0.57%, 63.5% 0.57%, 67.3% 0.04%, 71.2% 0.55%, 75.0% 0.38%, 78.8% 0.75%, 82.7% 0.65%, 86.5% 0.10%, 90.4% 0.42%, 94.2% 0.75%, 98.1% 0.56%, 99.65% 2.8%, 99.69% 8.3%, 99.51% 13.9%, 99.51% 19.4%, 99.80% 25.0%, 99.82% 30.6%, 99.55% 36.1%, 99.82% 41.7%, 99.92% 47.2%, 99.84% 52.8%, 99.77% 58.3%, 99.84% 63.9%, 99.49% 69.4%, 99.70% 75.0%, 99.61% 80.6%, 99.53% 86.1%, 99.97% 91.7%, 99.85% 97.2%, 98.1% 99.55%, 94.2% 99.59%, 90.4% 99.66%, 86.5% 99.84%, 82.7% 99.26%, 78.8% 99.96%, 75.0% 99.70%, 71.2% 99.72%, 67.3% 99.46%, 63.5% 99.25%, 59.6% 99.58%, 55.8% 99.87%, 51.9% 99.67%, 48.1% 99.77%, 44.2% 99.70%, 40.4% 99.66%, 36.5% 99.73%, 32.7% 99.57%, 28.8% 99.50%, 25.0% 99.81%, 21.2% 99.27%, 17.3% 99.63%, 13.5% 99.30%, 9.6% 99.49%, 5.8% 99.49%, 1.9% 99.58%, 0.27% 97.2%, 0.37% 91.7%, 0.51% 86.1%, 0.21% 80.6%, 0.38% 75.0%, 0.14% 69.4%, 0.32% 63.9%, 0.19% 58.3%, 0.18% 52.8%, 0.21% 47.2%, 0.43% 41.7%, 0.47% 36.1%, 0.06% 30.6%, 0.44% 25.0%, 0.04% 19.4%, 0.22% 13.9%, 0.08% 8.3%, 0.04% 2.8%); }
   .sheet-panels { position: absolute; inset: 0.85rem 0.8rem; }
   @media (min-width: 768px) { .sheet-panels { inset: 1.4rem 1.5rem; } }
   .sheet-title {
@@ -420,9 +438,9 @@
 
   .fill-white { background: #fff; }
   .fill-black { background: var(--color-ink); color: #fff; }
-  .fill-red { background: var(--color-accent); }
-  .fill-dots { background: #fff radial-gradient(rgba(14, 14, 17, 0.22) 22%, transparent 24%) 0 0 / 9px 9px; }
-  .fill-lines { background: #fff repeating-linear-gradient(78deg, rgba(14, 14, 17, 0.3) 0 1px, transparent 1px 7px, rgba(14, 14, 17, 0.16) 7px 9px, transparent 9px 19px); }
+  .fill-accent { background: var(--color-accent); }
+  .fill-dots { background: #fff radial-gradient(rgba(17, 17, 17, 0.22) 22%, transparent 24%) 0 0 / 9px 9px; }
+  .fill-lines { background: #fff repeating-linear-gradient(78deg, rgba(17, 17, 17, 0.3) 0 1px, transparent 1px 7px, rgba(17, 17, 17, 0.16) 7px 9px, transparent 9px 19px); }
   /* A file, not a conic-gradient: phones froze for 0.2s drawing the gradient mid-slide. */
   .fill-burst { background: #fff url("/manga/burst.svg") 50% 38% / cover; }
 
@@ -439,12 +457,12 @@
   .technique-price { font: 700 0.8rem/1.3 var(--font-accent); }
   a.technique { transition: scale 0.3s var(--ease-out-expo); }
   a.technique:hover { scale: 1.04; }
-  a.technique:focus-visible .panel-heading { outline: 3px solid var(--color-accent); outline-offset: 2px; }
-  a.technique.fill-red:focus-visible .panel-heading { outline-color: var(--color-ink); }
+  /* Its panel clips any ring around the link itself. */
+  a.technique:focus-visible .panel-heading { outline: 3px solid currentColor; outline-offset: 2px; }
   .step-number { position: absolute; top: 1.4rem; inset-inline-end: 0.6rem; font: 400 3.4rem/1 var(--font-display); color: var(--color-accent); -webkit-text-stroke: 0.12em var(--color-ink); paint-order: stroke fill; }
 
   .facts { display: grid; align-content: center; gap: 0.4rem; padding: 1.4rem 0.8rem 0.4rem; }
-  .facts dt { font: 400 1.15rem/1.05 var(--font-display); color: #c9310f; }
+  .facts dt { justify-self: start; width: fit-content; padding-inline: 0.15em; font: 400 1.15rem/1.05 var(--font-display); background: linear-gradient(transparent 55%, var(--color-accent) 55%); }
   .facts dd { font: 500 0.8rem/1.25 var(--font-sans); padding-inline-end: 8%; }
   .who { display: flex; flex-direction: column; justify-content: center; gap: 0.4rem; padding: 0.8rem 0.7rem; padding-inline-start: 14%; }
   .who h3 { font: 700 0.9rem/1.2 var(--font-accent); color: var(--color-accent); letter-spacing: 0; }
@@ -457,7 +475,7 @@
   @media (min-width: 768px) {
     .panel-text { padding: 2rem 2rem 2rem 16%; gap: 1.2rem; font-size: 1.125rem; }
     [dir="rtl"] .panel-text { padding: 2rem 16% 2rem 2rem; }
-    .fill-red.panel-text, [dir="rtl"] .fill-red.panel-text { padding-inline: 3rem; }
+    .fill-accent.panel-text, [dir="rtl"] .fill-accent.panel-text { padding-inline: 3rem; }
     .panel-heading { font-size: clamp(1.5rem, 2.4vw, 2.2rem); }
     .panel-heading-big { font-size: clamp(2.2rem, 4.6vw, 4rem); }
     .technique-box { margin: 0.9rem 1rem; padding: 0.55rem 0.9rem; max-width: 76%; gap: 0.25rem; }
@@ -579,19 +597,20 @@
   @media (min-width: 1024px) { [dir="ltr"] .panel > .technique[href$="marketing-strategy"] .technique-box { margin-inline: auto 0.9rem; } }
 
   /* ─── Inside pages (services, work, pricing, contact) ─── */
-  .manga-head { position: relative; overflow: hidden; isolation: isolate; background: var(--color-accent); border-bottom: 4px solid var(--color-ink); }
+  .manga-head { position: relative; overflow: hidden; isolation: isolate; background: var(--color-ink) radial-gradient(var(--color-charcoal) 1px, transparent 1.4px) 0 0 / 9px 9px; }
   .manga-head-grid { max-width: 80rem; margin-inline: auto; padding: 2.5rem 1.25rem 3rem; display: grid; gap: 2rem; align-items: center; }
   .manga-head-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 1.2rem; min-width: 0; }
   .manga-head .cover-logo { font-size: clamp(1.8rem, 9vw, 4rem); line-height: 1.02; }
   .manga-head .cover-logo.is-long { font-size: clamp(1.5rem, 6.6vw, 2.9rem); line-height: 1.08; }
-  .manga-head .cover-logo > span { color: #fff; }
+  .manga-head .cover-logo > span { --side: var(--color-accent); color: var(--color-offwhite); }
   [dir="rtl"] .manga-head .cover-logo { font-size: clamp(3rem, 14vw, 5rem); }
   [dir="rtl"] .manga-head .cover-logo.is-long { font-size: clamp(2rem, 9vw, 3.6rem); }
-  .manga-tag { padding: 0.35rem 0.7rem; background: var(--color-ink); color: #fff; font: 700 0.8rem/1.25 var(--font-accent); }
+  .manga-tag { padding: 0.35rem 0.7rem; background: var(--color-accent); color: var(--color-ink); font: 700 0.8rem/1.25 var(--font-accent); }
   .manga-head-desc, .manga-infos { background: #fff; border: 3px solid var(--color-ink); padding: 0.9rem 1.1rem; }
   .manga-head-desc { max-width: 36rem; font: 500 1rem/1.5 var(--font-sans); }
   .manga-infos { width: 100%; max-width: 36rem; display: grid; gap: 0.9rem; }
   .manga-head-figure { position: relative; height: 17rem; }
+  .manga-head-figure .spotlight { --d: 24rem; }
   .manga-head-figure img { position: absolute; left: 50%; top: -4%; height: 122%; width: auto; max-width: none; translate: -50% 0; }
 
   .art-panel { position: relative; height: 15rem; }
@@ -601,6 +620,7 @@
   .manga-card:nth-child(even) :is(.art-clip, .art-inner) { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 86%); }
   .art-caption { bottom: -0.3rem; inset-inline-start: 1rem; margin: 0; max-width: calc(100% - 2rem); font-size: 1.05rem; }
   .manga-head-art :is(.art-clip, .art-inner) { clip-path: polygon(6% 0, 100% 4%, 95% 100%, 0 95%); }
+  .manga-head-art .art-clip { background: var(--color-accent); }
   .manga-head-art .art-inner { inset: 4px; }
   .manga-head-art .art-caption { bottom: 0.2rem; }
 
@@ -613,14 +633,12 @@
   .manga-card .panel-art { transition: scale 0.4s var(--ease-out-expo); }
   .manga-card:hover .panel-art { scale: 1.04; }
   .plan-art { height: 11rem; margin: 0 -1.75rem 1.5rem; }
-  .plan-art .art-clip { background: var(--color-accent); }
 
   .manga-form { position: relative; min-width: 0; padding: 0 1.4rem 1.6rem; background: var(--color-surface); border: 3px solid var(--color-ink); box-shadow: 7px 7px 0 var(--color-ink); }
   .form-art { height: 12rem; margin: 0 -1.4rem 1.8rem; }
 
   .crumbs { display: flex; flex-wrap: wrap; gap: 0.2rem 0.5rem; }
   .crumbs a:hover { text-decoration: underline; }
-  .crumbs a:focus-visible { outline-color: #fff; }
   .manga-offer { width: 100%; max-width: 36rem; padding: 1.1rem; display: grid; gap: 1rem; background: #fff; border: 3px solid var(--color-ink); }
   .manga-offer dl { display: flex; flex-wrap: wrap; gap: 0.8rem 2.5rem; font: 500 0.95rem/1.4 var(--font-sans); }
   .manga-offer dt { font: 700 0.8rem/1.4 var(--font-accent); color: var(--color-slate); }
@@ -630,7 +648,7 @@
 
   .manga-foot { isolation: isolate; background-image: radial-gradient(rgb(255 255 255 / 0.16) 1px, transparent 1.4px); background-size: 9px 9px; }
   .manga-foot .cover-logo { font-size: clamp(1.9rem, 8.4vw, 3rem); line-height: 1.05; }
-  .manga-foot .cover-logo > span { color: #fff; }
+  .manga-foot .cover-logo > span { --side: var(--color-accent); color: var(--color-offwhite); }
   /* In the bottom corner, in front of the divider (content is z-10). Clicks pass through. */
   .manga-foot-girl { position: absolute; z-index: 11; pointer-events: none; bottom: 0; inset-inline-end: 0; width: auto; max-width: none; height: 15rem; filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 -2px 0 #fff); }
   [dir="rtl"] .manga-foot-girl { transform: scaleX(-1); }
@@ -664,6 +682,7 @@
     .manga-head .cover-logo.is-long { font-size: min(3.5vw, 3.1rem); }
     [dir="rtl"] .manga-head .cover-logo.is-long { font-size: min(4.6vw, 4rem); }
     .manga-head-figure, .manga-head-art { height: 26rem; }
+    .manga-head-figure .spotlight { --d: 34rem; }
     .manga-foot .cover-logo { font-size: min(3.7vw, 3.1rem); }
     [dir="rtl"] .manga-foot .cover-logo { font-size: min(5vw, 4.2rem); }
     .manga-foot-girl { height: 32rem; }

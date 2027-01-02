@@ -32,6 +32,7 @@ function sourceOf(path) {
     '/pricing': { page: 'Pricing', keys: '(pricing|plan|faq|seo\\.pricing)\\.' },
     '/contact': { page: 'Contact', keys: '(contact|seo\\.contact)\\.' },
     '/agence-web-france': { page: 'Market', keys: '(market|seo)\\.france\\.' },
+    '/guides/prix-site-web-artisan': { page: 'PriceGuide', keys: '(guide|seo\\.guide)\\.' },
     '/agence-digitale-tunisie': { page: 'Market', keys: '(market|seo)\\.tunisie\\.' },
   }[path];
 }

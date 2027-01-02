@@ -16,6 +16,9 @@ export const PRICES = {
   autopilot: [349, 1090], // per month
 } satisfies Record<string, [number, number]>;
 
+/** Domain name and hosting of a client's website, per year, in euros. Prints as {{hosting}}. */
+export const YEARLY_HOSTING_EUR = 39;
+
 export type PriceId = keyof typeof PRICES;
 
 export const MONTHLY: readonly string[] = ['seo', 'autopilot'];
@@ -39,7 +42,7 @@ export function withPrices(lang: string, strings: Record<string, string>) {
       text.replace(/\{\{([pq])\.([\w-]+)\}\}/g, (_, currency, id) => {
         const { euros, dinars } = formatPrice(PRICES[id as PriceId], lang);
         return currency === 'p' ? euros : dinars;
-      }),
+      }).replaceAll('{{hosting}}', formatPrice([YEARLY_HOSTING_EUR, 0], lang).euros),
     ])
   );
 }

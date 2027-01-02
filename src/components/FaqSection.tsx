@@ -24,7 +24,7 @@ export default function FaqSection({ items, title }: { items: Array<{ q: string;
               {/* A plus whose upright bar turns flat: an orange minus when open. */}
               <span
                 aria-hidden="true"
-                className="relative size-5 shrink-0 text-brand-ink group-open:text-brand-accent transition-colors before:absolute before:inset-x-0 before:top-1/2 before:h-[3px] before:-translate-y-1/2 before:bg-current after:absolute after:inset-x-0 after:top-1/2 after:h-[3px] after:-translate-y-1/2 after:rotate-90 after:bg-current after:transition-transform after:duration-300 group-open:after:rotate-0 motion-reduce:after:transition-none"
+                className="relative size-5 shrink-0 text-brand-ink before:absolute before:inset-x-0 before:top-1/2 before:h-[3px] before:-translate-y-1/2 before:bg-current after:absolute after:inset-x-0 after:top-1/2 after:h-[3px] after:-translate-y-1/2 after:rotate-90 after:bg-current after:transition-transform after:duration-300 group-open:after:rotate-0 motion-reduce:after:transition-none"
               />
             </summary>
             <div className="flex items-end justify-between gap-4 px-6 md:px-8">

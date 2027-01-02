@@ -134,6 +134,22 @@ export function buildOfferCatalogSchema(name: string, path: string, market?: Mar
   };
 }
 
+export function buildArticleSchema(headline: string, description: string, path: string, updated: string): JsonLdObject {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline,
+    description,
+    image: `${SITE_URL}/share-${i18n.language}.jpg`,
+    datePublished: '2027-01-02',
+    dateModified: updated,
+    inLanguage: i18n.language,
+    mainEntityOfPage: absolute(path),
+    author: ORG,
+    publisher: ORG,
+  };
+}
+
 export function buildFaqSchema(items: Array<{ q: string; a: string }>): JsonLdObject {
   return {
     '@context': 'https://schema.org',

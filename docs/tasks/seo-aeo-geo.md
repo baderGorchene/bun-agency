@@ -1,6 +1,6 @@
 # Tasks: SEO, AEO and GEO
 
-Last updated: 26 December 2026. Tick a box when it is done and add the date.
+Last updated: 2 January 2027. Tick a box when it is done and add the date.
 
 To resume with Claude, say: "Read docs/tasks/seo-aeo-geo.md and do task G2" (or any other number).
 
@@ -66,10 +66,37 @@ To resume with Claude, say: "Read docs/tasks/seo-aeo-geo.md and do task G2" (or 
 
 Write the results under each item with the date and link, so they can be reused in the guides.
 
-- [ ] **R1. Prices in France.** Read 8 to 10 agencies, freelancers and subscription offers. Note entry price, pages included, deadline, monthly cost, and who owns the site. Used by S2 and A5.
-  - Lead: [La Fabrique du Net](https://www.lafabriquedunet.fr/agences/pages/agences-web/tarifs). A search summary gave a median entry package of €1,495. Not checked on the page.
-- [ ] **R2. Prices in Tunisia.** The same for 6 to 8 Tunisian agencies, in dinars, with or without tax. Used by S2.
-  - Lead: [Kolonell](https://kolonell.com/fr/blog/prix-site-vitrine-entreprise-tunis-tnd-2026) filled most of the results on 26 December 2026. A search summary gave 4,000 to 9,000 TND for five pages. It sells sites itself, so look for independent sources.
+- [x] **R1. Prices in France.** Read on 2 January 2027 on the providers' own pages. Used by S2 and A5.
+  - **Best source:** [France Num](https://www.francenum.gouv.fr/guides-et-conseils/developpement-commercial/site-web/combien-payer-pour-un-site-web-ou-un-site-e), the government portal (updated 27 October 2026), quoting the [Observatoire de l'achat de sites internet](https://lescreavores.fr/observatoire-achat-site-internet/). Fixed-price showcase site: median €1,200, half between €690 and €1,800 (133 providers). Maintenance: median €49 a month (49 providers). These are advertised prices, and the survey is made by a web agency, Les Créavores.
+  - France Num also gives: domain €5 to €50 excl. tax a year, basic hosting from about €5 excl. tax a month.
+  - **Second-hand, do not quote as read:** La Fabrique du Net, median €3,500 for an agency site. Its page refused our request (403); several agencies quote the figure.
+
+  | Provider | Entry offer | After delivery | Ownership, as stated |
+  |---|---|---|---|
+  | [SiteArtisan](https://www.siteartisan.fr/) | €190 once | €59 a year from year 2 | Not found |
+  | [Loirys](https://loirys.fr/blog/prix-site-internet-artisan-2026) | €490, first year included | Not noted | Not found |
+  | [Uplift](https://uplift-agency.fr/prix-site-internet-artisan/) | €690 once | Optional €30 a month | Not noted |
+  | [LeSiteArtisan](https://lesiteartisan.fr/prix-site-internet-artisan) | €790 to €1,290 excl. tax, 6 pages | Optional €19 or €49 excl. tax a month | Not noted |
+  | [RJ Design](https://rj-design.fr/guides/prix-site-internet/) | €899 | €49.99 a month | Not noted |
+  | [7monsite](https://7monsite.fr/pricing) | €1,490 excl. tax | €49 excl. tax a month | Client, per its comparison table |
+  | [Key Web](https://www.key-web.fr/site-internet-artisan/) | €0 | €69 incl. tax a month, no commitment, 7 days | Content and domain: client |
+  | [WebTensor](https://webtensor.fr/tarifs) | €0 | €99 excl. tax a month, no commitment | WebTensor; buyout €399 |
+  | [Simplébo](https://www.simplebo.fr/tarifs) | €400 (site only) | €60 a month (excl. tax, deduced from the €480 + €72 variant) | Domain and content: client |
+  | [Linkeo](https://www.linkeo.com/) | Not stated for the entry offer | From €60 a month, 5 pages | Not found |
+
+- [x] **R2. Prices in Tunisia.** Read on 2 January 2027. All sources sell websites: no independent or official source was found. Used by S2.
+
+  | Provider | Own offer, showcase site | Not included or extra | Page date |
+  |---|---|---|---|
+  | [MCS](https://multicomputerservices.com/agence-web-tunisie/site-web-vitrine) | 800 to 1,500 DT, 5 pages | Domain 30 to 60 DT a year, hosting, maintenance 100 to 130 DT a month | Not stated |
+  | [ReadyGo](https://readygo.tn/prix/) | From 900 DT excl. tax | Hosting and maintenance 500 DT excl. tax a year, domain | Not stated |
+  | [ITEmpire](https://www.itempire-group.com/service/creation-de-site-web-vitrine-en-tunisie/) | From 1,000 DT | Depends on the quote | April 2026 |
+  | [web6](https://web6.tn/blog/prix-creation-site-web-tunisie/) | 1,200 DT up to 5 pages, hosting 1 year, 2 to 3 weeks | Domain, maintenance 69 DT a month; French, Arabic and English only in the 5,000 DT pack | November 2026 |
+  | [Digital Solutions](https://agence-ds.com/blog/site-internet-tunisie-creation-2025/) | 1,200 to 2,500 DT excl. tax, 5 pages | Not noted | December 2026 |
+
+  - **Market estimates written by agencies:** [Novatis](https://www.novatis.tn/quel-budget-prevoir-pour-concevoir-son-site-internet-en-tunisie/) 800 to 3,000 DT for 1 to 5 pages; [Webi](https://www.webi.tn/blog/prix-site-web-tunisie) from 2,500 DT; [Kolonell](https://kolonell.com/fr/blog/prix-site-vitrine-entreprise-tunis-tnd-2026) 3,000 to 7,000 DT.
+  - .tn domain: 12.990 DT excl. tax the first year, then 12 DT, at OVHcloud Tunisia, as reported by web6 on 27 November 2026.
+  - Not readable: SKGenius (406) and Agence Web Sfax (no price in the page text).
 - [ ] **R3. Real customer questions.** Choose the trade first. Then collect 30 questions from Google suggestions, "Autres questions posées", Facebook groups, and 5 short calls with business owners. Do it in French and Tunisian Arabic. Used by S3 and A1.
 - [ ] **R4. AI visibility baseline.** Ask ChatGPT, Gemini and Perplexity the questions below. Repeat on the first Monday of each month. The sites they cite are the ones to get listed on (G7).
   - agence web pas chère pour artisan

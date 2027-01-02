@@ -7,7 +7,7 @@ import { buildBreadcrumbSchema, buildFaqSchema, buildServiceSchema } from '../li
 import { trackEvent } from '../lib/analytics';
 import SeoHead from '../components/SeoHead';
 import FaqSection from '../components/FaqSection';
-import { RelatedServices } from '../components/RelatedLinks';
+import { PriceGuideLink, RelatedServices } from '../components/RelatedLinks';
 import NotFound from './NotFound';
 import { ArtPanel, Crumbs, MangaHead, PanelArt, taglineKey } from '../components/MangaParts';
 
@@ -88,6 +88,7 @@ export default function ServiceDetail() {
           <div className="lg:col-span-5 space-y-4">
             <h2 className="text-3xl font-display uppercase text-brand-ink">{t('ui.included')}</h2>
             <p className="font-sans text-base text-brand-secondary leading-relaxed">{t(`${key}.desc`)}</p>
+            {service.slug === 'websites' && <PriceGuideLink />}
           </div>
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {[0, 1, 2, 3].map((i) => (

@@ -41,6 +41,7 @@ export default function Services() {
       />
       <MangaHead lines={[t('services.h1')]} desc={t('services.desc')} label={`${t('services.title1')} ${t('services.title2')}`}>
         <div className="manga-head-figure">
+          <span aria-hidden="true" className="spotlight" />
           <img {...withPhone('heroine-arrives')} alt={t('ui.mascotAlt')} />
         </div>
       </MangaHead>

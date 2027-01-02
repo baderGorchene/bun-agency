@@ -37,6 +37,9 @@ export const MARKETS = {
 
 export type MarketId = keyof typeof MARKETS;
 
+/** Change `updated` only after checking the sources again. */
+export const PRICE_GUIDE = { path: '/guides/prix-site-web-artisan', updated: '2027-01-02' } as const;
+
 /** Every indexable page, without its language prefix. Drives prerendering and the sitemap. */
 export const STATIC_ROUTES = [
   '/',
@@ -46,4 +49,5 @@ export const STATIC_ROUTES = [
   '/contact',
   MARKETS.france.path,
   MARKETS.tunisie.path,
+  PRICE_GUIDE.path,
 ];

@@ -2,7 +2,7 @@ import { lazy } from 'react';
 import { Routes, Route } from 'react-router';
 import { LazyMotion, MotionConfig, domAnimation } from 'motion/react';
 import Layout from './components/Layout';
-import { MARKETS } from './data/site';
+import { MARKETS, PRICE_GUIDE } from './data/site';
 
 const Home = lazy(() => import('./pages/Home'));
 const Services = lazy(() => import('./pages/Services'));
@@ -10,6 +10,7 @@ const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
 const Pricing = lazy(() => import('./pages/Pricing'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Market = lazy(() => import('./pages/Market'));
+const PriceGuide = lazy(() => import('./pages/PriceGuide'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 /**
@@ -29,6 +30,7 @@ export default function App() {
             <Route path="contact" element={<Contact />} />
             <Route path={MARKETS.france.path} element={<Market id="france" />} />
             <Route path={MARKETS.tunisie.path} element={<Market id="tunisie" />} />
+            <Route path={PRICE_GUIDE.path} element={<PriceGuide />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>

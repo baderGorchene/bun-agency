@@ -8,7 +8,7 @@ import { trackEvent } from '../lib/analytics';
 import { MARKETS, SOCIAL_URLS, SITE_EMAIL, WHATSAPP_NUMBER } from '../data/site';
 import { LANGS, localePath } from '../i18n';
 
-const BunChatWidget = lazy(() => import('./BunChatWidget'));
+const ChatWidget = lazy(() => import('./ChatWidget'));
 
 const LOGO_URL = "/manga/logo-small.webp";
 
@@ -100,7 +100,7 @@ export default function Layout() {
       </main>
 
       {/* Poster-Inspired Dark CTA / Contact Footer */}
-      <footer className="manga manga-foot w-full bg-brand-ink text-white border-t-2 border-brand-ink relative overflow-hidden paper-ink-grain">
+      <footer className="manga manga-foot w-full bg-[#2B2B2B] text-white border-t-2 border-brand-ink relative overflow-hidden paper-ink-grain">
         <img src="/manga/footer-girl.webp" alt="" width={588} height={1098} loading="lazy" className="manga-foot-girl" />
         <div className="max-w-7xl mx-auto px-6 py-16 md:py-20 md:px-12 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start pb-14 border-b border-white/15">
@@ -221,7 +221,7 @@ export default function Layout() {
         )}
       </AnimatePresence>
 
-      <Suspense><BunChatWidget /></Suspense>
+      <Suspense><ChatWidget /></Suspense>
     </div>
   );
 }

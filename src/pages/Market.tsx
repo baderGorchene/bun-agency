@@ -6,6 +6,7 @@ import { MARKETS, SERVICES, type MarketId } from '../data/site';
 import { MONTHLY, PRICES, formatPrice } from '../data/prices';
 import { buildBreadcrumbSchema, buildFaqSchema, buildOfferCatalogSchema } from '../lib/schema';
 import { trackEvent } from '../lib/analytics';
+import { PriceGuideLink } from '../components/RelatedLinks';
 import { ArtPanel, MangaHead, PanelArt } from '../components/MangaParts';
 
 /** Scene at the top of each country page: a remote conversation, and an opening day. */
@@ -83,6 +84,7 @@ export default function Market({ id }: { id: MarketId }) {
           ))}
         </ul>
         <p className="font-sans text-sm text-brand-secondary mt-4">{t('pricing.taxNote')}</p>
+        {id === 'france' && <PriceGuideLink />}
       </section>
 
       <FaqSection items={faqItems} />

@@ -191,7 +191,7 @@ export default function ChatWidget() {
                 type="submit"
                 aria-label={t('chat.sendLabel')}
                 disabled={isWaiting}
-                className="disabled:opacity-50 w-10 h-10 bg-brand-accent text-brand-ink border border-brand-ink flex items-center justify-center hover:bg-[#FF5733] transition-colors shrink-0"
+                className="disabled:opacity-50 w-10 h-10 bg-brand-accent text-brand-ink border border-brand-ink flex items-center justify-center hover:bg-[#D9FF4D] transition-colors shrink-0"
               >
                 <span className="material-symbols-outlined text-base">send</span>
               </button>
@@ -210,7 +210,7 @@ export default function ChatWidget() {
         }}
         whileHover={{ scale: 1.04 }}
         whileTap={{ scale: 0.96 }}
-        className="w-14 h-14 bg-brand-ink text-brand-accent flex items-center justify-center card-elevation-sm hover:bg-brand-accent hover:text-brand-ink transition-colors duration-200 focus-visible:outline-brand-accent"
+        className="w-14 h-14 bg-brand-ink text-brand-accent flex items-center justify-center border-2 border-brand-bg shadow-[4px_4px_0px_#111111] hover:bg-brand-accent hover:text-brand-ink transition-colors duration-200 focus-visible:outline-brand-accent"
       >
         <AnimatePresence mode="wait">
           {isOpen ? (

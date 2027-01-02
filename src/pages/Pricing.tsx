@@ -5,6 +5,7 @@ import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import QuoteModal from '../components/QuoteModal';
 import FaqSection from '../components/FaqSection';
+import { PriceGuideLink } from '../components/RelatedLinks';
 import SeoHead from '../components/SeoHead';
 import { PLANS, SERVICES } from '../data/site';
 import { MONTHLY, PRICES, formatPrice, type PriceId } from '../data/prices';
@@ -200,6 +201,7 @@ export default function Pricing() {
             </table>
           </div>
           <p className="font-sans text-sm text-brand-secondary mt-4">{t('pricing.taxNote')}</p>
+          <PriceGuideLink />
         </section>
 
         {/* Interactive Custom Plan with scroll-linked peeking mascot */}
@@ -228,7 +230,7 @@ export default function Pricing() {
                       whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                       className={`flex items-center justify-between p-5 border-2 text-start transition-all duration-200 group ${
                         selected
-                          ? 'bg-brand-ink border-brand-ink text-white shadow-[3px_3px_0px_#F04422]'
+                          ? 'bg-brand-ink border-brand-ink text-white shadow-[3px_3px_0px_#C6FF00]'
                           : 'bg-brand-bg border-brand-ink/20 hover:border-brand-ink text-brand-ink'
                       }`}
                     >

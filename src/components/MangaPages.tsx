@@ -97,7 +97,7 @@ function Sheet({ layout, title, over, children }: { layout: Layout; title?: stri
         {([['wide', layout.wide], ['tall', tall]] as const).map(([name, polygons]) => (
           <svg key={name} aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className={`panel-frames panel-frames-${name}`}>
             {polygons.map((points, i) => (
-              <polygon key={i} points={mirror(points).join(' ')} fill="none" stroke="#0E0E11" strokeWidth="4" vectorEffect="non-scaling-stroke" />
+              <polygon key={i} points={mirror(points).join(' ')} fill="none" stroke="#111111" strokeWidth="4" vectorEffect="non-scaling-stroke" />
             ))}
           </svg>
         ))}
@@ -107,7 +107,7 @@ function Sheet({ layout, title, over, children }: { layout: Layout; title?: stri
   );
 }
 
-const FILLS = ['fill-black', 'fill-white', 'fill-white', 'fill-red'];
+const FILLS = ['fill-black', 'fill-white', 'fill-white', 'fill-accent'];
 
 function StoryPage() {
   const { t } = useTranslation();
@@ -200,7 +200,7 @@ function PricePage() {
   const { t } = useTranslation();
   return (
     <Sheet layout={PRICE} title={t('nav.pricing')}>
-      <div className="fill-red panel-text">
+      <div className="fill-accent panel-text">
         <h3 className="panel-heading panel-heading-big">{t('home.price.title')}</h3>
         <Link to="/pricing" className="btn-invert px-4 py-2.5 text-sm font-bold self-start">{t('home.cta2')}</Link>
       </div>
